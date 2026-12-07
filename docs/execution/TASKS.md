@@ -31,3 +31,19 @@ All tasks NOT STARTED. Update status, owner, commit, evidence path and blockers 
 - Audio §7 DF01 overrides older voice-first ordering for meaningful feedback; verify actual asset mapping and no duplicate celebration.
 - Check historical wording against latest normative sections before implementation; log ambiguity and ask only if material.
 - Lecturer CP02 scope and AI-assisted work policy, asset licenses, representative learner evaluation consent, deployment HTTPS and actual team dates remain open. No public release until required permissions cleared. If content/rights unavailable, use test-only fixtures, not silent visual substitution.
+
+## Reference track checkpoint
+
+| Tasks | State | Evidence |
+|---|---|---|
+| T00 | Source extraction and engineering ID count verified | source-sha256.txt and acceptance-matrix.csv |
+| T01 | Scaffold and clean clone build, lint and automated tests executed. Hosted CI and npm workspace separation pending. | foundation and REFERENCE-REPORT.md |
+| T02 | File hashes and reference mapping verified. Manual content/audio evaluation and asset rights remain open. | ASSET-LICENSING.md |
+| T03-T05 | Implemented and directly tested on SQLite and HTTP. Extended legacy, throttle and concurrency cases remain. | reference/backend; server/app.test.ts |
+| T06-T07 | Server and UI implemented. Login, individual expiry, CSRF, replay and CRUD paths exercised. Full CP02 matrix and independent review remain. | reference/teacher-portal and reference/ui-audio |
+| T08-T09 | Implemented and tested on the study flow. Full manual educational audit remains. | reference/learning |
+| T10-T12 | Implemented. Browser tests pass offline completion, real save failure, lost acknowledgement, concurrent tabs and absent Web Locks. Full offline/reconciliation matrix remains. | reference/progress; tests/e2e/workflows.spec.ts |
+| T13-T15 | Integrated learner and teacher UI, persistence and audio. Visual fidelity, accessibility and acoustic evaluation remain partial. | reference/ui-audio; tests/e2e |
+| T16-T17 | Verification in progress. Current status and release blockers are in REFERENCE-REPORT.md. | acceptance-matrix.csv |
+| T18 | Five member kits drafted from real commit ranges. Release approval and tag pending. | ../member-kits |
+| T19-T20 | Team replication and course submission are outside this local reference execution. | DEVELOPMENT_PLAN.md |

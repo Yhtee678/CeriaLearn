@@ -1,0 +1,38 @@
+# CeriaLearn reference implementation report
+
+The integrated application runs locally from `reference/integration`. The learner flow uses the approved 45-question bank and the supplied v2.1 media, and the teacher flow uses real PIN verification, SQLite-backed sessions and reports. Completed activities commit to IndexedDB before the success screen and synchronize through an idempotent Express API. The five reference branches and reconstruction guides are in [member kits](../member-kits).
+
+## Branch history
+
+| Workstream | Base | Head | Integration |
+|---|---|---|---|
+| Foundation | e1e7b63 | 0a77c99 | base for reference/integration |
+| W01 Backend and database | 0a77c99 | 353c3c1 | ec21fcb |
+| W02 Security and teacher portal | ec21fcb | 409c15b | c9b1bea |
+| W03 Learning and rewards | c9b1bea | 1ad3c47 | d478b96 |
+| W04 Progress and offline | d478b96 | e890ee8 | 75061ac |
+| W05 UI and audio | 75061ac | f2c76fd | 834e5da |
+
+Browser audio verification uses the headless browser's silent output so the media clock advances with no physical audio device. The current runtime candidate `7cda4cf` also separates the reward module and adds roster fallback and offline teacher revocation checks.
+
+## Recorded verification
+
+- Source archives extracted with recorded SHA-256 hashes. The asset manifest matched 107 files in size and SHA-256. The 45 questions contained one matching answer each, five per type across nine types, and all referenced files were present. Visual meaning and pronunciation still need a human review.
+- Clean local clone of `834e5da` passed `npm ci`, lint, build and six unit/API tests on Node 24.14.0 and npm 11.9.0. The SQLite driver in this Node release reports an experimental warning. Hosted CI has not run.
+- The documented server command started the built application, served its logo, and returned five SQLite-backed fictional profiles. Both resource responses returned HTTP 200.
+- Dependency audit returned zero known vulnerabilities on the installed lockfile at the time of verification. Local TLS smoke test on `834e5da` verified an HTTPS login with a host-only Secure, HttpOnly, SameSite=Strict cookie and a no-store response. Deployment HTTPS and a full secret audit remain open.
+- All 20 browser tests passed on 7cda4cf. Lint, build, and six unit/API tests also passed on that commit. Browser workflows exercised all three activities, offline completion and reconnect, aborted IndexedDB save, lost acknowledgement, concurrent tabs, missing Web Locks, teacher profile management and a synchronized history lookup.
+- Six welcome and roster viewports passed the automated layout and overflow checks. Screenshots are stored under ignored `test-results` directories. Visual parity of every screen, long names and large totals, full keyboard/touch and contrast checks remain open.
+- All 180 correct-feedback paint samples passed the 100 ms threshold. Median was 12.079 ms, P95 was 22.064 ms, and the maximum was 29.942 ms. The browser traced the click and sampled the rendered feedback colour from compositor screenshots. The six groups covered three activities online and offline with sound enabled. Incorrect-feedback paint timing remains unmeasured.
+- The same browser run recorded the effect playing event at 1177.8 ms, the bounded timeout pausing it at 2510.5 ms, and the voice playing event at 2555.1 ms. A focused run separately observed the effect ending naturally before the voice. These are media events in silent-output Edge. Physical device timing and audibility remain unverified. Raw sample values are in [quality evidence](quality-evidence.json).
+- Shape Recognition on isolated `experiment/shape` commit `4161961` built, passed six unit/API tests, and passed all 19 browser tests, including the 18 cases in the then-current suite. It awarded 20 coins and synchronized through the unchanged reward, progress and portal code.
+
+## Release status
+
+This is a local integrated build with partial release verification. Asset rights, lecturer scope and AI-assisted work policy, representative learner consent and evaluation, acoustic audition, independent review, and hosted CI remain open. The [acceptance matrix](acceptance-matrix.csv) has 43 passes, 104 criteria with incomplete or unexecuted coverage, and one blocked representative learner evaluation across 111 engineering, 22 consolidated UX, and 15 legacy verification rows.
+
+The scenario families in VERIFICATION.md retain their original definitions. Current evidence covers parts of LC-T01 through LC-T10 (bank, selection, review, scoring and loaded-session offline), CP02-T01 through CP02-T14 (focused direct API checks and teacher browser workflows), AU-T01 through AU-T10 (silent-sink feedback sequencing), and DF01 through DF07. Within COIN-01 through COIN-12, the exercised cases include offline commit, lost acknowledgement, duplicate submission, same-origin concurrent tabs, request bounds, and missing Web Locks. A separate two-device race, stale and corrupt cache recovery, and profile-only refresh/reload scenarios still require explicit evidence.
+
+The public APIs are limited to the fictional assignment environment. The configured browser supports continuation of loaded offline sessions. Unknown and stale coin totals are labeled, and the approved 500-receipt limit prevents fresh reconciliation when a device retains more than 500 attempts. Source and test execution use a single root npm package with client/server directories. The proposed npm workspace split was deferred.
+
+No remote push, public release or release tag was created. Follow [local setup](../../README.md) and the [execution checklist](TASKS.md) to reproduce the implementation and continue release verification.

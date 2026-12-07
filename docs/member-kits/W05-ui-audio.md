@@ -1,0 +1,9 @@
+# W05 UI and audio
+
+Base `75061ac`, head `f2c76fd`, integration `834e5da`. Run `git diff 75061ac..f2c76fd`. Build after integrating W01 through W04 and extracting the approved v2.1 handoff locally.
+
+- `client/main.tsx` renders learner screens from live state. `client/teacher.tsx` owns authenticated UI and clears sensitive state on lock. The approved stylesheet and production overrides are in `client/reference.css` and `client/production.css`.
+- `client/audio.ts` owns all playback, persisted gains, cancellation and celebration. The session loads essential images and retains audio opportunistically.
+- Run lint, build and the Playwright suite from README. Welcome and roster passed six viewport checks. The integrated browser exercises student selection, all activities, offline completion and teacher management. Compare all screens against v8.9 and verify audio, keyboard, contrast and device behavior before claiming complete visual and accessibility coverage.
+
+The original media is supplied separately and remains private pending rights clearance.
