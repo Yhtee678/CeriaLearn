@@ -2,6 +2,7 @@ import express, { type ErrorRequestHandler } from 'express'
 import type { DatabaseSync } from 'node:sqlite'
 import { attemptIdPattern, identifierPattern, type ActivityResult } from '../shared/contracts'
 import { ProgressRepository } from './database'
+import { teacherRoutes, type TeacherConfig } from './teacher'
 
 function activityResult(value: unknown): ActivityResult | undefined {
   if (!value || typeof value !== 'object' || Object.keys(value).length !== 7) return
@@ -18,7 +19,7 @@ function activityResult(value: unknown): ActivityResult | undefined {
   return { attemptId: attemptId.toLowerCase(), studentId, activityId, score, maxScore, pointsEarned, completionTime }
 }
 
-export function createApp(db: DatabaseSync) {
+export function createApp(db: DatabaseSync, teacher?: TeacherConfig) {
   const app = express()
   const progress = new ProgressRepository(db)
   app.disable('x-powered-by')
@@ -72,6 +73,7 @@ export function createApp(db: DatabaseSync) {
     res.json({ ...snapshot, includedAttemptIds: ids.filter(id => receipts.has(id.toLowerCase())) })
   })
 
+  app.use('/api', teacherRoutes(db, teacher))
   app.use('/api', (_req, res) => res.status(404).json({ code: 'NOT_FOUND', message: 'Unknown API route.' }))
   const errors: ErrorRequestHandler = (error, _req, res, next) => {
     if (res.headersSent) return next(error)

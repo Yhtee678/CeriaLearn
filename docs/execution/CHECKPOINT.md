@@ -6,3 +6,5 @@
 - T03-T20 pending. Follow TASKS.md and VERIFICATION.md. No release candidate or tag exists.
 
 - W01 T03-T05 initial implementation is on reference/backend. Node 24 built-in SQLite supplies the database driver. npm.cmd run typecheck and npm.cmd test exited 0 (2 real SQLite/HTTP tests). Covered duplicate/conflict, bounds, archive late sync and restart. Legacy migration, concurrency and throttle still need dedicated evidence. Active branch base: 0a77c99.
+
+- W02 server-side login, session, throttling, CSRF, roster management and protected histories implemented on reference/teacher-portal. Typecheck and 3 integration tests passed. Teacher UI wiring, expiry/concurrency tests, production HTTPS and rotation verification are pending.
