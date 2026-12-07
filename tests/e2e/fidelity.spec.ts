@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { defaultActivities } from '../../client/learning/content'
 
 const referencePath = '.reference/CeriaLearn-Consolidated-UIUX-Handoff-v2.1/reference.html'
-const beforePath = '.reference/ui-before'
+const beforePath = process.env.CERIA_VISUAL_BEFORE ?? '.reference/ui-before'
 const viewports = [[1024, 768], [1366, 768], [1920, 1080], [360, 800], [390, 844], [430, 932]]
 const activities = defaultActivities(() => 0.5).list()
 test.describe.configure({ mode: 'parallel' })
@@ -26,6 +26,7 @@ for (const [width, height] of viewports) {
       await app.route('**/api/progress', route => route.request().method() === 'POST' ? route.abort() : route.continue())
       await reference.goto('/v89-reference')
       await app.goto('/')
+      let beforeStudentWidth: number | undefined
       if (existsSync(beforePath + '/index.html')) {
         const before = await context.newPage()
         await before.route('**/ui-before', route => route.fulfill({ path: beforePath + '/index.html', contentType: 'text/html' }))
@@ -34,11 +35,12 @@ for (const [width, height] of viewports) {
         await capture(before, info, 'welcome', 'before')
         await before.getByRole('button', { name: 'Start Learning' }).click()
         await expect(before.locator('.student')).toHaveCount(5)
+        beforeStudentWidth = (await before.locator('.student').first().boundingBox())?.width
         await capture(before, info, 'roster', 'before')
         await before.locator('.student').first().click()
         await capture(before, info, 'activities', 'before')
         await before.getByRole('button', { name: 'Play Number Recognition' }).click()
-        await expect(before.getByText(/^Card 1 of/)).toBeVisible()
+        await expect(before.getByText(/Card 1 of/)).toBeVisible()
         await capture(before, info, 'number-learn', 'before')
         await before.getByRole('button', { name: 'Skip to Practice' }).click()
         await capture(before, info, 'number-practice', 'before')
@@ -46,9 +48,20 @@ for (const [width, height] of viewports) {
       }
       await capture(reference, info, 'welcome', 'prototype')
       await capture(app, info, 'welcome', 'production')
+      const startControl = app.getByRole('button', { name: 'Start Learning' })
+      const proportions = await startControl.evaluate(button => ({
+        height: button.getBoundingClientRect().height,
+        font: Number.parseFloat(getComputedStyle(button).fontSize),
+      }))
+      expect(proportions.height).toBeGreaterThanOrEqual(48)
+      expect(proportions.font / proportions.height).toBeGreaterThanOrEqual(.32)
+      await expect(app.locator('.hero')).toHaveCSS('object-fit', 'contain')
       await reference.getByRole('button', { name: /Start Learning/ }).click()
       await app.getByRole('button', { name: 'Start Learning' }).click()
       await expect(app.locator('.student')).toHaveCount(5)
+      if (width >= 1600 && beforeStudentWidth) {
+        expect((await app.locator('.student').first().boundingBox())!.width).toBeGreaterThan(beforeStudentWidth)
+      }
       await expect(app.locator('.header').getByRole('button', { name: 'Home', exact: true })).toBeVisible()
       await capture(reference, info, 'roster', 'prototype')
       await capture(app, info, 'roster', 'production')

@@ -3,6 +3,15 @@ body, h1, h2, .heading { font-family: system-ui, sans-serif; }
 /* The document scrolls with the content. Only scenery is clipped at the edges. */
 #root > main { max-width: none; margin: 0; padding: 0; }
 #root .scene {
+  --scene-gutter: clamp(1rem, min(2.8vw, 3.7svh), 3rem);
+  --scene-gutter-y: var(--scene-gutter);
+  --scene-gap: clamp(.75rem, min(1.8vw, 2.4svh), 1.75rem);
+  --body-type: clamp(1rem, min(1.55vw, 2.5svh), 1.625rem);
+  --heading-type: clamp(1.625rem, min(3.35vw, 5.5svh), 3.5rem);
+  --control-type: clamp(1rem, min(1.65vw, 2.7svh), 1.625rem);
+  --control-target: max(48px, 2.45em);
+  --panel-space: clamp(.875rem, min(2vw, 2.7svh), 2rem);
+  --content-width: clamp(64rem, 83vw, 94rem);
   min-height: 100vh;
   min-height: 100dvh;
   height: auto;
@@ -13,17 +22,82 @@ body, h1, h2, .heading { font-family: system-ui, sans-serif; }
   position: relative;
   min-height: inherit;
   min-width: 0;
-  row-gap: clamp(16px, 2vh, 24px);
+  padding: var(--scene-gutter);
+  padding-block: var(--scene-gutter-y);
+  row-gap: var(--scene-gap);
+  font-size: var(--body-type);
 }
 #root .scene > .ui > .body { min-width: 0; overflow: visible; }
+.ui h1 { font-size: var(--heading-type); line-height: 1.12; }
+#root .ui button:where(:not(.logo-home, .student, .option, .countblock, .speaker)) {
+  min-height: var(--control-target);
+  padding: .48em 1em;
+  font-size: var(--control-type);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.ui button > span[aria-hidden="true"] { font-size: 1.04em; }
+.ui .speaker { width: max(48px, 2.2em); min-height: max(48px, 2.2em); }
+.ui .speaker svg { width: 1.15em; height: 1.15em; min-width: 22px; min-height: 22px; }
+.ui .header { gap: var(--scene-gap); }
+.ui .header .right { gap: clamp(.5rem, .7vw, .875rem); }
+.ui .welcome {
+  padding: clamp(1.25rem, min(3.3vw, 6svh), 3.75rem);
+}
+.ui .welcome .heading { font-size: clamp(2rem, min(4.65vw, 8svh), 5rem); }
+.ui .welcome p { margin-block: .9em 1.15em; }
+.ui .selection > .panel { padding: var(--panel-space) calc(var(--panel-space) * 1.45); }
+.ui .lesson {
+  max-width: min(var(--content-width), 86rem);
+  padding-inline: clamp(.875rem, 2.1vw, 2.25rem);
+}
+.ui .report, .ui .activity-intro, .ui .activities { max-width: var(--content-width); }
+.ui .portal-card:not(.pin-card) { width: min(var(--content-width), 100%); }
+.ui .portal-card:not(.pin-card), .ui .pin-card { padding: var(--panel-space); }
+.ui .activity, .ui .metric, .ui .history { padding: var(--panel-space); }
+.ui .activity h2 { font-size: clamp(1.125rem, min(2vw, 3.1svh), 2rem); }
+.ui .activities, .ui .metrics { gap: var(--scene-gap); }
+.ui .activity img { object-fit: contain; }
 
 @media (width > 800px) {
-  .scene { background-attachment: fixed; }
+  .scene { background-attachment: fixed; background-position: center bottom; }
   .scene .hero-ground,
   .scene[data-page="4"] .celebration {
-    align-self: center;
-    height: clamp(300px, 62vh, 700px);
+    align-self: flex-end;
+    height: clamp(18rem, 57svh, 43rem);
+    margin-bottom: clamp(2rem, 8svh, 6rem);
+    padding-bottom: 0;
+    transform: none;
   }
+  .scene .hero-ground .hero { width: 100%; height: 100%; }
+  .scene .hero-ground:before { bottom: 0; height: clamp(12px, 2svh, 24px); }
+  .scene .hero-ground:after { bottom: 0; height: clamp(6px, 1svh, 12px); }
+  .scene .welcome { width: min(48%, 49rem); }
+  .scene[data-page="1"] .dynamic-students {
+    --student-width: clamp(11.75rem, min(14.4vw, 25svh), 17rem);
+    gap: var(--scene-gap);
+    max-width: calc(var(--cols) * var(--student-width) + (var(--cols) - 1) * var(--scene-gap));
+  }
+  .scene[data-page="1"] .student {
+    padding: clamp(.625rem, 1.4svh, 1.1rem);
+    gap: clamp(.375rem, 1svh, .75rem);
+    font-size: var(--control-type);
+  }
+  .scene[data-page="1"] .student img { height: clamp(8rem, 24svh, 17rem); }
+  .scene[data-page="1"] .student .coin-badge { font-size: clamp(.875rem, 1.15vw, 1.25rem); }
+  .scene[data-page="4"] .reward { width: 48%; gap: var(--scene-gap); }
+  .scene[data-page="4"] .reward-emblem { width: min(100%, clamp(19rem, 40vw, 36rem)); }
+  .scene[data-page="4"] .reward-emblem .star {
+    width: clamp(6rem, 14svh, 10rem);
+    height: clamp(5rem, 12svh, 9rem);
+  }
+  .scene[data-page="4"] .reward-emblem .ribbon {
+    height: auto;
+    aspect-ratio: 320 / 112;
+    background-size: contain;
+  }
+  .scene[data-page="4"] .reward-summary { min-width: min(90%, 24em); padding: var(--panel-space); }
+  .scene[data-page="4"] .reward .actions button { flex: 1 1 max-content; }
 }
 
 .ui .logo-home { width: clamp(120px, 22%, 280px); padding: 5px 12px; background: #fafafc; }
@@ -81,9 +155,9 @@ body, h1, h2, .heading { font-family: system-ui, sans-serif; }
 }
 
 @media (width > 800px) and (height <= 820px) {
-  .scene > .ui { padding-block: 18px; }
+  #root .scene { --scene-gutter-y: clamp(.875rem, 2svh, 1.125rem); }
   .scene[data-page="1"] .selection { gap: 16px; }
-  .activity img { max-height: 27vh; }
+  .activity img { width: min(100%, calc(30svh * 10 / 7)); justify-self: center; }
   .lesson { gap: 6px; padding-block: 12px; }
   .lesson .prompt, .lesson .spoken h1 { font-size: clamp(24px, 4.4vh, 36px); }
   .lesson h2 { font-size: clamp(18px, 3.5vh, 28px); }
