@@ -43,6 +43,7 @@ test('media fallback stops the effect before playing feedback voice', async ({ p
   // A stalled media clock can hit the production timeout. It must stop before voice starts.
   const effectStopped = effectEnded ?? effectPaused
   expect(effectStopped, JSON.stringify(samples)).toBeDefined()
+
   if (!effectEnded) expect(effectStopped!.ms).toBeLessThan(4500)
   expect(effectPlaying.ms).toBeLessThan(effectStopped!.ms)
   expect(effectStopped!.ms).toBeLessThan(voicePlaying.ms)
@@ -81,4 +82,5 @@ test('schedules decoded feedback voice immediately after the original SFX', asyn
   const gapMs = (voice.scheduled - effect.scheduled - effect.duration) * 1000
   expect(Math.abs(gapMs)).toBeLessThan(1)
   await info.attach('decoded-timing.json', { body: JSON.stringify({ effect, voice, gapMs }, null, 2), contentType: 'application/json' })
+
 })
