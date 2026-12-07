@@ -7,6 +7,7 @@ import { defaultActivities, numberWords, type Visual } from './learning/content'
 import { LearningManager } from './learning/session'
 import { ProgressManager, projectCoins } from './progress/manager'
 import { TeacherPortal } from './teacher'
+import { calculatePoints } from './reward'
 import './reference.css'
 import './production.css'
 
@@ -18,6 +19,7 @@ const cssAsset = (path: string) => 'url("' + (retainedImages.get(path) ?? mediaU
 
 const learning = new LearningManager({
   registry,
+  calculatePoints,
   loadAudio: paths => audio.preload(paths),
   recordResult: result => progress.recordResult(result),
   activeStudent: async id => (await progress.refreshRoster()).find(profile => profile.studentId === id),

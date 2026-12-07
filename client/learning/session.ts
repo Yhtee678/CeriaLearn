@@ -22,16 +22,9 @@ export interface LearningSession {
   readonly saveFailed?: boolean
 }
 
-export function calculatePoints(score: number, maxScore: number) {
-  if (!Number.isSafeInteger(score) || !Number.isSafeInteger(maxScore) || score < 0 ||
-      maxScore < 1 || score > maxScore || !Number.isSafeInteger(10 + 2 * score)) {
-    throw new RangeError('Invalid activity score')
-  }
-  return 10 + 2 * score
-}
-
 interface LearningDependencies {
   registry: ActivityRegistry
+  calculatePoints: (score: number, maxScore: number) => number
   loadAssets: (assets: readonly string[]) => Promise<void>
   loadAudio?: (assets: readonly string[]) => Promise<void>
   recordResult: (result: ActivityResult) => Promise<void>
@@ -156,7 +149,7 @@ export class LearningManager {
     const maxScore = state.questions.length
     await this.save(state, Object.freeze({
       attemptId: state.attemptId, studentId: state.student.studentId, activityId: state.activity.activityId,
-      score: state.score, maxScore, pointsEarned: calculatePoints(state.score, maxScore),
+      score: state.score, maxScore, pointsEarned: this.dependencies.calculatePoints(state.score, maxScore),
       completionTime: new Date().toISOString(),
     }))
   }
