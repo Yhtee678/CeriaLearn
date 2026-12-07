@@ -28,7 +28,7 @@ async function json(path: string, body?: unknown): Promise<unknown> {
     const delay = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(retry!) - Date.now()
     throw new ApiError(response.status, Math.max(0, delay || 0))
   }
-  try { return await response.json() } catch { throw new ApiError(422) }
+  try { return await response.json() } catch (error) { throw new ApiError(error instanceof SyntaxError ? 422 : 0) }
 }
 
 function profile(input: unknown): StudentProfile {
@@ -82,6 +82,7 @@ export class ProgressManager {
   private started = false
   private snapshotRequest?: Promise<boolean>
   private stale = true
+  private rosterStale = true
 
   start(listener: () => void) {
     if (this.started) return
@@ -108,6 +109,7 @@ export class ProgressManager {
 
   private onOffline = () => {
     this.stale = true
+    this.rosterStale = true
     this.listen()
   }
 
@@ -129,12 +131,15 @@ export class ProgressManager {
         if (!Array.isArray(body)) throw new ApiError(422)
         const profiles = validateProfiles(body.map(profile))
         await this.store.saveRoster(profiles, new Date().toISOString())
+        this.rosterStale = false
         this.notify()
         return profiles
       } catch (error) {
         if (!(error instanceof ApiError) || (error.status !== 0 && error.status < 500)) throw error
         const cached = await this.store.getRoster()
         if (!cached) throw error
+        this.rosterStale = true
+        this.notify()
         return cached.profiles
       }
     })
@@ -142,7 +147,7 @@ export class ProgressManager {
 
   async view() {
     const [cache, records] = await Promise.all([this.store.getRoster(), this.store.getRecords()])
-    return { cache, records, stale: this.stale || !navigator.onLine || !navigator.locks }
+    return { cache, records, rosterStale: this.rosterStale || !navigator.onLine, stale: this.stale || !navigator.onLine || !navigator.locks }
   }
 
   refreshSnapshot(): Promise<boolean> {
@@ -163,6 +168,7 @@ export class ProgressManager {
           ({ studentId, displayName, avatar })), snapshot.fetchedAt, snapshot)
       })
       this.stale = false
+      this.rosterStale = false
     } catch {
       this.stale = true
     }
