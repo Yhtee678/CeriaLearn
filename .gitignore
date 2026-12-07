@@ -9,3 +9,6 @@ data/
 coverage/
 playwright-report/
 test-results/
+
+# Provisioned media is local while redistribution clearance is pending.
+/public/assets/
