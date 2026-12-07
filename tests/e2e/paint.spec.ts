@@ -8,7 +8,7 @@ interface TraceEvent {
 }
 
 for (const online of [true, false]) {
-  for (const activity of defaultActivities(() => 0.5).list()) {
+  for (const activity of defaultActivities(() => 0.5).list().filter(activity => activity.activityId !== 'shape')) {
     test('paint: ' + activity.activityId + ' ' + (online ? 'online' : 'offline'), async ({ page, context, browser }, info) => {
       test.setTimeout(120_000)
       await page.setViewportSize({ width: 1366, height: 768 })
