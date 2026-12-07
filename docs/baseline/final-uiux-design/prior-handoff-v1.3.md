@@ -1,0 +1,50 @@
+# CeriaLearn — CP02 + CP03 Updated UI/UX Handoff v1.3
+Approved TD01–TD08 and AD01–AD06, 6 December 2026. Read requirements-baseline.md and system-design.md v1.3, learning-content-specification.md v1.0, delivery-plan.md v1.3. Preserve v7.2 Calm Blocky Playground; no new visual exploration or Figma edits without explicit authorization. This is an incremental design brief, not a verified inventory of existing Figma frames.
+
+## 1. Information architecture
+Home → Learning Area → Profile Selection → Activity Selection → Learn/Practise → Completion (CP01 unchanged). Home → Teacher PIN → Teacher Portal → Students / Reports → Lock or Logout → Home or locked entry. Students: Active/Archived filter, Add, Edit, Archive confirmation, Restore. Reports: select active or archived student, three existing metrics and synchronized history. No new dashboard analytics, accounts, account settings or hard delete. Default portal destination Students; Reports accessible via persistent navigation.
+
+## 2. Screen inventory
+| ID | Screen/state | Change |
+|---|---|---|
+| S01 | Welcome | Teacher Portal entry replaces unprotected reporting entry |
+| S02 | Profile Selection | Dynamic roster, loading, stale cache, empty, retry, archived selection invalidation |
+| S03 | Activity Selection | Refresh roster before new online session; invalid selection returns to S02 |
+| S04 | Learning Session | CP01 unchanged; started session retains student ID |
+| S05 | Completion | CP01 local-save-before-success and sync unchanged |
+| S06 | Teacher Reports | Protected route, active/archived selector, history and existing metrics |
+| S07 | Teacher PIN | New locked entry, verification, error, throttled, offline |
+| S08 | Student Management | New active/archived roster, add/edit/archive/restore actions |
+| S09 | Student Form | Shared add/edit dialog or page; validation, submitting, conflict |
+| S10 | Archive/Restore confirmation | Dialog states, preserve history explanation |
+These IDs are proposed handoff identifiers, not a mandate to rename existing v7.2 frames. Reuse existing components and portal shell; no additional landing dashboard required.
+
+## 3. User flows
+Login: Home → PIN → verify online → Students; wrong PIN stays locked; 429 shows retry delay; expired session returns PIN. Reports: authenticated → Reports → select student → loading → metrics/history or empty/error. Add: Students → Add → name/avatar → save → server success → refreshed list. Edit: select row → prefilled form → save version → success or conflict reload; no silent overwrite. Archive: select active row → confirmation explains removal from fresh learning list and history retained → confirm → archived filter. Restore: archived row → confirm → active list. Lock/logout: clear protected UI immediately; online revoke current session, offline mark logout pending and require reconnection before PIN. No impact on child pending sync. Cancel form returns list without mutation; warn on unsaved changes. Lost response: show uncertain outcome, refresh list before retry; no automatic duplicate creation.
+
+## 4. Forms and validation
+PIN: exactly six ASCII digits, string (leading zero preserved), masked input, numeric keyboard hint, accessible show/hide optional, paste supported, submit button, no PIN storage. Clear on failure/lock; generic invalid PIN message. Name: required, trim 1–40 Unicode code points, reject control characters; duplicate names allowed. Avatar: required, existing asset allowlist, accessible labels, no upload. ID/version/timestamps server-managed; show short ID only to distinguish duplicates. No sensitive fields. Inline field errors plus accessible summary; focus first invalid field. Disable duplicate submission; preserve draft on recoverable error while authenticated, discard protected draft on lock.
+
+## 5. Authentication states
+LOCKED, VERIFYING, AUTHENTICATED, INVALID_PIN, THROTTLED (Retry-After), SESSION_EXPIRED, OFFLINE_LOCKED, LOGOUT_PENDING, SERVER_UNAVAILABLE. Error states are UI substates, not extra backend session states. No protected content during session check, offline, expiry or browser-back revalidation. Ignore late responses after lock. No offline PIN verification. On reconnect pending revocation must finish or expiry confirmed before new PIN. No automatic reopening. Idle 15 min, absolute 8h; warning optional, no polling extension. Lock and Logout revoke current session, not other devices.
+
+## 6. Student management and error states
+Roster loading/active/archived/empty/no matches/error; form pristine/dirty/invalid/saving/success/failure/conflict; archive/restore confirmation/in progress/success/failure. 400 field validation; 401 lock; 403 request rejected; 404 reload list; 409 reload latest version before retry; 429 retry delay; 5xx/network retry or reconcile uncertain mutation. Do not display success until server confirmation. Archived history remains accessible, archived badge and restore action. Archive is not permanent deletion or immediate offline revocation. No active students: ask teacher to add one. Public roster cache fallback only network/5xx, stale indicator and last fetched time; no cache blocks start; successful empty list never replaced by seeds. Invalid response fails closed for new selection. Started session can finish even if archived remotely. Teacher portal online only; no cached reports or queued admin writes.
+
+## 7. Responsive and accessibility requirements
+Preserve tablet-first landscape and v7.2 visual tokens; reference 1024×768, 1366×768, 1920×1080 CSS px. Teacher portal desktop/tablet usable with touch and keyboard; tables may become stacked cards or bounded internal scrolling, no page-level horizontal overflow at supported tablet viewport. Primary touch targets >=48×48 CSS px; normal text contrast >=4.5:1, large >=3:1; visible focus, labels, logical tab order, accessible dialogs and focus restoration; feedback not colour-only. Child interface remains uncluttered, no PIN for learning, no admin controls inside practice. Phone portrait not required. Keep CP01 audio optional and initially off.
+
+## 8. UI acceptance criteria
+UI-CP02-01 Home routes to PIN before protected content; direct route checks session. UI-CP02-02 PIN leading zeros, masked input, errors, throttle and offline states designed. UI-CP02-03 Students and Reports navigation accessible at supported viewports. UI-CP02-04 Add/edit fields and validation match backend contract. UI-CP02-05 Archive/restore clearly distinguish active/archived and preserve history messaging. UI-CP02-06 Pending/failed/conflicting mutations never show false success. UI-CP02-07 Lock/logout/expiry/offline clear protected UI and require reauthentication. UI-CP02-08 Dynamic child roster handles loading/empty/stale/no-cache and refresh. UI-CP02-09 CP01 nine question types, cards, hints, score/reward and completion unchanged. UI-CP02-10 Reports retain three metrics and synchronized history, including archived students. UI-CP02-11 Keyboard/touch, contrast and responsive checks documented. UI-CP02-12 No sensitive data fields, PIN/token screenshots or real student information. UI review does not substitute for backend security tests.
+
+## 9. Handoff outputs
+Return incremental screen/component/state inventory, updated flows, v7.2-compatible mockups, validation/error annotations, responsive examples, asset reuse list and ui-ux-design.md update. Flag any conflict before changing baseline. Do not implement or edit Figma until explicitly authorized. All UI acceptance criteria untested; v7.2 frames not independently audited here.
+
+## 10. CP03 incremental audio handoff (approved)
+Preserve v7.2 Calm Blocky Playground and all CP02 portal flows. No new main destination. Existing Sound toggle remains master; add compact Audio Settings dialog/popover reachable from child navigation and learning screens. S01–S03: optional BGM; S04 Learn/Practice: no BGM, retain speaker replay and teaching feedback; S05: no BGM, optional celebration after local commit; S06–S10 teacher area silent. Asset preparation silent. Settings overlay does not change underlying route policy or reset session. No automatic audio previews.
+
+Fields: Sound on/off (default off), BGM on/off (default off), Music Volume 0–100 (20), Learning Voice 0–100 (60), SFX 0–100 (30). Show labels, values, visible focus and master-muted explanation; allow editing preferences while muted. Replay disabled or explained when master off, voice zero or asset unavailable; never silently unmute. Settings apply immediately, close returns focus and preserves current card/question, score and selection. Reset optional; if present restore defaults and stop sound. No account or student settings. No BGM preview in prohibited contexts.
+
+States: default/muted, enabled, individual channel zero, BGM enabled but context prohibited, replay available/playing/unavailable, playback blocked, missing audio, storage unavailable, offline retained audio/visual fallback. Avoid repeated modal errors; show relevant unobtrusive status. Hidden tab stops sound; no stale voice/SFX on return. Preserve visual feedback and completion even if audio fails. Maintain supported landscape viewports, primary 48×48 CSS px targets, keyboard/touch sliders, accessible names/values, contrast and focus restoration. No new phone requirement.
+
+UI-CP03-01 Master toggle and mute state clear; UI-CP03-02 independent labelled gains and BGM toggle; UI-CP03-03 settings preserve learning state; UI-CP03-04 replay respects mute and current context; UI-CP03-05 route policy and silent teacher area annotated; UI-CP03-06 celebration nonblocking and once after commit; UI-CP03-07 offline/error fallback states; UI-CP03-08 keyboard/touch/contrast/responsive review. Return incremental component/state inventory, settings mockup, event annotations, asset manifest and UI acceptance checklist. No Figma edits without explicit authorization; no implementation. See audio-behaviour-specification.md v1.0. All criteria untested; actual v7.2 frames not independently audited.
