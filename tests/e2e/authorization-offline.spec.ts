@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+﻿import { expect, test } from '@playwright/test'
 
 test('rejects malformed roster data, falls back only for network/server errors, and honors an empty list', async ({ page }) => {
   await page.goto('/')
@@ -28,6 +28,7 @@ test('clears teacher records immediately offline and requires PIN after pending 
   await page.getByRole('button', { name: 'Teacher Portal' }).click()
   await page.getByLabel('Teacher PIN').fill('183726')
   await page.getByRole('button', { name: 'Unlock' }).click()
+  await page.getByRole('button', { name: 'Students', exact: true }).click()
   await expect(page.getByText('Student 1', { exact: true })).toBeVisible()
   await context.setOffline(true)
   await expect(page.getByText('Reconnect to unlock the Teacher Portal.')).toBeVisible()

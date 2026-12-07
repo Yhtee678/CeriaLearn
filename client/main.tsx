@@ -1,7 +1,8 @@
 ﻿import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { StudentProfile } from '../shared/contracts'
-import { AudioController, mediaUrl, retainedImages } from './audio'
+import { AudioController } from './audio'
+import { mediaUrl, prepareImage, retainedImages } from './media'
 import { Art, Modal, Speaker } from './components'
 import { defaultActivities, numberWords, type Card, type Visual } from './learning/content'
 import { LearningManager } from './learning/session'
@@ -17,31 +18,19 @@ const progress = new ProgressManager()
 const audio = new AudioController()
 const cssAsset = (path: string) => 'url("' + (retainedImages.get(path) ?? mediaUrl(path)) + '")'
 
+const completionImages = ['hero/celebration.png', 'rewards/star.png', 'rewards/ribbon.svg', 'rewards/sparkles.svg',
+  'backgrounds/world-background-cloudless.webp', 'backgrounds/cloud-01.png', 'backgrounds/cloud-02.png', 'backgrounds/cloud-03.png']
+const rosterImages = ['icons/total-points.svg', ...Array.from({ length: 5 }, (_, i) => 'avatars/student-0' + (i + 1) + '.png')]
+const decorations = ['blue', 'purple', 'yellow'].map(color => 'decorations/block-' + color + '.svg')
+const activityImages = [...registry.list().map(activity => activity.cover), ...decorations]
+
 const learning = new LearningManager({
   registry,
   calculatePoints,
   loadAudio: paths => audio.preload(paths),
   recordResult: result => progress.recordResult(result),
   activeStudent: async id => (await progress.refreshRoster()).find(profile => profile.studentId === id),
-  loadAssets: async paths => {
-    await Promise.all([...new Set([...paths, 'hero/celebration.png', 'rewards/star.png', 'rewards/ribbon.svg', 'rewards/sparkles.svg', 'icons/total-points.svg',
-      'backgrounds/world-background-cloudless.webp', 'backgrounds/cloud-01.png', 'backgrounds/cloud-02.png', 'backgrounds/cloud-03.png'])].map(async path => {
-      if (retainedImages.has(path)) return
-      const response = await fetch(mediaUrl(path), { signal: AbortSignal.timeout(5000) })
-      if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/')) throw new Error('Learning image unavailable')
-      const url = URL.createObjectURL(await response.blob())
-      try {
-        const image = new Image()
-        image.src = url
-        await image.decode()
-        if (retainedImages.has(path)) URL.revokeObjectURL(url)
-        else retainedImages.set(path, url)
-      } catch (error) {
-        URL.revokeObjectURL(url)
-        throw error
-      }
-    }))
-  },
+  loadAssets: async paths => { await Promise.all(paths.map(path => prepareImage(path))) },
 })
 
 function Illustration({ visual }: { visual: Visual }) {
@@ -120,7 +109,7 @@ function Decorations({ clustered }: { clustered: boolean }) {
       style={{ left: x + '%', top: y + '%', width: size, height: size, transform: 'rotate(' + angle + 'deg)' }} />)}
     {clustered && clusters.map(({ x, y, blocks }) => <div key={x} className="decor cluster" style={{ left: x + '%', top: y + '%' }}>
       {blocks.map(([left, top, width, angle, color]) =>
-        <img key={color} src={mediaUrl('decorations/block-' + color + '.svg')} alt=""
+        <img key={color} src={retainedImages.get('decorations/block-' + color + '.svg') ?? mediaUrl('decorations/block-' + color + '.svg')} alt=""
           style={{ left, top, width, transform: 'rotate(' + angle + 'deg)' }} />)}
     </div>)}
   </div>
@@ -173,6 +162,21 @@ function App() {
     audio.route(shown)
     focus.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
+  }, [shown])
+
+  useEffect(() => {
+    const assets = shown === 0 ? rosterImages : shown === 1 ? activityImages : shown === 3 ? completionImages : []
+    if (!assets.length) return
+    const prepare = () => {
+      void Promise.allSettled(assets.map(path => prepareImage(path, 'low')))
+      if (shown === 3) void audio.preload(['audio/sfx/celebration-jingle.mp3'])
+    }
+    if (!window.requestIdleCallback) {
+      const timer = window.setTimeout(prepare, 0)
+      return () => window.clearTimeout(timer)
+    }
+    const idle = window.requestIdleCallback(prepare, { timeout: 450 })
+    return () => window.cancelIdleCallback(idle)
   }, [shown])
 
   useEffect(() => {
@@ -258,28 +262,28 @@ function App() {
         <header className="header">
           <button className="logo logo-home" onClick={() => navigate(0)} disabled={preparing || (session?.status === 'COMPLETING' && !session.saveFailed)} aria-label="CeriaLearn Home"><Art path="brand/logo.png" /></button>
           <div className="right">
-            {shown === 0 && <button onClick={() => navigate(5)}>Teacher Portal</button>}
+            {shown === 0 && <button onClick={() => navigate(5)} aria-label="Teacher Portal"><span className="header-wide">Teacher Portal</span><span className="header-compact" aria-hidden="true">Teacher</span></button>}
             {[1, 2, 5].includes(shown) && <button disabled={preparing} onClick={() => navigate(0)}>Home</button>}
-            {shown === 2 && <button disabled={preparing} onClick={() => navigate(1)}>Change Student</button>}
+            {shown === 2 && <button disabled={preparing} onClick={() => navigate(1)} aria-label="Change Student"><span className="header-wide">Change Student</span><span className="header-compact" aria-hidden="true">Student</span></button>}
             {shown === 3 && <button disabled={saving} onClick={() => navigate(2)}><span aria-hidden="true">← </span>Back</button>}
             {shown === 5 && teacherUnlocked && <button onClick={() => teacherLock.current()}>Lock Portal</button>}
             {shown !== 5 && <>
-              <button className="master-sound" aria-pressed={settings.soundEnabled} onClick={() => {
+              <button className="master-sound" aria-label={settings.soundEnabled ? 'Sound On' : 'Sound Off'} aria-pressed={settings.soundEnabled} onClick={() => {
                 audio.change({ soundEnabled: !settings.soundEnabled })
                 setSettings(audio.settings)
-              }}><span aria-hidden="true">{settings.soundEnabled ? '🔊' : '🔇'} </span>{settings.soundEnabled ? 'Sound On' : 'Sound Off'}</button>
-              <button onClick={() => setModal('audio')}>Audio Settings</button>
+              }}><span aria-hidden="true">{settings.soundEnabled ? '🔊' : '🔇'} </span><span className="header-wide">{settings.soundEnabled ? 'Sound On' : 'Sound Off'}</span><span className="header-compact" aria-hidden="true">{settings.soundEnabled ? 'On' : 'Off'}</span></button>
+              <button onClick={() => setModal('audio')} aria-label="Audio Settings"><span className="header-wide">Audio Settings</span><span className="header-compact" aria-hidden="true">Audio</span></button>
             </>}
           </div>
         </header>
         <div className="body" ref={focus} tabIndex={-1}>
-          {shown === 0 && <>
+          {shown === 0 && <div className="scene-composition">
             <section className="panel welcome"><h1 className="heading">Welcome to<br /><span className="purple">CeriaLearn!</span></h1>
               <p>Learn, play and grow together.</p>
               <button className="yellow" onClick={() => navigate(1)}><span aria-hidden="true">▶ </span>Start Learning</button>
             </section>
             <div className="hero-ground"><Art path="hero/welcome.png" className="hero" /></div>
-          </>}
+          </div>}
           {shown === 1 && <section className="selection">
             <div className="panel"><h1>Who is learning today?</h1></div>
             {rosterState === 'loading' && <p role="status">Loading students…</p>}
@@ -360,7 +364,7 @@ function App() {
                 </button></div>
             </>}
           </section>}
-          {shown === 4 && session?.result && <>
+          {shown === 4 && session?.result && <div className="scene-composition">
             <div className="hero-ground celebration"><Art path="hero/celebration.png" className="hero" /></div>
             <section className="reward">
               <div className="reward-emblem">
@@ -384,7 +388,7 @@ function App() {
                 <button disabled={preparing} onClick={() => navigate(2)}>Continue Learning</button>
                 <button disabled={preparing} onClick={() => navigate(1)}>Change Student</button></div>
             </section>
-          </>}
+          </div>}
           {shown === 5 && <TeacherPortal onLockReady={onLockReady} onUnlockedChange={setTeacherUnlocked} activityTitle={id => registry.get(id)?.title ?? id} />}
         </div>
         {modal === 'exit' && <Modal className="confirmation-dialog" title="Leave this activity?" close={() => setModal(undefined)}>

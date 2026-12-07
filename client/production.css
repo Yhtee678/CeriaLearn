@@ -123,8 +123,40 @@ body, h1, h2, .heading { font-family: system-ui, sans-serif; }
 .ui .audio-dialog button.primary { width: 100%; }
 .ui .option.correct:disabled { border-color: #28784c; background: #e4f1e7; }
 .ui .option.retry { color: #1f2a44; }
+.header-compact { display: none; }
+.scene-composition { display: contents; }
+@media (width > 800px) {
+  .scene-composition {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .83fr);
+    align-items: center;
+    width: min(100%, clamp(57rem, 132svh, 85rem));
+    gap: clamp(1.25rem, min(3vw, 5svh), 3rem);
+  }
+  .scene[data-page="4"] .scene-composition { grid-template-columns: minmax(0, .78fr) minmax(0, 1fr); }
+  .scene .scene-composition .welcome,
+  .scene[data-page="4"] .scene-composition .reward { width: 100%; }
+  .scene .scene-composition .hero-ground {
+    width: 100%;
+    height: clamp(19rem, 61svh, 44rem);
+    margin: 0;
+    align-self: center;
+    transform: translateY(clamp(.75rem, 3svh, 2rem));
+  }
+}
 @media (max-width: 600px) {
-  .header .right { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #root .header .right { width: 100%; display: flex; flex-wrap: wrap; gap: .375rem; }
+  #root .header .right button {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 48px;
+    max-width: 100%;
+    padding-inline: .4em;
+  }
+  .header-wide { display: none; }
+  .header-compact { display: inline; }
+  .scene[data-page="0"] .scene-composition .hero-ground { height: clamp(14.5rem, 66vw, 19rem); }
+  .scene[data-page="0"] .scene-composition .hero { max-width: 19rem; }
   .ui dialog { padding: 16px; }
   .welcome .actions { flex-wrap: wrap; }
 }
@@ -135,9 +167,6 @@ body, h1, h2, .heading { font-family: system-ui, sans-serif; }
 .cloud-2 { --cloud-width: 17%; --cloud-top: 4%; --cloud-duration: 93s; --cloud-delay: -59s; --cloud-position: 54%; }
 .cloud-3 { --cloud-width: 13%; --cloud-top: 12%; --cloud-duration: 78s; --cloud-delay: -65s; --cloud-position: 80%; }
 @keyframes sky-motion { from { left: -19%; } to { left: 102%; } }
-@media (max-width: 600px) {
-  .scene[data-page="0"] .right button:first-child { grid-column: 1 / -1; }
-}
 @media (prefers-reduced-motion: reduce) {
   .sky-clouds .cloud { animation: none; left: var(--cloud-position); }
 }

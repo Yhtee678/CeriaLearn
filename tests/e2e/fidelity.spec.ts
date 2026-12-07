@@ -164,6 +164,8 @@ for (const [width, height] of viewports) {
       await app.getByRole('button', { name: 'Unlock' }).click()
       await reference.getByRole('button', { name: 'Unlock portal' }).click()
       await reference.getByRole('button', { name: 'Students', exact: true }).click()
+      await expect(app.getByRole('heading', { name: 'Learning Reports' })).toBeVisible()
+      await app.getByRole('button', { name: 'Students', exact: true }).click()
       await expect(app.getByRole('heading', { name: 'Student Management' })).toBeVisible()
       await capture(reference, info, 'teacher-students', 'prototype')
       await capture(app, info, 'teacher-students', 'production')

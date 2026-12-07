@@ -10,6 +10,6 @@ const app = createApp(db, {
   pinHash: salt.toString('hex') + ':' + scryptSync('183726', salt, 64).toString('hex'),
   csrfSecret: randomBytes(32).toString('hex'),
 })
-app.use('/media', express.static('.reference/CeriaLearn-Consolidated-UIUX-Handoff-v2.1/public/assets'))
+app.use('/media', express.static('.reference/CeriaLearn-Consolidated-UIUX-Handoff-v2.1/public/assets', { maxAge: '1d' }))
 app.use(express.static('dist'))
 app.listen(3100, '127.0.0.1')

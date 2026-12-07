@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { mediaUrl, retainedImages } from './audio'
+import { mediaUrl, retainedImages } from './media'
 
 export function Art({ path, alt = '', className }: { path: string; alt?: string; className?: string }) {
   return <img src={retainedImages.get(path) ?? mediaUrl(path)} alt={alt} className={className} />

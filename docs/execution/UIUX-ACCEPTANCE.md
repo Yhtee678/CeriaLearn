@@ -1,4 +1,4 @@
-# Consolidated UI/UX acceptance criteria
+﻿# Consolidated UI/UX acceptance criteria
 All formal checks NOT TESTED; requester accepted prototype appearance/interaction only. Record viewport/device, steps, expected/actual, evidence, result. Engineering retains all baseline tests; this checklist does not replace them.
 
 | ID | Expected result |
@@ -15,7 +15,7 @@ All formal checks NOT TESTED; requester accepted prototype appearance/interactio
 | UX-C10 | Exit cancel preserves state; confirm discards unfinished; save blocks exit; failure retry same result or explicit discard. |
 | UX-C11 | Completion after local commit only, correct reward, Try Again distinct result, no duplicate points; personal totals and synchronized reports reconcile. |
 | UX-C12 | Teacher PIN protects direct access, leading zeros, mask/show, invalid/throttle/offline/error; lock/logout/expiry clear protected content. |
-| UX-C13 | Students default; active/archived list, add/edit validation, five avatars, archive/restore confirmation, history retained. |
+| UX-C13 | Reports opens after successful teacher authentication. Students remains available with active/archived list, add/edit validation, five avatars, archive/restore confirmation, history retained. |
 | UX-C14 | Teacher mutations pending/error/conflict never false success; draft preserved on recoverable error, cleared on lock. |
 | UX-C15 | Reports active/archived selection, synchronized metrics/history, loading/empty/error distinct; no pending local records or fabricated data. |
 | UX-C16 | Audio defaults, independent gains, mute/replay, settings preserve state, storage/hidden/error/offline fallback. |
@@ -27,3 +27,7 @@ All formal checks NOT TESTED; requester accepted prototype appearance/interactio
 | UX-C22 | Representative learner and target-device evaluation recorded; no clinical efficacy or mastery claims. |
 
 Prior CP02/CP03 criteria and DF-specific checks retained in appendix for traceability.
+
+## Production navigation amendment
+
+Successful teacher authentication opens Reports. The Students tab remains available for roster management. This approved amendment supersedes the Students default in the frozen engineering documents. The existing session, logout, and reporting contracts continue to apply.

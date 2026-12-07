@@ -62,7 +62,7 @@ export function TeacherPortal({ onLockReady, onUnlockedChange, activityTitle }: 
   const [visible, setVisible] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const [tab, setTab] = useState<'students' | 'reports'>('students')
+  const [tab, setTab] = useState<'students' | 'reports'>('reports')
   const [filter, setFilter] = useState<Filter>('active')
   const [profiles, setProfiles] = useState<ManagedStudentProfile[]>()
   const [reportId, setReportId] = useState('')
@@ -199,7 +199,7 @@ export function TeacherPortal({ onLockReady, onUnlockedChange, activityTitle }: 
     try {
       const result = await post<Session>('/teacher/auth/login', { pin })
       if (version === guard.current) {
-        setTab('students')
+        setTab('reports')
         setFilter('active')
         setSession(result)
       } else {

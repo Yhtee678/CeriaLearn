@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test'
 import { defaultActivities } from '../../client/learning/content'
 
-test('records separate media onset and orders correct effect before feedback voice', async ({ page }, info) => {
+test('media fallback stops the effect before playing feedback voice', async ({ page }, info) => {
   const activity = defaultActivities(() => 0.5).get('colour')!
   const question = activity.getQuestions()[0]
   const correct = question.options.findIndex(option => option.optionId === question.correctOptionId)
-  await page.addInitScript(() => { Math.random = () => 0.5 })
+  await page.addInitScript(() => { Math.random = () => 0.5; Object.defineProperty(window, 'AudioContext', { value: undefined }) })
   await page.goto('/')
   await page.getByRole('button', { name: 'Sound Off' }).click()
   await page.getByRole('button', { name: 'Start Learning' }).click()
@@ -43,7 +43,42 @@ test('records separate media onset and orders correct effect before feedback voi
   // A stalled media clock can hit the production timeout. It must stop before voice starts.
   const effectStopped = effectEnded ?? effectPaused
   expect(effectStopped, JSON.stringify(samples)).toBeDefined()
-  if (!effectEnded) expect(effectStopped!.ms).toBeGreaterThanOrEqual(2400)
+  if (!effectEnded) expect(effectStopped!.ms).toBeLessThan(4500)
   expect(effectPlaying.ms).toBeLessThan(effectStopped!.ms)
   expect(effectStopped!.ms).toBeLessThan(voicePlaying.ms)
+})
+
+test('schedules decoded feedback voice immediately after the original SFX', async ({ page }, info) => {
+  await page.addInitScript(() => {
+    Math.random = () => 0.5
+    const starts: Array<{ scheduled: number; duration: number; clock: number; trailingSilence: number }> = []
+    Object.assign(window, { feedbackStarts: starts })
+    const start = AudioBufferSourceNode.prototype.start
+    AudioBufferSourceNode.prototype.start = function(when = 0, offset = 0, duration?) {
+      const buffer = this.buffer!
+      const samples = buffer.getChannelData(0)
+      let last = samples.length - 1
+      while (last >= 0 && Math.abs(samples[last]) < .006) last--
+      starts.push({ scheduled: when, duration: buffer.duration, clock: this.context.currentTime,
+        trailingSilence: (samples.length - 1 - last) / buffer.sampleRate })
+      if (duration === undefined) return start.call(this, when, offset)
+      return start.call(this, when, offset, duration)
+    }
+  })
+  const question = defaultActivities(() => 0.5).get('colour')!.getQuestions()[0]
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Sound Off' }).click()
+  await page.getByRole('button', { name: 'Start Learning' }).click()
+  await page.getByRole('button', { name: /Student 2/ }).click()
+  const ready = page.waitForResponse(response => response.url().endsWith('/audio/feedback/correct.mp3') && response.ok())
+  await page.getByRole('button', { name: 'Play Colour Recognition' }).click()
+  await (await ready).finished()
+  await page.getByRole('button', { name: 'Skip to Practice' }).click()
+  await page.locator('.option').nth(question.options.findIndex(option => option.optionId === question.correctOptionId)).click()
+  const read = () => page.evaluate(() => (window as unknown as { feedbackStarts: Array<{ scheduled: number; duration: number; clock: number; trailingSilence: number }> }).feedbackStarts)
+  await expect.poll(async () => (await read()).length).toBe(2)
+  const [effect, voice] = await read()
+  const gapMs = (voice.scheduled - effect.scheduled - effect.duration) * 1000
+  expect(Math.abs(gapMs)).toBeLessThan(1)
+  await info.attach('decoded-timing.json', { body: JSON.stringify({ effect, voice, gapMs }, null, 2), contentType: 'application/json' })
 })

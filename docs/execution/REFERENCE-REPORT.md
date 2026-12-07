@@ -56,3 +56,15 @@ Production now uses shared width- and height-aware tokens for typography, contro
 Local comparison captures are under `test-results/ui-polish-final`. They can be reproduced with `npm run test:e2e -- fidelity --workers=3 --output=test-results/ui-polish-final`. Set `CERIA_VISUAL_BEFORE` to a previous local Vite build directory to include before captures.
 
 Verification passed lint, build and type checking, six unit/API tests, six visual comparison cases and 12 focused browser regressions. The desktop comparison confirmed the default roster and learning flows, including the expanded count example, fit at the approved landscape sizes. The larger roster and portrait views continue to scroll where their content requires it.
+
+## Production experience refinement
+
+Welcome warms the approved avatars and coin image. Student Selection warms the activity covers and decorations. Session entry waits for decoded learning images, and gameplay prepares celebration media independently. Static media has a one-day cache lifetime. In a local cold-to-warm browser run, the fifth avatar and Number Recognition cover each transferred once. The initial roster request took about 5 ms on loopback, and the avatar and cover transferred in about 13 ms each. No roster request ran on Welcome. A delayed roster response showed a localized loading message. Holding the celebration image request open did not delay the first learning card.
+
+Correct and retry assets are decoded ahead of use and scheduled consecutively on the same audio clock. The correct effect had about 121 ms below the diagnostic PCM threshold at the end of its 760 ms buffer. The approved asset is preserved in full. The fallback still stops the effect before starting the voice and has a bounded deadline. Browser scheduling measurements and HTML media events do not establish physical-device audibility.
+
+Reports opens on successful teacher authentication under the [navigation amendment](UIUX-ACCEPTANCE.md). Welcome and Completion use a centered landscape composition. The mobile header uses one controls row at the approved portrait sizes with the full accessible names and 48 px targets. Composition captures are stored locally in `test-results/experience-visual-final`.
+
+Final browser evidence is in `test-results/experience-final.json`. The 24 regression cases and six unit/API tests passed after lint and build. All 180 correct-answer paints were within 100 ms, with a 30.391 ms maximum. The decoded feedback pair had a 0 ms scheduled gap. With the media fallback forced, the measured pause-to-voice-playing gap was 49.6 ms in silent-output Edge. The cross-tab lock can still delay a local save behind a reconciliation request already in flight.
+
+The six viewport comparison runs passed. Reviewed captures show the centered Welcome and Completion compositions and the compact controls row at 360, 390, and 430 CSS pixels.

@@ -14,6 +14,17 @@ async function expectDocumentShell(page: Page, width: number, height: number) {
   await expect(shell).toHaveCSS('overflow-y', 'visible')
   await expect(shell.locator('.ui > .body')).toHaveCSS('overflow-y', 'visible')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  if (width <= 430) {
+    const controls = await shell.locator('.header .right button').evaluateAll(buttons => buttons.map(button => {
+      const { y, width, height } = button.getBoundingClientRect()
+      return { y, width, height }
+    }))
+    expect(new Set(controls.map(control => control.y)).size).toBe(1)
+    for (const control of controls) {
+      expect(control.width).toBeGreaterThanOrEqual(48)
+      expect(control.height).toBeGreaterThanOrEqual(48)
+    }
+  }
 }
 
 for (const [width, height] of [[1024, 768], [1366, 768], [1920, 1080], [360, 800], [390, 844], [430, 932]]) {
@@ -94,6 +105,7 @@ for (const [width, height] of [[1024, 768], [1366, 768], [1920, 1080], [360, 800
     await expectDocumentShell(page, width, height)
     await page.getByLabel('Teacher PIN').fill('183726')
     await page.getByRole('button', { name: 'Unlock' }).click()
+    await page.getByRole('button', { name: 'Students', exact: true }).click()
     await expect(page.getByRole('button', { name: 'Add Student' })).toBeVisible()
     await expectDocumentShell(page, width, height)
     await page.getByRole('button', { name: 'Reports', exact: true }).click()

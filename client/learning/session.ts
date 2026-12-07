@@ -67,7 +67,7 @@ export class LearningManager {
       void this.dependencies.loadAudio?.([
         ...questions.map(question => question.instructionAudio), ...cards.map(card => card.audio),
         'audio/sfx/button-click.mp3', 'audio/sfx/correct.mp3', 'audio/sfx/retry.mp3',
-        'audio/feedback/correct.mp3', 'audio/feedback/retry.mp3', 'audio/sfx/celebration-jingle.mp3',
+        'audio/feedback/correct.mp3', 'audio/feedback/retry.mp3',
       ]).catch(() => {})
       await this.dependencies.loadAssets(assets)
       this.publish({
