@@ -30,11 +30,16 @@ describe('teacher security and student management', () => {
       expect(login.status).toBe(200)
       expect(login.headers.get('cache-control')).toBe('no-store')
       const cookie = login.headers.get('set-cookie') ?? ''
+      expect(cookie).not.toContain('Domain=')
+      const originalSession = db.prepare('SELECT token_hash, last_seen_at FROM teacher_sessions').get()!
+      expect(originalSession.token_hash).not.toBe(cookie.split(';')[0].split('=')[1])
       expect(cookie).toContain('HttpOnly')
       expect(cookie).toContain('SameSite=Strict')
       const { csrfToken } = await login.json()
       const session = { Cookie: cookie.split(';')[0] }
       const authorized = { ...session, 'X-CSRF-Token': csrfToken }
+      expect((await request('/teacher/auth/session', 'GET', undefined, session)).status).toBe(200)
+      expect(db.prepare('SELECT last_seen_at FROM teacher_sessions').get()?.last_seen_at).toBe(originalSession.last_seen_at)
       const values = { displayName: 'Test learner', avatar: 'avatars/student-01.png' }
       expect((await request('/teacher/students', 'POST', values, session)).status).toBe(403)
       const created = await request('/teacher/students', 'POST', values, authorized)
@@ -48,6 +53,15 @@ describe('teacher security and student management', () => {
       expect(await (await request('/progress?studentId=' + studentId, 'GET', undefined, session)).json()).toEqual([])
       expect((await request('/teacher/auth/logout', 'POST', {}, authorized)).status).toBe(204)
       expect((await request('/teacher/auth/session', 'GET', undefined, session)).status).toBe(401)
+
+      const idleLogin = await request('/teacher/auth/login', 'POST', { pin })
+      const idleCookie = { Cookie: idleLogin.headers.get('set-cookie')!.split(';')[0] }
+      db.prepare('UPDATE teacher_sessions SET last_seen_at = ?').run(Date.now() - 16 * 60_000)
+      expect((await request('/teacher/students?status=all', 'GET', undefined, idleCookie)).status).toBe(401)
+      const absoluteLogin = await request('/teacher/auth/login', 'POST', { pin })
+      const absoluteCookie = { Cookie: absoluteLogin.headers.get('set-cookie')!.split(';')[0] }
+      db.prepare('UPDATE teacher_sessions SET expires_at = ?').run(Date.now() - 1)
+      expect((await request('/progress?studentId=ST001', 'GET', undefined, absoluteCookie)).status).toBe(401)
 
       for (let i = 0; i < 5; i++) {
         expect((await request('/teacher/auth/login', 'POST', { pin: '000000' })).status).toBe(401)

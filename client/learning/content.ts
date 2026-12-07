@@ -1,4 +1,4 @@
-import bank from '../../shared/question-bank.json'
+import bank from '../../shared/question-bank.json' with { type: 'json' }
 
 export interface Visual {
   kind: 'text' | 'swatch' | 'circle' | 'image' | 'quantity'
@@ -143,6 +143,18 @@ class BankActivity extends Activity {
   }
 }
 
+class ColourRecognition extends BankActivity {
+  constructor(random: () => number) { super('colour', 'Colour Recognition', 'CR', random) }
+}
+
+class NumberRecognition extends BankActivity {
+  constructor(random: () => number) { super('number', 'Number Recognition', 'NR', random) }
+}
+
+class PictureMatching extends BankActivity {
+  constructor(random: () => number) { super('picture', 'Picture Matching', 'PM', random) }
+}
+
 export class ActivityRegistry {
   constructor(private readonly activities: readonly Activity[]) {}
 
@@ -153,8 +165,8 @@ export class ActivityRegistry {
 
 export function defaultActivities(random = Math.random) {
   return new ActivityRegistry([
-    new BankActivity('colour', 'Colour Recognition', 'CR', random),
-    new BankActivity('number', 'Number Recognition', 'NR', random),
-    new BankActivity('picture', 'Picture Matching', 'PM', random),
+    new ColourRecognition(random),
+    new NumberRecognition(random),
+    new PictureMatching(random),
   ])
 }
