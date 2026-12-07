@@ -33,6 +33,6 @@ npm test
 npm run test:e2e -- --workers=1
 ```
 
-Browser tests use local Microsoft Edge, provisioned runtime media, and a temporary in-memory SQLite database. The visual comparison also needs the extracted private prototype in `.reference`. To compare with a baseline build, set `CERIA_VISUAL_BEFORE` to its local build directory. Captures and traces are written to ignored `test-results` directories.
+Browser tests use local Microsoft Edge, provisioned runtime media, and a temporary in-memory SQLite database. The visual comparison also needs the extracted private prototype in `.reference`. To compare with a baseline build, set `CERIA_VISUAL_BEFORE` to its local build directory. For the corrected production baseline, also set `CERIA_VISUAL_BEFORE_MODE=corrected-baseline` so the comparison expects equal desktop student-card widths. Captures and traces are written to ignored `test-results` directories.
 
 See the [reference report](docs/execution/REFERENCE-REPORT.md), [acceptance matrix](docs/execution/acceptance-matrix.csv), and [member guides](docs/member-kits). The supervised assignment environment uses fictional data. Loaded sessions can continue offline and the teacher portal requires connectivity.

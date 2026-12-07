@@ -14,4 +14,4 @@ The v8.9 restoration supplies the approved colour examples as card presentation 
 
 ## Release-readiness handoff
 
-Open client/learning/LearningScreen.tsx and trace the three-entry registry through LearningManager into client/reward.ts. Demonstrate an incorrect answer and hint, Back to Learn, Resume Practice, and the saved reward. Run npm test to verify 45 questions and the 2/2/1 sampling contract. Shape remains experiment-only and historical activity IDs render as labels in reports.
+Open `client/learning/LearningScreen.tsx` and trace the three-entry registry through LearningManager into `client/reward.ts`. Demonstrate a retry hint, Back to Learn, Resume Practice, and Try Again. The suite checks all 45 bank entries, the 2/2/1 sampling contract, a second completed attempt with a distinct ID, and preservation of the original result when a lock timeout requires Retry Save. Shape remains experiment-only, and historical activity IDs render as labels in reports.

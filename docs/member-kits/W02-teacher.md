@@ -1,6 +1,6 @@
 # W02 Security and teacher portal
 
-Base `ec21fcb`, head `409c15b`, integration `c9b1bea`. Run `git diff ec21fcb..409c15b`. This branch needs W01's migrated tables. The teacher screens and client report calculation are in W05 (`client/teacher.tsx` and `client/report.ts`).
+Historical workstream base `ec21fcb`, head `409c15b`, integration `c9b1bea`. Run `git diff ec21fcb..409c15b`. This branch needs W01's migrated tables. Current paths are listed in the release-readiness handoff.
 
 - `server/teacher.ts` verifies salted PIN hashes, reserves throttle capacity, stores token digests, checks both expiry limits and validates Origin/CSRF. It handles versioned roster writes and protected history.
 - Follow README to set a local PIN. Test a failed login, direct protected reads, stale version, archive/restore and logout replay. Review scope before using any learner data.

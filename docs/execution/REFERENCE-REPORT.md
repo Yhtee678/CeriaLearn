@@ -118,3 +118,52 @@ git diff 03e779f..HEAD
 ```
 
 The five team guides describe the actual candidate files and demonstration paths. Prior branch history is retained for attribution. Candidate review and release approval remain with the owner.
+
+## Final corrective and evidence pass
+
+The corrective implementation is `bc5457e`, from clean checkpoint `0b7851f` on `refactor/release-readiness`. The final tested tree at `73dbf30` also restores the seeded roster after the test-only profile workflow. The documentation commit above it records this pass. Earlier sections describe their respective checkpoints. The exact registry check verifies the three official activities and 45 approved questions. One browser test uses an unregistered historical ID solely to verify report compatibility. The old teacher component and previous CSS locations were already absent. The original Shape branch at `4161961`, the isolated reproduction at `b89e86b`, and all existing workstream branches are preserved.
+
+### Lock acquisition and recovery
+
+The shared coordination helper now requests the same-origin progress lock with an abort signal and a six-second acquisition timer. The timer gives a preceding five-second HTTP request time for its accompanying local transaction. Acquisition clears the timer before the operation begins. A queued request rejected with `ProgressLockTimeoutError` runs no operation. Commit, roster refresh, snapshot refresh and sync still use the same lock and transaction boundaries. The existing no-Web-Locks fallback remains available, with fresh coin reconciliation disabled in that case.
+
+A completion timeout reaches the existing save-error screen. Retry Save keeps the original immutable result and Attempt ID. Success still follows IndexedDB commit. A background sync acquisition failure leaves the pending record and its transport retry metadata intact. The scan reschedules using the existing two-second recovery delay, and a timed-out snapshot leaves the displayed total stale until a later successful refresh. Roster acquisition failure follows the existing caller error path. Sustained contention can still require a later retry. The six seconds cover acquisition only.
+
+Headless Edge passed the focused temporary-contention, completion-timeout and background-timeout cases. Tests held the actual same-origin lock in another page, inspected IndexedDB and backend receipts, and verified cancellation removed the queued save request. Retry submitted the original ID and one reward, then reconciled the cumulative total. In the background case, a timeout left pending contents unchanged and the worker completed after release without a page error. Expanded tests also verified cold and warm roster failures, all bank definitions, a second completed Try Again attempt, and teacher report count, average, points and exclusion of pending records.
+
+The first combined browser run at `bc5457e` passed 30 functional cases. All six visual cases failed because a roster management test had left an extra active test profile in the shared in-memory database. The test now verifies the public list immediately after archive and restore and archives its fixture at the end. The production assertions and visual roster expectation are unchanged.
+
+### Final local gate
+
+On Windows AMD64 with Node 24.14.0 and headless Edge 158.0.4370.61, `npm run lint`, `npm run typecheck`, and `npm run build` passed. `npm test` passed six unit/API cases in four files. The focused command `npm run test:e2e -- --grep "already-held|lock timeout" --workers=1` passed all three cases on the corrective implementation.
+
+On `73dbf30`, `npm run test:e2e -- --workers=1 --reporter=list,json --output=test-results/corrective-verified` passed all 36 cases with zero skips or flaky results. This includes the three focused cases and the six comparisons against v8.9 at 1024×768, 1366×768, 1920×1080, 360×800, 390×844 and 430×932. The run used `CERIA_VISUAL_BEFORE=.reference/release-baseline` and `CERIA_VISUAL_BEFORE_MODE=corrected-baseline`. The build retained CSS asset `index-Cu20mNXO.css`. Reviewed final Completion captures at tablet, desktop and narrow portrait. Their layout agrees with prior captures, with a higher total from the combined test run. The broader earlier screenshot review remains applicable.
+
+The final paint rerun used sound-on, muted-output Edge at 1366×768. Click markers and compositor frames yielded 30 correct and 30 retry cues per activity in each of the online and offline conditions. Retry hints were separately asserted visible. All 360 samples met 100 ms. Median was 13.717 ms, P95 was 21.872 ms and maximum was 56.906 ms. Separately, decoded audio had a nominal 0 ms scheduling gap, and forced media fallback measured 44.6 ms from pause to voice playing. These audio timings are browser events. [Quality evidence](quality-evidence.json) retains raw sample arrays and earlier runs.
+
+### Acceptance disposition
+
+The 148 acceptance criteria remain intact. At `0b7851f` the matrix had 46 PASS, 101 NOT TESTED and one BLOCKED. It now records **67 PASS, 80 NOT TESTED and one BLOCKED**. Reconciliation promoted 22 rows and reclassified the current full Shape regression as partial while preserving the historical result. The 80 open rows comprise 71 with partial evidence, six missing executable verification, two requiring deployment checks, and one requiring human and physical-device evaluation. The blocked criterion requires authorized learner evaluation and physical devices. These status counts describe verification coverage. Composite criteria stay open when any required claim lacks evidence. The [matrix](acceptance-matrix.csv) records the evidence and gap per criterion.
+
+### Review and release gates
+
+The authorized local provisioning workflow and unified development startup remain as documented in the [README](../../README.md). A final local `npm run setup` validated all 107 provisioned assets and the existing teacher configuration. The clean-checkout installation and combined startup evidence belongs to the earlier runtime setup checkpoint. Teacher authentication still opens Reports. All five member guides reflect the current file layout. The Assignment 1 report and historical decisions remain in place.
+
+The local engineering gate passed, and the candidate is suitable for owner review. Full assistive-technology, touch, audio and physical-device checks, HTTPS deployment checks, learner evaluation, hosted CI for this candidate and independent owner review remain open. Academic submission still depends on lecturer approval and applicable AI-use policy. Public distribution still depends on asset redistribution rights and a separate owner release decision.
+
+Run from a provisioned checkout with the private prototype and local Edge available.
+
+```powershell
+git switch refactor/release-readiness
+git status --short --branch
+git rev-parse HEAD
+git diff 0b7851f..HEAD
+npm ci
+npm run setup
+npm run lint
+npm run typecheck
+npm run build
+npm test
+npm run test:e2e -- --workers=1
+npm run test:e2e -- --grep "already-held|lock timeout" --workers=1
+```

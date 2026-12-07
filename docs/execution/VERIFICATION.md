@@ -1,5 +1,5 @@
 # Verification and reference release gates
-All NOT TESTED. Maintain one machine-readable AC matrix (ID, source, test ID, expected, actual, status, commit, evidence path, reviewer). Extract the 111 unique IDs from frozen requirements; map UX-F01–15, LC-T01–10, CP02-T01–14, AU-T01–10, COIN-01–12 and DF01–07 scenarios. Do not count an automated test as evidence for an unrelated criterion. Status PASS/FAIL/BLOCKED/NOT TESTED; manual checks require actual observation. Save raw output, screenshots/traces, environment and timestamps; redact secrets. Do not commit sensitive logs.
+The [acceptance matrix](acceptance-matrix.csv) records the current status and evidence for each criterion. It started with all criteria untested. Map the 111 engineering criteria and the UX-F01–15, LC-T01–10, CP02-T01–14, AU-T01–10, COIN-01–12 and DF01–07 scenarios to the tests that actually exercise them. Status values are PASS, FAIL, BLOCKED and NOT TESTED. Partial evidence belongs in the row with the remaining gap. Manual checks require actual observation. Save raw output, screenshots, traces, environment and timestamps. Redact secrets before recording evidence.
 
 | Gate | Required evidence |
 |---|---|
