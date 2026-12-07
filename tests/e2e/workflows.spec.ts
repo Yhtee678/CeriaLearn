@@ -1,5 +1,7 @@
 ﻿import { expect, test, type Page } from '@playwright/test'
 
+import type { ActivityResult, LocalProgressRecord } from '../../shared/contracts'
+
 async function begin(page: Page, name: string, student: string) {
   await page.goto('/')
   await page.getByRole('button', { name: 'Start Learning' }).click()
@@ -138,6 +140,14 @@ test('recovers multiple pending results after backend outage and reload across i
     await begin(learner, 'Colour Recognition', 'Student 2')
     await finish(learner)
     await expect.poll(() => posted.size).toBe(2)
+    await report.goto(new URL('/', page.url()).href)
+    await report.getByRole('button', { name: 'Teacher Portal' }).click()
+    await report.getByLabel('Teacher PIN').fill('183726')
+    await report.getByRole('button', { name: 'Unlock' }).click()
+    await report.getByRole('combobox', { name: 'Student', exact: true }).selectOption('ST002')
+    await expect(report.locator('.metric').filter({ hasText: 'Total Points' }).locator('strong')).toHaveText(String(initial))
+    await expect(report.getByRole('cell', { name: 'Picture Matching', exact: true })).toHaveCount(0)
+    await expect(report.getByRole('cell', { name: 'Colour Recognition', exact: true })).toHaveCount(0)
     const localPoints = await page.evaluate(async () => {
       const db = await new Promise<IDBDatabase>((resolve, reject) => {
         const open = indexedDB.open('cerialearn-local')
@@ -159,31 +169,136 @@ test('recovers multiple pending results after backend outage and reload across i
       const response = await page.request.post('/api/students/coin-snapshot', { data: { attemptIds: [...posted] } })
       return (await response.json()).includedAttemptIds.length
     }, { timeout: 9000 }).toBe(2)
+    await report.getByRole('combobox', { name: 'Student', exact: true }).selectOption('ST001')
+    await report.getByRole('combobox', { name: 'Student', exact: true }).selectOption('ST002')
+    await expect(report.getByRole('cell', { name: 'Picture Matching', exact: true })).toBeVisible()
+    await expect(report.getByRole('cell', { name: 'Colour Recognition', exact: true })).toBeVisible()
+    await expect(report.locator('.metric').filter({ hasText: 'Total Points' }).locator('strong')).toHaveText(String(initial + localPoints))
+    const rows = report.locator('tbody tr')
+    await expect(report.locator('.metric').filter({ hasText: 'Attempts' }).locator('strong')).toHaveText(String(await rows.count()))
+    const ratios = (await rows.locator('td:nth-child(2)').allTextContents()).map(score => {
+      const [correct, total] = score.split('/').map(Number)
+      return correct / total
+    })
+    const average = 100 * ratios.reduce((sum, ratio) => sum + ratio, 0) / ratios.length
+    await expect(report.locator('.metric').filter({ hasText: 'Average Score' }).locator('strong')).toHaveText(average.toFixed(1) + '%')
     await report.goto(new URL('/', page.url()).href)
     await report.getByRole('button', { name: 'Start Learning' }).click()
     await expect(report.getByRole('button', { name: /Student 2/ }).locator('.coin-badge')).toHaveText('Coins: ' + (initial + localPoints))
   } finally { await reportContext.close() }
 })
 
+async function holdProgressLock(holder: Page) {
+  await holder.evaluate(() => new Promise<void>(resolve => {
+    void navigator.locks.request('cerialearn-progress', () => {
+      resolve()
+      return new Promise<void>(() => {})
+    })
+  }))
+  return () => holder.close()
+}
+
+async function records(page: Page): Promise<LocalProgressRecord[]> {
+  return page.evaluate(() => new Promise((resolve, reject) => {
+    const open = indexedDB.open('cerialearn-local')
+    open.onerror = () => reject(open.error)
+    open.onsuccess = () => {
+      const db = open.result
+      const get = db.transaction('progressRecords').objectStore('progressRecords').getAll()
+      db.close()
+      get.onerror = () => reject(get.error)
+      get.onsuccess = () => resolve(get.result)
+    }
+  }))
+}
+
 test('completion waits for an already-held reconciliation lock then saves after release', async ({ page, context }) => {
   await begin(page, 'Number Recognition', 'Student 1')
   const holder = await context.newPage()
   await holder.goto('/')
-  await holder.evaluate(() => new Promise<void>(resolve => {
-    void navigator.locks.request('cerialearn-progress', () => {
-      resolve()
-      return new Promise<void>(release => { Object.assign(window, { releaseProgress: release }) })
-    })
-  }))
+  const release = await holdProgressLock(holder)
   try {
     await finish(page, false)
     await expect(page.getByRole('heading', { name: 'Saving your activity…' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Activity Complete' })).toHaveCount(0)
   } finally {
-    await holder.evaluate(() => (window as unknown as { releaseProgress(): void }).releaseProgress())
-    await holder.close()
+    await release()
   }
   await expect(page.getByRole('heading', { name: 'Activity Complete' })).toBeVisible()
+})
+
+test('completion lock timeout preserves the attempt and rewards exactly once after Retry Save', async ({ page, context }) => {
+  const attemptId = crypto.randomUUID()
+  const posts: ActivityResult[] = []
+  const snapshot = (attemptIds: string[]) => page.request.post('/api/students/coin-snapshot', { data: { attemptIds } })
+  const initial = (await (await snapshot([])).json()).profiles.find((profile: { studentId: string }) => profile.studentId === 'ST001').synchronizedPoints
+  await page.addInitScript(id => { crypto.randomUUID = () => id }, attemptId)
+  page.on('request', request => {
+    if (request.url().endsWith('/api/progress') && request.method() === 'POST') posts.push(request.postDataJSON())
+  })
+  await begin(page, 'Number Recognition', 'Student 1')
+  const holder = await context.newPage()
+  await holder.goto('/')
+  const release = await holdProgressLock(holder)
+  try {
+    await finish(page, false)
+    await expect(page.getByRole('heading', { name: 'Saving your activity…' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Could not save your activity' })).toBeVisible({ timeout: 9000 })
+    await expect(page.getByRole('heading', { name: 'Activity Complete' })).toHaveCount(0)
+    expect(await records(page)).toEqual([])
+    expect(posts).toEqual([])
+    expect(await page.evaluate(async () => (await navigator.locks.query()).pending)).toEqual([])
+  } finally {
+    await release()
+  }
+  await page.getByRole('button', { name: 'Retry Save' }).click()
+  await expect(page.getByRole('heading', { name: 'Activity Complete' })).toBeVisible()
+  const committed = await records(page)
+  expect(committed).toHaveLength(1)
+  const result = committed[0].result
+  expect(result.attemptId).toBe(attemptId)
+  await expect(page.locator('.reward-summary .points')).toHaveText(`You earned ${result.pointsEarned} Coins!`)
+  await expect(page.getByText('Synced', { exact: true })).toBeVisible()
+  await expect(page.locator('.reward-summary .coin-badge')).toHaveText('Total Coins: ' + (initial + result.pointsEarned))
+  expect(posts).toEqual([result])
+  const final = await (await snapshot([attemptId])).json()
+  expect(final.includedAttemptIds).toEqual([attemptId])
+  expect(final.profiles.find((profile: { studentId: string }) => profile.studentId === 'ST001').synchronizedPoints).toBe(initial + result.pointsEarned)
+})
+
+test('background lock timeout leaves pending progress intact and the worker recovers', async ({ page, context }) => {
+  const errors: Error[] = []
+  page.on('pageerror', error => errors.push(error))
+  await page.addInitScript(() => {
+    const request = navigator.locks.request.bind(navigator.locks)
+    const reasons: string[] = []
+    Object.assign(window, { lockTimeoutReasons: reasons })
+    navigator.locks.request = ((name: string, options: LockOptions, callback: LockGrantedCallback<unknown>) => {
+      options.signal?.addEventListener('abort', () => reasons.push(options.signal!.reason.name), { once: true })
+      return request(name, options, callback)
+    }) as typeof request
+  })
+  await begin(page, 'Number Recognition', 'Student 1')
+  const holder = await context.newPage()
+  await holder.goto('/')
+  await context.setOffline(true)
+  await finish(page)
+  await expect(page.getByText('Saved on this device · Waiting to sync')).toBeVisible()
+  const pending = await records(page)
+  expect(pending).toHaveLength(1)
+  const release = await holdProgressLock(holder)
+  try {
+    await context.setOffline(false)
+    await expect.poll(() => page.evaluate(() => Reflect.get(window, 'lockTimeoutReasons')), { timeout: 9000 })
+      .toEqual(['ProgressLockTimeoutError', 'ProgressLockTimeoutError'])
+    expect(await records(page)).toEqual(pending)
+    await expect(page.getByText('Synced', { exact: true })).toHaveCount(0)
+  } finally {
+    await release()
+  }
+  await expect(page.getByText('Synced', { exact: true })).toBeVisible({ timeout: 8000 })
+  expect(await records(page)).toMatchObject([{ result: pending[0].result, syncStatus: 'SYNCED' }])
+  expect(errors).toEqual([])
 })
 
 test('teacher reports preserve historical results for an unregistered activity', async ({ page }) => {

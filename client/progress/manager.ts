@@ -2,8 +2,28 @@ import { type ActivityResult, type LocalProgressRecord } from '../../shared/cont
 import { LocalStore } from './store'
 import { ApiError, json, profile, validateProfiles, validateSnapshot } from './api'
 
+// Allow a preceding five-second network request plus time for its local transaction.
+const LOCK_ACQUISITION_TIMEOUT_MS = 6000
+
+class ProgressLockTimeoutError extends Error {
+  constructor() {
+    super('Timed out waiting to coordinate progress')
+    this.name = 'ProgressLockTimeoutError'
+  }
+}
+
 async function coordinated<T>(operation: () => Promise<T>): Promise<T> {
-  return navigator.locks ? navigator.locks.request('cerialearn-progress', operation) : operation()
+  if (!navigator.locks) return operation()
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(new ProgressLockTimeoutError()), LOCK_ACQUISITION_TIMEOUT_MS)
+  try {
+    return await navigator.locks.request('cerialearn-progress', { signal: controller.signal }, () => {
+      clearTimeout(timer)
+      return operation()
+    })
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 export class ProgressManager {
