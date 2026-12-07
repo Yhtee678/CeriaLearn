@@ -95,9 +95,18 @@ test('teacher can add, archive and restore a fictional profile', async ({ page }
   const row = page.locator('.profile-row').filter({ hasText: 'Fictional Test Learner' })
   await row.getByRole('button', { name: 'Archive', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Archive', exact: true }).click()
+  expect((await (await page.request.get('/api/students')).json()).map((profile: { displayName: string }) => profile.displayName))
+    .not.toContain('Fictional Test Learner')
   await row.getByRole('button', { name: 'Restore', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Restore', exact: true }).click()
   await expect(row.getByRole('button', { name: 'Archive', exact: true })).toBeVisible()
+  expect((await (await page.request.get('/api/students')).json()).map((profile: { displayName: string }) => profile.displayName))
+    .toContain('Fictional Test Learner')
+
+  // The visual comparisons reuse the test server's seeded active roster.
+  await row.getByRole('button', { name: 'Archive', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Archive', exact: true }).click()
+  await expect(row.getByRole('button', { name: 'Restore', exact: true })).toBeVisible()
 })
 
 test('reconciles concurrent attempts in two tabs of the same browser', async ({ page, context }) => {
