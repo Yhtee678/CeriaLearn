@@ -15,6 +15,7 @@ export interface Card {
   audio: string
   visual: Visual
   example?: Visual
+  examples?: readonly Visual[]
 }
 
 export interface Question {
@@ -46,14 +47,18 @@ function visual(input: { kind: string; value: string; text?: string; color?: str
 
 const cards = new Map<string, Card>()
 const colourQuestions = bank.filter(item => item.type === 'CR-T01')
+const colourObjects: Record<string, string[]> = {
+  red: ['block', 'car'], blue: ['block', 'car'], yellow: ['block', 'ball'],
+  green: ['block', 'ball'], orange: ['block', 'cup'],
+}
 for (const item of colourQuestions) {
   const value = item.correctValue
   const conceptId = 'colour:' + value
-  const example = bank.find(candidate => candidate.type === 'CR-T02' && candidate.conceptIds[0] === conceptId)
-  const exampleOption = example?.options.find(option => option.value === example.correctValue)
   cards.set(conceptId, {
     conceptId, label: item.hint.label, audio: item.hint.audio, visual: visual(item.hint.visual),
-    example: exampleOption ? visual(exampleOption) : undefined,
+    examples: Object.freeze(colourObjects[value].map(object => Object.freeze({
+      kind: 'image' as const, value: value + ' ' + object, asset: 'learning/variants/' + object + '-' + value + '.png',
+    }))),
   })
 }
 for (let n = 1; n <= 5; n++) {

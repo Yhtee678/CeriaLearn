@@ -9,3 +9,5 @@ Base `c9b1bea`, head `1ad3c47`, integration `d478b96`. Run `git diff c9b1bea..1a
 Use W05 to reproduce the child journey in a browser. Verify spoken vocabulary, visual semantics and the extension gate separately.
 
 Integration commit `7cda4cf` extracted the same reward calculation into `client/reward.ts` and injected it into the learning manager. Use that module boundary when adopting the final integrated code.
+
+The v8.9 restoration supplies the approved colour examples as card presentation data and includes those image paths in the existing lesson asset preparation. The count, review and scored question transitions remain in LearningManager. The browser fidelity checks exercise all nine question layouts and the completed counting example.

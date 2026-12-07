@@ -1,30 +1,54 @@
 body, h1, h2, .heading { font-family: system-ui, sans-serif; }
-.ui { min-width: 0; }
+
+/* The document scrolls with the content. Only scenery is clipped at the edges. */
+#root > main { max-width: none; margin: 0; padding: 0; }
+#root .scene {
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  border-radius: 0;
+  overflow: visible;
+}
+#root .scene > .ui {
+  position: relative;
+  min-height: inherit;
+  min-width: 0;
+  row-gap: clamp(16px, 2vh, 24px);
+}
+#root .scene > .ui > .body { min-width: 0; overflow: visible; }
+
+@media (width > 800px) {
+  .scene { background-attachment: fixed; }
+  .scene .hero-ground,
+  .scene[data-page="4"] .celebration {
+    align-self: center;
+    height: clamp(300px, 62vh, 700px);
+  }
+}
+
 .ui .logo-home { width: clamp(120px, 22%, 280px); padding: 5px 12px; background: #fafafc; }
 .logo-home img { width: 100%; display: block; }
 .body:focus { outline: none; }
 .peripheral { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.peripheral img { position: absolute; width: min(14vw, 135px); opacity: .4; }
-.peripheral img:nth-child(1) { left: -25px; top: 24%; transform: rotate(20deg); }
-.peripheral img:nth-child(2) { right: -25px; bottom: 20%; transform: rotate(-15deg); }
-.peripheral img:nth-child(3) { left: 2%; bottom: -8%; transform: rotate(-20deg); }
-.coin-badge { display: inline-block; border-radius: 18px; background: #fff4d6; padding: 5px 11px; font-size: .8em; overflow-wrap: anywhere; }
+.coin-badge { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.coin-badge > img { flex: none; }
+.coin-badge > span { min-width: 0; }
 .coin-badge small { margin: 0; font-weight: normal; }
-.student strong { display: block; overflow-wrap: anywhere; }
-.student-identity { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 auto 10px; }
-.student-identity img { width: 42px; height: 48px; object-fit: contain; }
-.student-identity strong { overflow-wrap: anywhere; }
+.student > strong { display: block; max-width: 100%; overflow-wrap: anywhere; }
+.activity-profile { overflow-wrap: anywhere; }
+.activity-intro .coin-badge { flex-shrink: 1; }
 .center { text-align: center; }
-.replay { justify-self: center; }
-.count-blocks { display: flex; gap: 6px; justify-content: center; }
-.ui .count-blocks button { display: grid; place-items: center; border-radius: 14px; padding: 5px; min-width: 48px; }
-.count-blocks img { width: clamp(30px, 7cqw, 78px); aspect-ratio: 1; object-fit: contain; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lesson-actions { flex-wrap: wrap; }
+.lesson .countrow { flex-wrap: wrap; }
 .ui dialog { border: 1px solid #dadce5; border-radius: 22px; max-width: min(92vw, 600px); padding: 24px; color: #1f2a44; background: #fafafc; }
 .ui dialog::backdrop { background: #1f2a4470; }
+.ui .confirmation-dialog { max-width: min(92vw, 460px); text-align: center; }
+.ui .confirmation-dialog .actions { flex-wrap: wrap; }
 .ui dialog input:not([type=radio], [type=checkbox], [type=range]) { font: inherit; display: block; min-height: 48px; width: 100%; margin: 8px 0; }
-.volume-control { display: grid; margin: 12px 0; }
+.ui .audio-dialog button.primary { width: 100%; }
 .ui .option.correct:disabled { border-color: #28784c; background: #e4f1e7; }
+.ui .option.retry { color: #1f2a44; }
 @media (max-width: 600px) {
   .header .right { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ui dialog { padding: 16px; }
@@ -42,4 +66,31 @@ body, h1, h2, .heading { font-family: system-ui, sans-serif; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sky-clouds .cloud { animation: none; left: var(--cloud-position); }
+}
+
+.activity-intro + h1 { margin-top: 10px; }
+
+@media (width > 800px) {
+  .counting-lesson { gap: 6px; font-size: clamp(16px, 2.2vh, 20px); }
+  .counting-lesson .live-counter strong { font-size: clamp(36px, 5.3vh, 52px); }
+  .ui .counting-lesson .countblock { padding: 6px; }
+  .counting-lesson .countblock img { width: clamp(52px, 7.4vh, 82px); height: clamp(52px, 7.4vh, 82px); }
+  .counting-lesson .example-count img { width: clamp(38px, 5.4vh, 58px); height: clamp(38px, 5.4vh, 58px); }
+  .ui .counting-lesson .lesson-actions button,
+  .ui .counting-lesson .countcontrols button { padding-block: 8px; }
+}
+
+@media (width > 800px) and (height <= 820px) {
+  .scene > .ui { padding-block: 18px; }
+  .scene[data-page="1"] .selection { gap: 16px; }
+  .activity img { max-height: 27vh; }
+  .lesson { gap: 6px; padding-block: 12px; }
+  .lesson .prompt, .lesson .spoken h1 { font-size: clamp(24px, 4.4vh, 36px); }
+  .lesson h2 { font-size: clamp(18px, 3.5vh, 28px); }
+  .lesson .countmessage { padding-block: 5px; }
+  .lesson .wordteach .visual img { max-height: 23vh; }
+  .lesson .stimulus .visual img { max-height: 10vh; }
+  .lesson .feedback { min-height: 55px; }
+  .ui .option { min-height: 105px; }
+  .option .visual img { max-height: 11vh; }
 }

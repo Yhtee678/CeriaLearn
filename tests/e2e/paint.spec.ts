@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+﻿import { expect, test } from '@playwright/test'
 import { defaultActivities } from '../../client/learning/content'
 
 interface TraceEvent {
@@ -26,7 +26,7 @@ for (const online of [true, false]) {
       for (let attempt = 0; attempt < 6; attempt++) {
         await context.setOffline(false)
         await page.getByRole('button', { name: 'Play ' + activity.title }).click()
-        await expect(page.getByText(/^Card 1 of/)).toBeVisible()
+        await expect(page.getByText(/Card 1 of/)).toBeVisible()
         if (!online) await context.setOffline(true)
         await page.getByRole('button', { name: 'Skip to Practice' }).click()
         const questions = activity.getQuestions()
@@ -36,20 +36,21 @@ for (const online of [true, false]) {
           const correct = item.options.findIndex(option => option.optionId === item.correctOptionId)
           const feedback = page.locator('.feedback')
           await feedback.scrollIntoViewIfNeeded()
-          const box = await feedback.boundingBox()
-          if (!box) throw new Error('Feedback area has no rendered box')
-          positions.push({ x: Math.floor(box.x + 23), y: Math.floor(box.y + 8) })
           await page.locator('.option').nth(correct).evaluate((button, marker) => {
             button.addEventListener('click', () => performance.mark(marker), { capture: true, once: true })
           }, 'ceria-answer-' + sequence)
           await page.locator('.option').nth(correct).click()
           await expect(feedback).toHaveClass(/good/)
+          // The solved badge can make an option row taller. Measure the painted panel's position.
+          const box = await feedback.boundingBox()
+          if (!box) throw new Error('Feedback area has no rendered box')
+          positions.push({ x: Math.floor(box.x + 32), y: Math.floor(box.y + box.height / 2) })
           // Hold the state for the compositor trace to capture a frame.
           await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
           await page.getByRole('button', { name: i === 4 ? 'Finish' : 'Next', exact: true }).click()
         }
         await expect(page.getByRole('heading', { name: 'Activity Complete' })).toBeVisible()
-        if (attempt < 5) await page.getByRole('button', { name: 'Activities', exact: true }).click()
+        if (attempt < 5) await page.getByRole('button', { name: 'Continue Learning', exact: true }).click()
       }
       const traceComplete = new Promise<void>(resolve => cdp.once('Tracing.tracingComplete', () => resolve()))
       await cdp.send('Tracing.end')

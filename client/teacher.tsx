@@ -51,7 +51,11 @@ async function revoke() {
   }
 }
 
-export function TeacherPortal({ onLockReady, activityTitle }: { onLockReady: (lock: () => void) => void; activityTitle: (id: string) => string }) {
+export function TeacherPortal({ onLockReady, onUnlockedChange, activityTitle }: {
+  onLockReady: (lock: () => void) => void
+  onUnlockedChange: (unlocked: boolean) => void
+  activityTitle: (id: string) => string
+}) {
   const [session, setSession] = useState<Session>()
   const [checking, setChecking] = useState(true)
   const [pin, setPin] = useState('')
@@ -150,6 +154,8 @@ export function TeacherPortal({ onLockReady, activityTitle }: { onLockReady: (lo
   }, [redact])
 
   const token = session?.csrfToken
+  const unlocked = !!token && !checking && navigator.onLine && !logoutPending()
+  useEffect(() => { onUnlockedChange(unlocked) }, [onUnlockedChange, unlocked])
   useEffect(() => {
     if (!token) return
     let current = true
@@ -274,16 +280,16 @@ export function TeacherPortal({ onLockReady, activityTitle }: { onLockReady: (lo
 
   const previous = action?.kind === 'edit' ? action.profile : undefined
   const confirmation = action?.kind === 'archive' || action?.kind === 'restore' ? action : undefined
+  const cancelAction = <button type="button" disabled={busy} onClick={() => setAction(undefined)}>Cancel</button>
   const report = history && generateReport(reportId, history)
-  return <section className="portal-card report">
-    <div className="portal-heading"><h1>Teacher Portal</h1><button onClick={lock}>Lock Portal</button></div>
+  return <>
     <div className="portal-nav">
-      <button aria-pressed={tab === 'students'} onClick={() => { setError(''); setTab('students') }}>Students</button>
       <button aria-pressed={tab === 'reports'} onClick={() => { setError(''); setTab('reports') }}>Reports</button>
+      <button aria-pressed={tab === 'students'} onClick={() => { setError(''); setTab('students') }}>Students</button>
     </div>
     {error && <p role="alert">{error} <button onClick={() => { setError(''); setGeneration(value => value + 1) }}>Refresh</button></p>}
-    {tab === 'students' ? <>
-      <div className="portal-heading"><h2>Students</h2><button className="primary" onClick={() => choose({ kind: 'add' })}>Add Student</button></div>
+    {tab === 'students' ? <section className="portal-card">
+      <div className="portal-heading"><h1>Student Management</h1><button className="primary" onClick={() => choose({ kind: 'add' })}><span aria-hidden="true">+ </span>Add Student</button></div>
       <div className="portal-nav">
         <button aria-pressed={filter === 'active'} onClick={() => setFilter('active')}>Active</button>
         <button aria-pressed={filter === 'archived'} onClick={() => setFilter('archived')}>Archived</button>
@@ -292,13 +298,12 @@ export function TeacherPortal({ onLockReady, activityTitle }: { onLockReady: (lo
       {profiles?.length === 0 && <p>{filter === 'active' ? 'Add a student to start learning.' : 'No archived students.'}</p>}
       <div className="profile-list">{profiles?.filter(profile => (profile.archivedAt === null) === (filter === 'active')).map(profile =>
         <div className="profile-row" key={profile.studentId}><Art path={profile.avatar} /><div><strong>{profile.displayName}</strong>
-          {profiles.filter(item => item.displayName === profile.displayName).length > 1 && <small>{profile.studentId.slice(0, 8)}</small>}
-          {profile.archivedAt && <small>Archived</small>}</div>
+          <small>{profile.archivedAt ? 'Archived' : 'Active'} · {profile.studentId.slice(0, 8)}</small></div>
           {!profile.archivedAt && <button onClick={() => choose({ kind: 'edit', profile })}>Edit</button>}
           <button onClick={() => choose({ kind: profile.archivedAt ? 'restore' : 'archive', profile })}>{profile.archivedAt ? 'Restore' : 'Archive'}</button>
         </div>)}</div>
-    </> : <>
-      <h2>Learning Reports</h2>
+    </section> : <section className="report">
+      <h1>Learning Reports</h1>
       <label>Student <select value={reportId} onChange={event => { setError(''); setReportId(event.target.value) }}>
         <option value="">Choose student</option>{profiles?.map(profile =>
           <option key={profile.studentId} value={profile.studentId}>{profile.displayName}{profile.archivedAt && ' (Archived)'}</option>)}
@@ -310,14 +315,17 @@ export function TeacherPortal({ onLockReady, activityTitle }: { onLockReady: (lo
           <div className="metric"><Art path="icons/average-score.svg" /><strong>{report.averageScorePercentage === null ? 'N/A' : report.averageScorePercentage.toFixed(1) + '%'}</strong>Average Score</div>
           <div className="metric"><Art path="icons/total-points.svg" /><strong>{report.totalPoints}</strong>Total Points</div>
         </div>
-        {history.length === 0 ? <p>No synchronized attempts yet.</p> :
-          <div className="history"><table><thead><tr><th>Activity</th><th>Score</th><th>Points</th><th>Date</th></tr></thead>
+        <div className="history"><h2>Activity History</h2>
+          {history.length === 0 ? <p>No synchronized attempts yet.</p> :
+          <table><thead><tr><th>Activity</th><th>Score</th><th>Points</th><th>Date</th></tr></thead>
             <tbody>{history.map(result => <tr key={result.attemptId}><td>{activityTitle(result.activityId)}</td>
               <td>{result.score}/{result.maxScore}</td><td>{result.pointsEarned}</td><td>{new Date(result.completionTime).toLocaleString()}</td></tr>)}</tbody>
-          </table></div>}
+          </table>}</div>
       </>}
-    </>}
-    {action && <Modal title={confirmation ? (confirmation.kind === 'archive' ? 'Archive Student' : 'Restore Student') : previous ? 'Edit Student' : 'Add Student'} close={() => { if (!busy) setAction(undefined) }}>
+    </section>}
+    {action && <Modal className={confirmation ? 'confirmation-dialog' : 'profile-form'}
+      title={confirmation ? (confirmation.kind === 'archive' ? 'Archive ' : 'Restore ') + confirmation.profile.displayName + '?' : previous ? 'Edit Student' : 'Add Student'}
+      close={() => { if (!busy) setAction(undefined) }}>
       <form onSubmit={save}>
         {confirmation ? <p>{confirmation.kind === 'archive'
           ? confirmation.profile.displayName + ' will be removed from the active roster. Learning history is retained.'
@@ -332,9 +340,11 @@ export function TeacherPortal({ onLockReady, activityTitle }: { onLockReady: (lo
           </div></fieldset>
         </>}
         <p className="form-error" role="status">{formError}</p>
-        <div className="portal-nav"><button type="button" disabled={busy} onClick={() => setAction(undefined)}>Cancel</button>
-          <button className="primary" disabled={busy || !!formError}>{busy ? 'Saving…' : confirmation ? (confirmation.kind === 'archive' ? 'Archive' : 'Restore') : 'Save Student'}</button></div>
+        <div className="portal-nav">{confirmation && cancelAction}
+          <button className="primary" disabled={busy || !!formError}>{busy ? 'Saving…' : confirmation ? (confirmation.kind === 'archive' ? 'Archive' : 'Restore') : 'Save Student'}</button>
+          {!confirmation && cancelAction}
+        </div>
       </form>
     </Modal>}
-  </section>
+  </>
 }

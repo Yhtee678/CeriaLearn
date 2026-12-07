@@ -61,7 +61,7 @@ export class LearningManager {
       const cards = activity.getLearningCards(questions)
       const visuals = [
         ...questions.flatMap(question => [question.stimulus, ...question.options, question.hint.visual]),
-        ...cards.flatMap(card => [card.visual, card.example]),
+        ...cards.flatMap(card => [card.visual, card.example, ...(card.examples ?? [])]),
       ]
       const assets = [...new Set(visuals.flatMap(item => item?.asset ? [item.asset] : []))]
       void this.dependencies.loadAudio?.([

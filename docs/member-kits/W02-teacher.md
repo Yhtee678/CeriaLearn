@@ -5,3 +5,5 @@ Base `ec21fcb`, head `409c15b`, integration `c9b1bea`. Run `git diff ec21fcb..40
 - `server/teacher.ts` verifies salted PIN hashes, reserves throttle capacity, stores token digests, checks both expiry limits and validates Origin/CSRF. It handles versioned roster writes and protected history.
 - Follow README to set a local PIN. Test a failed login, direct protected reads, stale version, archive/restore and logout replay. Review scope before using any learner data.
 - `npm test -- -t "teacher security"` ran the API checks. The browser regression also passed profile management and synchronized report access. Check global throttling, HTTPS and secret handling independently before release.
+
+The v8.9 restoration moves Home and Lock Portal to the shared header and restores the Students, Reports, profile form and archive confirmation presentation. The Students default, PIN visibility control, live roster/report data, and lock/revocation behavior follow the existing engineering requirements.

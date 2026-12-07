@@ -7,3 +7,7 @@ Base `75061ac`, head `f2c76fd`, integration `834e5da`. Run `git diff 75061ac..f2
 - Run lint, build and the Playwright suite from README. Welcome and roster passed six viewport checks. The integrated browser exercises student selection, all activities, offline completion and teacher management. Compare all screens against v8.9 and verify audio, keyboard, contrast and device behavior before claiming complete visual and accessibility coverage.
 
 The original media is supplied separately and remains private pending rights clearance.
+
+### v8.9 restoration
+
+`client/main.tsx` and `client/components.tsx` reconstruct the reference header, identity, coin badge, speaker, guided examples, practice presentation, and reward composition while rendering the existing application state. `client/production.css` retains the viewport shell, provides short-landscape sizing, and keeps retry text readable. `client/teacher.tsx` presents the live portal using the reference panels and dialogs. Run `npm run test:e2e -- fidelity --workers=3 --output=test-results/ui-fidelity` for local prototype/production captures at the six approved sizes.
