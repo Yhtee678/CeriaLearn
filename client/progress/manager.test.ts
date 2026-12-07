@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import type { CoinSnapshot, LocalProgressRecord } from '../../shared/contracts'
-import { projectCoins } from './manager'
+import { projectCoins } from './coins'
 
 it('reconciles a lost acknowledgement using receipts regardless of local sync status', () => {
   const pending: LocalProgressRecord = {

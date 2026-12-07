@@ -1,4 +1,5 @@
 import { mediaUrl } from './media'
+import { allowsPlaygroundAudio, type AudioScreen } from './app/screens'
 
 interface Preferences {
   soundEnabled: boolean
@@ -28,7 +29,7 @@ function preferences(): Preferences {
 
 export class AudioController {
   settings = preferences()
-  private page = 0
+  private page: AudioScreen = 'welcome'
   private feedbackTimer?: ReturnType<typeof setTimeout>
   private readonly retained = new Map<string, string>()
   private readonly preparing = new Map<string, Promise<void>>()
@@ -74,12 +75,12 @@ export class AudioController {
     this.reset()
   }
 
-  route(page: number) {
+  route(page: AudioScreen) {
     const from = this.page
     this.page = page
     this.cancelTransient()
     this.music()
-    if (from !== page && from <= 2 && page <= 2) this.playEffect('selection-confirmation')
+    if (from !== page && allowsPlaygroundAudio(from) && allowsPlaygroundAudio(page)) this.playEffect('selection-confirmation')
   }
 
   reset = () => {
@@ -98,7 +99,7 @@ export class AudioController {
     this.effect = undefined
   }
 
-  private permitted() { return this.settings.soundEnabled && this.page !== 5 && !document.hidden }
+  private permitted() { return this.settings.soundEnabled && this.page !== 'teacher' && !document.hidden }
 
   private create(path: string, volume: number) {
     if (!this.permitted() || volume <= 0) return
@@ -108,7 +109,7 @@ export class AudioController {
   }
 
   private music() {
-    if (!this.permitted() || !this.settings.bgmEnabled || this.page > 2 || this.settings.bgmVolume <= 0) {
+    if (!this.permitted() || !this.settings.bgmEnabled || !allowsPlaygroundAudio(this.page) || this.settings.bgmVolume <= 0) {
       this.bgm?.pause()
       return
     }

@@ -1,74 +1,9 @@
-import { identifierPattern, type ActivityResult, type CoinSnapshot, type LocalProgressRecord, type StudentProfile } from '../../shared/contracts'
+import { type ActivityResult, type LocalProgressRecord } from '../../shared/contracts'
 import { LocalStore } from './store'
+import { ApiError, json, profile, validateProfiles, validateSnapshot } from './api'
 
 async function coordinated<T>(operation: () => Promise<T>): Promise<T> {
   return navigator.locks ? navigator.locks.request('cerialearn-progress', operation) : operation()
-}
-
-class ApiError extends Error {
-  constructor(readonly status: number, readonly retryAfter = 0) {
-    super(status === 0 ? 'Network unavailable' : 'API response ' + status)
-  }
-}
-
-async function json(path: string, body?: unknown): Promise<unknown> {
-  let response: Response
-  try {
-    response = await fetch('/api' + path, {
-      ...(body === undefined ? {} : { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } }),
-      signal: AbortSignal.timeout(5000),
-      cache: 'no-store',
-    })
-  } catch {
-    throw new ApiError(0)
-  }
-  if (!response.ok) {
-    const retry = response.headers.get('retry-after')
-    const seconds = retry === null ? 0 : Number(retry)
-    const delay = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(retry!) - Date.now()
-    throw new ApiError(response.status, Math.max(0, delay || 0))
-  }
-  try { return await response.json() } catch (error) { throw new ApiError(error instanceof SyntaxError ? 422 : 0) }
-}
-
-function profile(input: unknown): StudentProfile {
-  if (!input || typeof input !== 'object') throw new ApiError(422)
-  const { studentId, displayName, avatar } = input as Record<string, unknown>
-  if (typeof studentId !== 'string' || !identifierPattern.test(studentId) ||
-      typeof displayName !== 'string' || !displayName.trim() || [...displayName].length > 40 || /\p{Cc}/u.test(displayName) ||
-      typeof avatar !== 'string' || !/^avatars\/student-0[1-5]\.png$/.test(avatar)) throw new ApiError(422)
-  return { studentId, displayName, avatar }
-}
-
-function validateProfiles<T extends StudentProfile>(profiles: T[]) {
-  if (new Set(profiles.map(value => value.studentId)).size !== profiles.length) throw new ApiError(422)
-  return profiles
-}
-
-function validateSnapshot(value: unknown, ids: string[]): CoinSnapshot {
-  if (!value || typeof value !== 'object') throw new ApiError(422)
-  const { profiles, includedAttemptIds, fetchedAt } = value as Record<string, unknown>
-  if (!Array.isArray(profiles) || !Array.isArray(includedAttemptIds) ||
-      typeof fetchedAt !== 'string' || !Number.isFinite(Date.parse(fetchedAt)) ||
-      new Date(fetchedAt).toISOString() !== fetchedAt) throw new ApiError(422)
-  const requested = new Set(ids)
-  if (includedAttemptIds.some(id => !requested.has(id)) ||
-      new Set(includedAttemptIds).size !== includedAttemptIds.length) throw new ApiError(422)
-  const validated = validateProfiles(profiles.map(input => {
-    const base = profile(input)
-    const points = input.synchronizedPoints
-    if (!Number.isSafeInteger(points) || points < 0) throw new ApiError(422)
-    return { ...base, synchronizedPoints: points }
-  }))
-  return { profiles: validated, includedAttemptIds, fetchedAt }
-}
-
-export function projectCoins(records: LocalProgressRecord[], snapshot: CoinSnapshot | undefined, studentId: string) {
-  const server = snapshot?.profiles.find(profile => profile.studentId === studentId)
-  const included = new Set(server ? snapshot?.includedAttemptIds : [])
-  const local = records.reduce((total, { result }) =>
-    result.studentId === studentId && !included.has(result.attemptId) ? total + result.pointsEarned : total, 0)
-  return { total: server ? server.synchronizedPoints + local : null, local }
 }
 
 export class ProgressManager {
