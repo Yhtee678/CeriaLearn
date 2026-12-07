@@ -1,8 +1,13 @@
 ﻿import { expect, test } from '@playwright/test'
 
 test('rejects malformed roster data, falls back only for network/server errors, and honors an empty list', async ({ page }) => {
+  await page.route('**/api/students', route => route.fulfill({ status: 503, json: { code: 'OFFLINE' } }))
   await page.goto('/')
   await page.getByRole('button', { name: 'Start Learning' }).click()
+  await expect(page.getByText('The student list is unavailable.')).toBeVisible()
+  await expect(page.locator('.student')).toHaveCount(0)
+  await page.unroute('**/api/students')
+  await page.getByRole('button', { name: 'Retry' }).click()
   await expect(page.getByRole('button', { name: /Student 1/ })).toBeVisible()
   await page.getByRole('button', { name: 'CeriaLearn Home' }).click()
   await page.route('**/api/students/coin-snapshot', route => route.fulfill({ status: 503, json: { code: 'OFFLINE' } }))

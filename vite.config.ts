@@ -1,5 +1,10 @@
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 
-export default defineConfig({
-  server: { proxy: { '/api': 'http://127.0.0.1:3000', '/media': 'http://127.0.0.1:3000' } },
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
+  const backend = 'http://127.0.0.1:' + (env.PORT || '3000')
+  return {
+    publicDir: false,
+    server: { proxy: { '/api': backend, '/media': backend } },
+  }
 })

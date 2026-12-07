@@ -1,7 +1,8 @@
-﻿import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import type { ActivityResult, ManagedStudentProfile } from '../shared/contracts'
-import { Art, Modal } from './components'
-import { generateReport } from './report'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
+import type { ActivityResult, ManagedStudentProfile } from '../../shared/contracts'
+import { Art, Modal } from '../components'
+import { ReportsPanel } from './ReportsPanel'
+import { TeacherError, api, post } from './teacherApi'
 
 type Session = { csrfToken: string; expiresAt: number }
 type Filter = 'active' | 'archived'
@@ -13,31 +14,6 @@ function logoutPending(value?: boolean) {
     if (value !== undefined) localStorage.setItem(pendingKey, value ? 'yes' : 'no')
     return localStorage.getItem(pendingKey) === 'yes'
   } catch { return !!value }
-}
-
-class TeacherError extends Error {
-  constructor(readonly status: number, readonly retryAfter: string | null) {
-    super(status === 409 ? 'The student changed. Reload the list before retrying.' :
-      status === 429 ? 'Too many attempts. Try again in ' + (retryAfter ?? 'a few') + ' seconds.' :
-      status === 401 ? 'The PIN or session is invalid.' : 'The request could not be completed. Refresh before retrying a change.')
-  }
-}
-
-async function api<T>(path: string, options?: { method: string; data: unknown; token?: string }, interaction = false): Promise<T> {
-  const headers: Record<string, string> = {}
-  if (options) headers['Content-Type'] = 'application/json'
-  if (options?.token) headers['X-CSRF-Token'] = options.token
-  if (interaction) headers['X-Teacher-Interaction'] = '1'
-  const response = await fetch('/api' + path, {
-    method: options?.method ?? 'GET', body: options && JSON.stringify(options.data),
-    headers, cache: 'no-store', signal: AbortSignal.timeout(5000),
-  })
-  if (!response.ok) throw new TeacherError(response.status, response.headers.get('Retry-After'))
-  return response.status === 204 ? undefined as T : response.json()
-}
-
-function post<T>(path: string, data: unknown, token?: string) {
-  return api<T>(path, { method: 'POST', data, token })
 }
 
 async function revoke() {
@@ -281,7 +257,6 @@ export function TeacherPortal({ onLockReady, onUnlockedChange, activityTitle }: 
   const previous = action?.kind === 'edit' ? action.profile : undefined
   const confirmation = action?.kind === 'archive' || action?.kind === 'restore' ? action : undefined
   const cancelAction = <button type="button" disabled={busy} onClick={() => setAction(undefined)}>Cancel</button>
-  const report = history && generateReport(reportId, history)
   return <>
     <div className="portal-nav">
       <button aria-pressed={tab === 'reports'} onClick={() => { setError(''); setTab('reports') }}>Reports</button>
@@ -302,27 +277,8 @@ export function TeacherPortal({ onLockReady, onUnlockedChange, activityTitle }: 
           {!profile.archivedAt && <button onClick={() => choose({ kind: 'edit', profile })}>Edit</button>}
           <button onClick={() => choose({ kind: profile.archivedAt ? 'restore' : 'archive', profile })}>{profile.archivedAt ? 'Restore' : 'Archive'}</button>
         </div>)}</div>
-    </section> : <section className="report">
-      <h1>Learning Reports</h1>
-      <label>Student <select value={reportId} onChange={event => { setError(''); setReportId(event.target.value) }}>
-        <option value="">Choose student</option>{profiles?.map(profile =>
-          <option key={profile.studentId} value={profile.studentId}>{profile.displayName}{profile.archivedAt && ' (Archived)'}</option>)}
-      </select></label>
-      {reportId && !history && !error && <p role="status">Loading report…</p>}
-      {history && report && <>
-        <div className="metrics">
-          <div className="metric"><Art path="icons/attempts.svg" /><strong>{report.attempts}</strong>Attempts</div>
-          <div className="metric"><Art path="icons/average-score.svg" /><strong>{report.averageScorePercentage === null ? 'N/A' : report.averageScorePercentage.toFixed(1) + '%'}</strong>Average Score</div>
-          <div className="metric"><Art path="icons/total-points.svg" /><strong>{report.totalPoints}</strong>Total Points</div>
-        </div>
-        <div className="history"><h2>Activity History</h2>
-          {history.length === 0 ? <p>No synchronized attempts yet.</p> :
-          <table><thead><tr><th>Activity</th><th>Score</th><th>Points</th><th>Date</th></tr></thead>
-            <tbody>{history.map(result => <tr key={result.attemptId}><td>{activityTitle(result.activityId)}</td>
-              <td>{result.score}/{result.maxScore}</td><td>{result.pointsEarned}</td><td>{new Date(result.completionTime).toLocaleString()}</td></tr>)}</tbody>
-          </table>}</div>
-      </>}
-    </section>}
+    </section> : <ReportsPanel reportId={reportId} history={history} profiles={profiles} error={error}
+      activityTitle={activityTitle} select={id => { setError(''); setReportId(id) }} />}
     {action && <Modal className={confirmation ? 'confirmation-dialog' : 'profile-form'}
       title={confirmation ? (confirmation.kind === 'archive' ? 'Archive ' : 'Restore ') + confirmation.profile.displayName + '?' : previous ? 'Edit Student' : 'Add Student'}
       close={() => { if (!busy) setAction(undefined) }}>

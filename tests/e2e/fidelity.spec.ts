@@ -5,6 +5,7 @@ import { defaultActivities } from '../../client/learning/content'
 
 const referencePath = '.reference/CeriaLearn-Consolidated-UIUX-Handoff-v2.1/reference.html'
 const beforePath = process.env.CERIA_VISUAL_BEFORE ?? '.reference/ui-before'
+const compareCorrectedBaseline = process.env.CERIA_VISUAL_BEFORE_MODE === 'corrected-baseline'
 const viewports = [[1024, 768], [1366, 768], [1920, 1080], [360, 800], [390, 844], [430, 932]]
 const activities = defaultActivities(() => 0.5).list()
 test.describe.configure({ mode: 'parallel' })
@@ -60,7 +61,9 @@ for (const [width, height] of viewports) {
       await app.getByRole('button', { name: 'Start Learning' }).click()
       await expect(app.locator('.student')).toHaveCount(5)
       if (width >= 1600 && beforeStudentWidth) {
-        expect((await app.locator('.student').first().boundingBox())!.width).toBeGreaterThan(beforeStudentWidth)
+        const productionWidth = (await app.locator('.student').first().boundingBox())!.width
+        if (compareCorrectedBaseline) expect(productionWidth).toBe(beforeStudentWidth)
+        else expect(productionWidth).toBeGreaterThan(beforeStudentWidth)
       }
       await expect(app.locator('.header').getByRole('button', { name: 'Home', exact: true })).toBeVisible()
       await capture(reference, info, 'roster', 'prototype')

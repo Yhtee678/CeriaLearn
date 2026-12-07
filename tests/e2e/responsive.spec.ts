@@ -114,3 +114,22 @@ for (const [width, height] of [[1024, 768], [1366, 768], [1920, 1080], [360, 800
     await expectDocumentShell(page, width, height)
   })
 }
+
+test('keyboard focus, reduced motion and accessible control size on Welcome', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const start = page.getByRole('button', { name: 'Start Learning' })
+  await expect(start).toHaveAccessibleName('Start Learning')
+  expect((await start.boundingBox())!.height).toBeGreaterThanOrEqual(48)
+  expect((await start.boundingBox())!.width).toBeGreaterThanOrEqual(48)
+  await expect(page.locator('.sky-clouds .cloud').first()).toHaveCSS('animation-name', 'none')
+  await page.getByRole('button', { name: 'Audio Settings' }).focus()
+  await page.keyboard.press('Tab')
+  await expect(start).toBeFocused()
+  expect(await start.evaluate(button => {
+    const style = getComputedStyle(button)
+    return style.outlineStyle !== 'none' && Number.parseFloat(style.outlineWidth) > 0
+  })).toBe(true)
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Who is learning today?' })).toBeVisible()
+})
