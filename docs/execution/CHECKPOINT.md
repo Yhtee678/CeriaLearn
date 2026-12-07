@@ -1,0 +1,6 @@
+# Reference implementation checkpoint
+
+- T00 source import recorded in source-sha256.txt. All three ZIPs extracted successfully. The engineering matrix contains 111 unique IDs. Design sources are under the ignored .reference directory.
+- T01 pinned dependencies installed on Node 24.14.0 and npm 11.9.0. TypeScript and Vite scaffold build passed (exit 0); Vite required execution outside the sandbox to spawn esbuild. Lint, test smoke, workspace separation and CI remain pending.
+- T02 verified 107 asset sizes and SHA-256 hashes and 45 question mappings (nine types, five each), including unique exact correct answers and existence of referenced assets. Semantic and spoken-audio review remain pending. Asset rights are open. Keep unresolved binaries inside ignored .reference.
+- T03-T20 pending. Follow TASKS.md and VERIFICATION.md. No release candidate or tag exists.

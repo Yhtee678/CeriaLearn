@@ -1,0 +1,53 @@
+{
+  "version": "2.0",
+  "source": "v8.9 reference.html; effective CSS cascade remains authoritative",
+  "color": {
+    "canvas": "#F0EFF9",
+    "surface": "#FAFAFC",
+    "primary": "#5949BE",
+    "reward": "#FFD166",
+    "text": "#1F2A44",
+    "secondaryText": "#475467",
+    "border": "#DADCE5",
+    "decoration": "#D8D0EE",
+    "controlBorder": "#897ACB",
+    "success": "#28784C",
+    "successSurface": "#E4F1E7",
+    "hintSurface": "#F0ECFA",
+    "disabledSurface": "#E3E1EB",
+    "mobileGrass": "#a8cf79"
+  },
+  "font": {
+    "family": "system-ui",
+    "basePx": 16,
+    "buttonWeight": 700,
+    "headingWeight": 900
+  },
+  "layout": {
+    "mainMaxPx": 1400,
+    "desktopSceneRatio": "16:9",
+    "phoneBreakpointPx": 600,
+    "narrowBreakpointPx": 650,
+    "intermediateBreakpointPx": 800,
+    "phoneHeaderColumns": 2,
+    "phoneCompletionBackgroundSize": "auto 68%",
+    "phoneCompletionBackgroundPosition": "center 0"
+  },
+  "coinIconPx": {
+    "roster": 22,
+    "activity": 30,
+    "completion": 26
+  },
+  "motion": {
+    "rewardCoinsDurationMs": 350,
+    "rewardCoinsDelayMs": 400,
+    "reducedMotion": "disable nonessential motion"
+  },
+  "accessibilityTarget": {
+    "primaryTouchMinPx": 48,
+    "normalTextContrast": 4.5,
+    "largeTextAndControlsContrast": 3,
+    "visualFeedbackMaxMs": 100
+  },
+  "referenceCss": "reference.css"
+}

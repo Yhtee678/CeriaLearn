@@ -1,0 +1,1972 @@
+[
+  {
+    "id": "CR-T01-01",
+    "type": "CR-T01",
+    "prompt": "Find the red colour",
+    "stimulus": {
+      "kind": "text",
+      "value": "Red",
+      "text": "Red"
+    },
+    "options": [
+      {
+        "kind": "swatch",
+        "value": "red",
+        "color": "#D94B49"
+      },
+      {
+        "kind": "swatch",
+        "value": "blue",
+        "color": "#387DC4"
+      },
+      {
+        "kind": "swatch",
+        "value": "yellow",
+        "color": "#EAC33D"
+      }
+    ],
+    "correctValue": "red",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "red",
+        "color": "#D94B49"
+      },
+      "label": "Red",
+      "audio": "audio/vocabulary/red.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t01-red.mp3",
+    "conceptIds": [
+      "colour:red",
+      "colour:blue",
+      "colour:yellow"
+    ]
+  },
+  {
+    "id": "CR-T01-02",
+    "type": "CR-T01",
+    "prompt": "Find the blue colour",
+    "stimulus": {
+      "kind": "text",
+      "value": "Blue",
+      "text": "Blue"
+    },
+    "options": [
+      {
+        "kind": "swatch",
+        "value": "blue",
+        "color": "#387DC4"
+      },
+      {
+        "kind": "swatch",
+        "value": "red",
+        "color": "#D94B49"
+      },
+      {
+        "kind": "swatch",
+        "value": "green",
+        "color": "#58A84F"
+      }
+    ],
+    "correctValue": "blue",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "blue",
+        "color": "#387DC4"
+      },
+      "label": "Blue",
+      "audio": "audio/vocabulary/blue.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t01-blue.mp3",
+    "conceptIds": [
+      "colour:blue",
+      "colour:red",
+      "colour:green"
+    ]
+  },
+  {
+    "id": "CR-T01-03",
+    "type": "CR-T01",
+    "prompt": "Find the yellow colour",
+    "stimulus": {
+      "kind": "text",
+      "value": "Yellow",
+      "text": "Yellow"
+    },
+    "options": [
+      {
+        "kind": "swatch",
+        "value": "yellow",
+        "color": "#EAC33D"
+      },
+      {
+        "kind": "swatch",
+        "value": "blue",
+        "color": "#387DC4"
+      },
+      {
+        "kind": "swatch",
+        "value": "orange",
+        "color": "#E98B35"
+      }
+    ],
+    "correctValue": "yellow",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "yellow",
+        "color": "#EAC33D"
+      },
+      "label": "Yellow",
+      "audio": "audio/vocabulary/yellow.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t01-yellow.mp3",
+    "conceptIds": [
+      "colour:yellow",
+      "colour:blue",
+      "colour:orange"
+    ]
+  },
+  {
+    "id": "CR-T01-04",
+    "type": "CR-T01",
+    "prompt": "Find the green colour",
+    "stimulus": {
+      "kind": "text",
+      "value": "Green",
+      "text": "Green"
+    },
+    "options": [
+      {
+        "kind": "swatch",
+        "value": "green",
+        "color": "#58A84F"
+      },
+      {
+        "kind": "swatch",
+        "value": "yellow",
+        "color": "#EAC33D"
+      },
+      {
+        "kind": "swatch",
+        "value": "red",
+        "color": "#D94B49"
+      }
+    ],
+    "correctValue": "green",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "green",
+        "color": "#58A84F"
+      },
+      "label": "Green",
+      "audio": "audio/vocabulary/green.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t01-green.mp3",
+    "conceptIds": [
+      "colour:green",
+      "colour:yellow",
+      "colour:red"
+    ]
+  },
+  {
+    "id": "CR-T01-05",
+    "type": "CR-T01",
+    "prompt": "Find the orange colour",
+    "stimulus": {
+      "kind": "text",
+      "value": "Orange",
+      "text": "Orange"
+    },
+    "options": [
+      {
+        "kind": "swatch",
+        "value": "orange",
+        "color": "#E98B35"
+      },
+      {
+        "kind": "swatch",
+        "value": "green",
+        "color": "#58A84F"
+      },
+      {
+        "kind": "swatch",
+        "value": "blue",
+        "color": "#387DC4"
+      }
+    ],
+    "correctValue": "orange",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "orange",
+        "color": "#E98B35"
+      },
+      "label": "Orange",
+      "audio": "audio/vocabulary/orange.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t01-orange.mp3",
+    "conceptIds": [
+      "colour:orange",
+      "colour:green",
+      "colour:blue"
+    ]
+  },
+  {
+    "id": "CR-T02-01",
+    "type": "CR-T02",
+    "prompt": "Which object is red?",
+    "stimulus": {
+      "kind": "text",
+      "value": "Red",
+      "text": "Red"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "red block",
+        "asset": "learning/variants/block-red.png"
+      },
+      {
+        "kind": "image",
+        "value": "blue block",
+        "asset": "learning/variants/block-blue.png"
+      },
+      {
+        "kind": "image",
+        "value": "yellow block",
+        "asset": "learning/variants/block-yellow.png"
+      }
+    ],
+    "correctValue": "red block",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "red",
+        "color": "#D94B49"
+      },
+      "label": "Red",
+      "audio": "audio/vocabulary/red.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t02-red.mp3",
+    "conceptIds": [
+      "colour:red",
+      "colour:blue",
+      "colour:yellow"
+    ]
+  },
+  {
+    "id": "CR-T02-02",
+    "type": "CR-T02",
+    "prompt": "Which object is blue?",
+    "stimulus": {
+      "kind": "text",
+      "value": "Blue",
+      "text": "Blue"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "blue car",
+        "asset": "learning/variants/car-blue.png"
+      },
+      {
+        "kind": "image",
+        "value": "red car",
+        "asset": "learning/variants/car-red.png"
+      },
+      {
+        "kind": "image",
+        "value": "green car",
+        "asset": "learning/variants/car-green.png"
+      }
+    ],
+    "correctValue": "blue car",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "blue",
+        "color": "#387DC4"
+      },
+      "label": "Blue",
+      "audio": "audio/vocabulary/blue.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t02-blue.mp3",
+    "conceptIds": [
+      "colour:blue",
+      "colour:red",
+      "colour:green"
+    ]
+  },
+  {
+    "id": "CR-T02-03",
+    "type": "CR-T02",
+    "prompt": "Which object is yellow?",
+    "stimulus": {
+      "kind": "text",
+      "value": "Yellow",
+      "text": "Yellow"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "yellow banana",
+        "asset": "learning/objects/banana.png"
+      },
+      {
+        "kind": "image",
+        "value": "red apple",
+        "asset": "learning/objects/apple.png"
+      },
+      {
+        "kind": "image",
+        "value": "blue cup",
+        "asset": "learning/variants/cup-blue.png"
+      }
+    ],
+    "correctValue": "yellow banana",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "yellow",
+        "color": "#EAC33D"
+      },
+      "label": "Yellow",
+      "audio": "audio/vocabulary/yellow.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t02-yellow.mp3",
+    "conceptIds": [
+      "colour:yellow",
+      "colour:red",
+      "colour:blue"
+    ]
+  },
+  {
+    "id": "CR-T02-04",
+    "type": "CR-T02",
+    "prompt": "Which object is green?",
+    "stimulus": {
+      "kind": "text",
+      "value": "Green",
+      "text": "Green"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "green ball",
+        "asset": "learning/variants/ball-green.png"
+      },
+      {
+        "kind": "image",
+        "value": "yellow ball",
+        "asset": "learning/variants/ball-yellow.png"
+      },
+      {
+        "kind": "image",
+        "value": "blue ball",
+        "asset": "learning/variants/ball-blue.png"
+      }
+    ],
+    "correctValue": "green ball",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "green",
+        "color": "#58A84F"
+      },
+      "label": "Green",
+      "audio": "audio/vocabulary/green.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t02-green.mp3",
+    "conceptIds": [
+      "colour:green",
+      "colour:yellow",
+      "colour:blue"
+    ]
+  },
+  {
+    "id": "CR-T02-05",
+    "type": "CR-T02",
+    "prompt": "Which object is orange?",
+    "stimulus": {
+      "kind": "text",
+      "value": "Orange",
+      "text": "Orange"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "orange cup",
+        "asset": "learning/variants/cup-orange.png"
+      },
+      {
+        "kind": "image",
+        "value": "red cup",
+        "asset": "learning/variants/cup-red.png"
+      },
+      {
+        "kind": "image",
+        "value": "green cup",
+        "asset": "learning/variants/cup-green.png"
+      }
+    ],
+    "correctValue": "orange cup",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "orange",
+        "color": "#E98B35"
+      },
+      "label": "Orange",
+      "audio": "audio/vocabulary/orange.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t02-orange.mp3",
+    "conceptIds": [
+      "colour:orange",
+      "colour:red",
+      "colour:green"
+    ]
+  },
+  {
+    "id": "CR-T03-01",
+    "type": "CR-T03",
+    "prompt": "Find the same colour",
+    "stimulus": {
+      "kind": "image",
+      "value": "red block",
+      "asset": "learning/variants/block-red.png"
+    },
+    "options": [
+      {
+        "kind": "circle",
+        "value": "red",
+        "color": "#D94B49"
+      },
+      {
+        "kind": "circle",
+        "value": "blue",
+        "color": "#387DC4"
+      },
+      {
+        "kind": "circle",
+        "value": "yellow",
+        "color": "#EAC33D"
+      }
+    ],
+    "correctValue": "red",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "red",
+        "color": "#D94B49"
+      },
+      "label": "Red",
+      "audio": "audio/vocabulary/red.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t03.mp3",
+    "conceptIds": [
+      "colour:red",
+      "colour:blue",
+      "colour:yellow"
+    ]
+  },
+  {
+    "id": "CR-T03-02",
+    "type": "CR-T03",
+    "prompt": "Find the same colour",
+    "stimulus": {
+      "kind": "image",
+      "value": "blue block",
+      "asset": "learning/variants/block-blue.png"
+    },
+    "options": [
+      {
+        "kind": "circle",
+        "value": "blue",
+        "color": "#387DC4"
+      },
+      {
+        "kind": "circle",
+        "value": "red",
+        "color": "#D94B49"
+      },
+      {
+        "kind": "circle",
+        "value": "green",
+        "color": "#58A84F"
+      }
+    ],
+    "correctValue": "blue",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "blue",
+        "color": "#387DC4"
+      },
+      "label": "Blue",
+      "audio": "audio/vocabulary/blue.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t03.mp3",
+    "conceptIds": [
+      "colour:blue",
+      "colour:red",
+      "colour:green"
+    ]
+  },
+  {
+    "id": "CR-T03-03",
+    "type": "CR-T03",
+    "prompt": "Find the same colour",
+    "stimulus": {
+      "kind": "image",
+      "value": "yellow block",
+      "asset": "learning/variants/block-yellow.png"
+    },
+    "options": [
+      {
+        "kind": "circle",
+        "value": "yellow",
+        "color": "#EAC33D"
+      },
+      {
+        "kind": "circle",
+        "value": "blue",
+        "color": "#387DC4"
+      },
+      {
+        "kind": "circle",
+        "value": "orange",
+        "color": "#E98B35"
+      }
+    ],
+    "correctValue": "yellow",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "yellow",
+        "color": "#EAC33D"
+      },
+      "label": "Yellow",
+      "audio": "audio/vocabulary/yellow.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t03.mp3",
+    "conceptIds": [
+      "colour:yellow",
+      "colour:blue",
+      "colour:orange"
+    ]
+  },
+  {
+    "id": "CR-T03-04",
+    "type": "CR-T03",
+    "prompt": "Find the same colour",
+    "stimulus": {
+      "kind": "image",
+      "value": "green block",
+      "asset": "learning/variants/block-green.png"
+    },
+    "options": [
+      {
+        "kind": "circle",
+        "value": "green",
+        "color": "#58A84F"
+      },
+      {
+        "kind": "circle",
+        "value": "yellow",
+        "color": "#EAC33D"
+      },
+      {
+        "kind": "circle",
+        "value": "red",
+        "color": "#D94B49"
+      }
+    ],
+    "correctValue": "green",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "green",
+        "color": "#58A84F"
+      },
+      "label": "Green",
+      "audio": "audio/vocabulary/green.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t03.mp3",
+    "conceptIds": [
+      "colour:green",
+      "colour:yellow",
+      "colour:red"
+    ]
+  },
+  {
+    "id": "CR-T03-05",
+    "type": "CR-T03",
+    "prompt": "Find the same colour",
+    "stimulus": {
+      "kind": "image",
+      "value": "orange block",
+      "asset": "learning/variants/block-orange.png"
+    },
+    "options": [
+      {
+        "kind": "circle",
+        "value": "orange",
+        "color": "#E98B35"
+      },
+      {
+        "kind": "circle",
+        "value": "green",
+        "color": "#58A84F"
+      },
+      {
+        "kind": "circle",
+        "value": "blue",
+        "color": "#387DC4"
+      }
+    ],
+    "correctValue": "orange",
+    "hint": {
+      "visual": {
+        "kind": "swatch",
+        "value": "orange",
+        "color": "#E98B35"
+      },
+      "label": "Orange",
+      "audio": "audio/vocabulary/orange.mp3"
+    },
+    "instructionAudio": "audio/instructions/cr-t03.mp3",
+    "conceptIds": [
+      "colour:orange",
+      "colour:green",
+      "colour:blue"
+    ]
+  },
+  {
+    "id": "NR-T01-01",
+    "type": "NR-T01",
+    "prompt": "Find the number one",
+    "stimulus": {
+      "kind": "text",
+      "value": "One",
+      "text": "One"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "1",
+        "text": "1"
+      },
+      {
+        "kind": "text",
+        "value": "2",
+        "text": "2"
+      },
+      {
+        "kind": "text",
+        "value": "3",
+        "text": "3"
+      }
+    ],
+    "correctValue": "1",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "1",
+        "count": 1,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "1",
+      "audio": "audio/vocabulary/one.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t01-1.mp3",
+    "conceptIds": [
+      "number:1",
+      "number:2",
+      "number:3"
+    ]
+  },
+  {
+    "id": "NR-T01-02",
+    "type": "NR-T01",
+    "prompt": "Find the number two",
+    "stimulus": {
+      "kind": "text",
+      "value": "Two",
+      "text": "Two"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "2",
+        "text": "2"
+      },
+      {
+        "kind": "text",
+        "value": "1",
+        "text": "1"
+      },
+      {
+        "kind": "text",
+        "value": "4",
+        "text": "4"
+      }
+    ],
+    "correctValue": "2",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "2",
+        "count": 2,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "2",
+      "audio": "audio/vocabulary/two.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t01-2.mp3",
+    "conceptIds": [
+      "number:2",
+      "number:1",
+      "number:4"
+    ]
+  },
+  {
+    "id": "NR-T01-03",
+    "type": "NR-T01",
+    "prompt": "Find the number three",
+    "stimulus": {
+      "kind": "text",
+      "value": "Three",
+      "text": "Three"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "3",
+        "text": "3"
+      },
+      {
+        "kind": "text",
+        "value": "2",
+        "text": "2"
+      },
+      {
+        "kind": "text",
+        "value": "5",
+        "text": "5"
+      }
+    ],
+    "correctValue": "3",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "3",
+        "count": 3,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "3",
+      "audio": "audio/vocabulary/three.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t01-3.mp3",
+    "conceptIds": [
+      "number:3",
+      "number:2",
+      "number:5"
+    ]
+  },
+  {
+    "id": "NR-T01-04",
+    "type": "NR-T01",
+    "prompt": "Find the number four",
+    "stimulus": {
+      "kind": "text",
+      "value": "Four",
+      "text": "Four"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "4",
+        "text": "4"
+      },
+      {
+        "kind": "text",
+        "value": "3",
+        "text": "3"
+      },
+      {
+        "kind": "text",
+        "value": "5",
+        "text": "5"
+      }
+    ],
+    "correctValue": "4",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "4",
+        "count": 4,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "4",
+      "audio": "audio/vocabulary/four.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t01-4.mp3",
+    "conceptIds": [
+      "number:4",
+      "number:3",
+      "number:5"
+    ]
+  },
+  {
+    "id": "NR-T01-05",
+    "type": "NR-T01",
+    "prompt": "Find the number five",
+    "stimulus": {
+      "kind": "text",
+      "value": "Five",
+      "text": "Five"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "5",
+        "text": "5"
+      },
+      {
+        "kind": "text",
+        "value": "1",
+        "text": "1"
+      },
+      {
+        "kind": "text",
+        "value": "4",
+        "text": "4"
+      }
+    ],
+    "correctValue": "5",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "5",
+        "count": 5,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "5",
+      "audio": "audio/vocabulary/five.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t01-5.mp3",
+    "conceptIds": [
+      "number:5",
+      "number:1",
+      "number:4"
+    ]
+  },
+  {
+    "id": "NR-T02-01",
+    "type": "NR-T02",
+    "prompt": "How many?",
+    "stimulus": {
+      "kind": "quantity",
+      "value": "1",
+      "count": 1,
+      "asset": "learning/objects/apple.png"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "1",
+        "text": "1"
+      },
+      {
+        "kind": "text",
+        "value": "2",
+        "text": "2"
+      },
+      {
+        "kind": "text",
+        "value": "3",
+        "text": "3"
+      }
+    ],
+    "correctValue": "1",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "1",
+        "count": 1,
+        "asset": "learning/objects/apple.png"
+      },
+      "label": "1",
+      "audio": "audio/vocabulary/one.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t02.mp3",
+    "conceptIds": [
+      "number:1",
+      "number:2",
+      "number:3"
+    ]
+  },
+  {
+    "id": "NR-T02-02",
+    "type": "NR-T02",
+    "prompt": "How many?",
+    "stimulus": {
+      "kind": "quantity",
+      "value": "2",
+      "count": 2,
+      "asset": "learning/objects/block.png"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "2",
+        "text": "2"
+      },
+      {
+        "kind": "text",
+        "value": "1",
+        "text": "1"
+      },
+      {
+        "kind": "text",
+        "value": "3",
+        "text": "3"
+      }
+    ],
+    "correctValue": "2",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "2",
+        "count": 2,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "2",
+      "audio": "audio/vocabulary/two.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t02.mp3",
+    "conceptIds": [
+      "number:2",
+      "number:1",
+      "number:3"
+    ]
+  },
+  {
+    "id": "NR-T02-03",
+    "type": "NR-T02",
+    "prompt": "How many?",
+    "stimulus": {
+      "kind": "quantity",
+      "value": "3",
+      "count": 3,
+      "asset": "learning/objects/ball.png"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "3",
+        "text": "3"
+      },
+      {
+        "kind": "text",
+        "value": "2",
+        "text": "2"
+      },
+      {
+        "kind": "text",
+        "value": "4",
+        "text": "4"
+      }
+    ],
+    "correctValue": "3",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "3",
+        "count": 3,
+        "asset": "learning/objects/ball.png"
+      },
+      "label": "3",
+      "audio": "audio/vocabulary/three.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t02.mp3",
+    "conceptIds": [
+      "number:3",
+      "number:2",
+      "number:4"
+    ]
+  },
+  {
+    "id": "NR-T02-04",
+    "type": "NR-T02",
+    "prompt": "How many?",
+    "stimulus": {
+      "kind": "quantity",
+      "value": "4",
+      "count": 4,
+      "asset": "learning/objects/apple.png"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "4",
+        "text": "4"
+      },
+      {
+        "kind": "text",
+        "value": "3",
+        "text": "3"
+      },
+      {
+        "kind": "text",
+        "value": "5",
+        "text": "5"
+      }
+    ],
+    "correctValue": "4",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "4",
+        "count": 4,
+        "asset": "learning/objects/apple.png"
+      },
+      "label": "4",
+      "audio": "audio/vocabulary/four.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t02.mp3",
+    "conceptIds": [
+      "number:4",
+      "number:3",
+      "number:5"
+    ]
+  },
+  {
+    "id": "NR-T02-05",
+    "type": "NR-T02",
+    "prompt": "How many?",
+    "stimulus": {
+      "kind": "quantity",
+      "value": "5",
+      "count": 5,
+      "asset": "learning/objects/block.png"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "5",
+        "text": "5"
+      },
+      {
+        "kind": "text",
+        "value": "3",
+        "text": "3"
+      },
+      {
+        "kind": "text",
+        "value": "4",
+        "text": "4"
+      }
+    ],
+    "correctValue": "5",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "5",
+        "count": 5,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "5",
+      "audio": "audio/vocabulary/five.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t02.mp3",
+    "conceptIds": [
+      "number:5",
+      "number:3",
+      "number:4"
+    ]
+  },
+  {
+    "id": "NR-T03-01",
+    "type": "NR-T03",
+    "prompt": "Find one block",
+    "stimulus": {
+      "kind": "text",
+      "value": "1",
+      "text": "1"
+    },
+    "options": [
+      {
+        "kind": "quantity",
+        "value": "1",
+        "count": 1,
+        "asset": "learning/objects/block.png"
+      },
+      {
+        "kind": "quantity",
+        "value": "2",
+        "count": 2,
+        "asset": "learning/objects/block.png"
+      },
+      {
+        "kind": "quantity",
+        "value": "3",
+        "count": 3,
+        "asset": "learning/objects/block.png"
+      }
+    ],
+    "correctValue": "1",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "1",
+        "count": 1,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "1",
+      "audio": "audio/vocabulary/one.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t03-1.mp3",
+    "conceptIds": [
+      "number:1",
+      "number:2",
+      "number:3"
+    ]
+  },
+  {
+    "id": "NR-T03-02",
+    "type": "NR-T03",
+    "prompt": "Find two blocks",
+    "stimulus": {
+      "kind": "text",
+      "value": "2",
+      "text": "2"
+    },
+    "options": [
+      {
+        "kind": "quantity",
+        "value": "2",
+        "count": 2,
+        "asset": "learning/objects/block.png"
+      },
+      {
+        "kind": "quantity",
+        "value": "1",
+        "count": 1,
+        "asset": "learning/objects/block.png"
+      },
+      {
+        "kind": "quantity",
+        "value": "3",
+        "count": 3,
+        "asset": "learning/objects/block.png"
+      }
+    ],
+    "correctValue": "2",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "2",
+        "count": 2,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "2",
+      "audio": "audio/vocabulary/two.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t03-2.mp3",
+    "conceptIds": [
+      "number:2",
+      "number:1",
+      "number:3"
+    ]
+  },
+  {
+    "id": "NR-T03-03",
+    "type": "NR-T03",
+    "prompt": "Find three blocks",
+    "stimulus": {
+      "kind": "text",
+      "value": "3",
+      "text": "3"
+    },
+    "options": [
+      {
+        "kind": "quantity",
+        "value": "3",
+        "count": 3,
+        "asset": "learning/objects/block.png"
+      },
+      {
+        "kind": "quantity",
+        "value": "2",
+        "count": 2,
+        "asset": "learning/objects/block.png"
+      },
+      {
+        "kind": "quantity",
+        "value": "4",
+        "count": 4,
+        "asset": "learning/objects/block.png"
+      }
+    ],
+    "correctValue": "3",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "3",
+        "count": 3,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "3",
+      "audio": "audio/vocabulary/three.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t03-3.mp3",
+    "conceptIds": [
+      "number:3",
+      "number:2",
+      "number:4"
+    ]
+  },
+  {
+    "id": "NR-T03-04",
+    "type": "NR-T03",
+    "prompt": "Find four blocks",
+    "stimulus": {
+      "kind": "text",
+      "value": "4",
+      "text": "4"
+    },
+    "options": [
+      {
+        "kind": "quantity",
+        "value": "4",
+        "count": 4,
+        "asset": "learning/objects/block.png"
+      },
+      {
+        "kind": "quantity",
+        "value": "3",
+        "count": 3,
+        "asset": "learning/objects/block.png"
+      },
+      {
+        "kind": "quantity",
+        "value": "5",
+        "count": 5,
+        "asset": "learning/objects/block.png"
+      }
+    ],
+    "correctValue": "4",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "4",
+        "count": 4,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "4",
+      "audio": "audio/vocabulary/four.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t03-4.mp3",
+    "conceptIds": [
+      "number:4",
+      "number:3",
+      "number:5"
+    ]
+  },
+  {
+    "id": "NR-T03-05",
+    "type": "NR-T03",
+    "prompt": "Find five blocks",
+    "stimulus": {
+      "kind": "text",
+      "value": "5",
+      "text": "5"
+    },
+    "options": [
+      {
+        "kind": "quantity",
+        "value": "5",
+        "count": 5,
+        "asset": "learning/objects/block.png"
+      },
+      {
+        "kind": "quantity",
+        "value": "3",
+        "count": 3,
+        "asset": "learning/objects/block.png"
+      },
+      {
+        "kind": "quantity",
+        "value": "4",
+        "count": 4,
+        "asset": "learning/objects/block.png"
+      }
+    ],
+    "correctValue": "5",
+    "hint": {
+      "visual": {
+        "kind": "quantity",
+        "value": "5",
+        "count": 5,
+        "asset": "learning/objects/block.png"
+      },
+      "label": "5",
+      "audio": "audio/vocabulary/five.mp3"
+    },
+    "instructionAudio": "audio/instructions/nr-t03-5.mp3",
+    "conceptIds": [
+      "number:5",
+      "number:3",
+      "number:4"
+    ]
+  },
+  {
+    "id": "PM-T01-01",
+    "type": "PM-T01",
+    "prompt": "Find the same picture",
+    "stimulus": {
+      "kind": "image",
+      "value": "cat",
+      "asset": "learning/objects/cat.png"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "cat",
+        "asset": "learning/objects/cat.png"
+      },
+      {
+        "kind": "image",
+        "value": "dog",
+        "asset": "learning/objects/dog.png"
+      },
+      {
+        "kind": "image",
+        "value": "bird",
+        "asset": "learning/objects/bird.png"
+      }
+    ],
+    "correctValue": "cat",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "cat",
+        "asset": "learning/objects/cat.png"
+      },
+      "label": "Cat",
+      "audio": "audio/vocabulary/cat.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t01.mp3",
+    "conceptIds": [
+      "picture:cat",
+      "picture:dog",
+      "picture:bird"
+    ]
+  },
+  {
+    "id": "PM-T01-02",
+    "type": "PM-T01",
+    "prompt": "Find the same picture",
+    "stimulus": {
+      "kind": "image",
+      "value": "dog",
+      "asset": "learning/objects/dog.png"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "dog",
+        "asset": "learning/objects/dog.png"
+      },
+      {
+        "kind": "image",
+        "value": "cat",
+        "asset": "learning/objects/cat.png"
+      },
+      {
+        "kind": "image",
+        "value": "bird",
+        "asset": "learning/objects/bird.png"
+      }
+    ],
+    "correctValue": "dog",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "dog",
+        "asset": "learning/objects/dog.png"
+      },
+      "label": "Dog",
+      "audio": "audio/vocabulary/dog.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t01.mp3",
+    "conceptIds": [
+      "picture:dog",
+      "picture:cat",
+      "picture:bird"
+    ]
+  },
+  {
+    "id": "PM-T01-03",
+    "type": "PM-T01",
+    "prompt": "Find the same picture",
+    "stimulus": {
+      "kind": "image",
+      "value": "apple",
+      "asset": "learning/objects/apple.png"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "apple",
+        "asset": "learning/objects/apple.png"
+      },
+      {
+        "kind": "image",
+        "value": "banana",
+        "asset": "learning/objects/banana.png"
+      },
+      {
+        "kind": "image",
+        "value": "orange",
+        "asset": "learning/objects/orange-fruit.png"
+      }
+    ],
+    "correctValue": "apple",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "apple",
+        "asset": "learning/objects/apple.png"
+      },
+      "label": "Apple",
+      "audio": "audio/vocabulary/apple.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t01.mp3",
+    "conceptIds": [
+      "picture:apple",
+      "picture:banana",
+      "picture:orange"
+    ]
+  },
+  {
+    "id": "PM-T01-04",
+    "type": "PM-T01",
+    "prompt": "Find the same picture",
+    "stimulus": {
+      "kind": "image",
+      "value": "ball",
+      "asset": "learning/objects/ball.png"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "ball",
+        "asset": "learning/objects/ball.png"
+      },
+      {
+        "kind": "image",
+        "value": "car",
+        "asset": "learning/objects/car.png"
+      },
+      {
+        "kind": "image",
+        "value": "book",
+        "asset": "learning/objects/book.png"
+      }
+    ],
+    "correctValue": "ball",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "ball",
+        "asset": "learning/objects/ball.png"
+      },
+      "label": "Ball",
+      "audio": "audio/vocabulary/ball.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t01.mp3",
+    "conceptIds": [
+      "picture:ball",
+      "picture:car",
+      "picture:book"
+    ]
+  },
+  {
+    "id": "PM-T01-05",
+    "type": "PM-T01",
+    "prompt": "Find the same picture",
+    "stimulus": {
+      "kind": "image",
+      "value": "book",
+      "asset": "learning/objects/book.png"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "book",
+        "asset": "learning/objects/book.png"
+      },
+      {
+        "kind": "image",
+        "value": "ball",
+        "asset": "learning/objects/ball.png"
+      },
+      {
+        "kind": "image",
+        "value": "car",
+        "asset": "learning/objects/car.png"
+      }
+    ],
+    "correctValue": "book",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "book",
+        "asset": "learning/objects/book.png"
+      },
+      "label": "Book",
+      "audio": "audio/vocabulary/book.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t01.mp3",
+    "conceptIds": [
+      "picture:book",
+      "picture:ball",
+      "picture:car"
+    ]
+  },
+  {
+    "id": "PM-T02-01",
+    "type": "PM-T02",
+    "prompt": "Find the bird",
+    "stimulus": {
+      "kind": "text",
+      "value": "Bird",
+      "text": "Bird"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "bird",
+        "asset": "learning/objects/bird.png"
+      },
+      {
+        "kind": "image",
+        "value": "cat",
+        "asset": "learning/objects/cat.png"
+      },
+      {
+        "kind": "image",
+        "value": "dog",
+        "asset": "learning/objects/dog.png"
+      }
+    ],
+    "correctValue": "bird",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "bird",
+        "asset": "learning/objects/bird.png"
+      },
+      "label": "Bird",
+      "audio": "audio/vocabulary/bird.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t02-bird.mp3",
+    "conceptIds": [
+      "picture:bird",
+      "picture:cat",
+      "picture:dog"
+    ]
+  },
+  {
+    "id": "PM-T02-02",
+    "type": "PM-T02",
+    "prompt": "Find the banana",
+    "stimulus": {
+      "kind": "text",
+      "value": "Banana",
+      "text": "Banana"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "banana",
+        "asset": "learning/objects/banana.png"
+      },
+      {
+        "kind": "image",
+        "value": "apple",
+        "asset": "learning/objects/apple.png"
+      },
+      {
+        "kind": "image",
+        "value": "orange",
+        "asset": "learning/objects/orange-fruit.png"
+      }
+    ],
+    "correctValue": "banana",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "banana",
+        "asset": "learning/objects/banana.png"
+      },
+      "label": "Banana",
+      "audio": "audio/vocabulary/banana.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t02-banana.mp3",
+    "conceptIds": [
+      "picture:banana",
+      "picture:apple",
+      "picture:orange"
+    ]
+  },
+  {
+    "id": "PM-T02-03",
+    "type": "PM-T02",
+    "prompt": "Find the orange",
+    "stimulus": {
+      "kind": "text",
+      "value": "Orange",
+      "text": "Orange"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "orange",
+        "asset": "learning/objects/orange-fruit.png"
+      },
+      {
+        "kind": "image",
+        "value": "apple",
+        "asset": "learning/objects/apple.png"
+      },
+      {
+        "kind": "image",
+        "value": "banana",
+        "asset": "learning/objects/banana.png"
+      }
+    ],
+    "correctValue": "orange",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "orange",
+        "asset": "learning/objects/orange-fruit.png"
+      },
+      "label": "Orange",
+      "audio": "audio/vocabulary/orange.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t02-orange.mp3",
+    "conceptIds": [
+      "picture:orange",
+      "picture:apple",
+      "picture:banana"
+    ]
+  },
+  {
+    "id": "PM-T02-04",
+    "type": "PM-T02",
+    "prompt": "Find the car",
+    "stimulus": {
+      "kind": "text",
+      "value": "Car",
+      "text": "Car"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "car",
+        "asset": "learning/objects/car.png"
+      },
+      {
+        "kind": "image",
+        "value": "ball",
+        "asset": "learning/objects/ball.png"
+      },
+      {
+        "kind": "image",
+        "value": "book",
+        "asset": "learning/objects/book.png"
+      }
+    ],
+    "correctValue": "car",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "car",
+        "asset": "learning/objects/car.png"
+      },
+      "label": "Car",
+      "audio": "audio/vocabulary/car.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t02-car.mp3",
+    "conceptIds": [
+      "picture:car",
+      "picture:ball",
+      "picture:book"
+    ]
+  },
+  {
+    "id": "PM-T02-05",
+    "type": "PM-T02",
+    "prompt": "Find the cat",
+    "stimulus": {
+      "kind": "text",
+      "value": "Cat",
+      "text": "Cat"
+    },
+    "options": [
+      {
+        "kind": "image",
+        "value": "cat",
+        "asset": "learning/objects/cat.png"
+      },
+      {
+        "kind": "image",
+        "value": "dog",
+        "asset": "learning/objects/dog.png"
+      },
+      {
+        "kind": "image",
+        "value": "bird",
+        "asset": "learning/objects/bird.png"
+      }
+    ],
+    "correctValue": "cat",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "cat",
+        "asset": "learning/objects/cat.png"
+      },
+      "label": "Cat",
+      "audio": "audio/vocabulary/cat.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t02-cat.mp3",
+    "conceptIds": [
+      "picture:cat",
+      "picture:dog",
+      "picture:bird"
+    ]
+  },
+  {
+    "id": "PM-T03-01",
+    "type": "PM-T03",
+    "prompt": "What is this?",
+    "stimulus": {
+      "kind": "image",
+      "value": "dog",
+      "asset": "learning/objects/dog.png"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "Dog",
+        "text": "Dog"
+      },
+      {
+        "kind": "text",
+        "value": "Cat",
+        "text": "Cat"
+      },
+      {
+        "kind": "text",
+        "value": "Bird",
+        "text": "Bird"
+      }
+    ],
+    "correctValue": "Dog",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "dog",
+        "asset": "learning/objects/dog.png"
+      },
+      "label": "Dog",
+      "audio": "audio/vocabulary/dog.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t03.mp3",
+    "conceptIds": [
+      "picture:dog",
+      "picture:cat",
+      "picture:bird"
+    ]
+  },
+  {
+    "id": "PM-T03-02",
+    "type": "PM-T03",
+    "prompt": "What is this?",
+    "stimulus": {
+      "kind": "image",
+      "value": "apple",
+      "asset": "learning/objects/apple.png"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "Apple",
+        "text": "Apple"
+      },
+      {
+        "kind": "text",
+        "value": "Banana",
+        "text": "Banana"
+      },
+      {
+        "kind": "text",
+        "value": "Orange",
+        "text": "Orange"
+      }
+    ],
+    "correctValue": "Apple",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "apple",
+        "asset": "learning/objects/apple.png"
+      },
+      "label": "Apple",
+      "audio": "audio/vocabulary/apple.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t03.mp3",
+    "conceptIds": [
+      "picture:apple",
+      "picture:banana",
+      "picture:orange"
+    ]
+  },
+  {
+    "id": "PM-T03-03",
+    "type": "PM-T03",
+    "prompt": "What is this?",
+    "stimulus": {
+      "kind": "image",
+      "value": "ball",
+      "asset": "learning/objects/ball.png"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "Ball",
+        "text": "Ball"
+      },
+      {
+        "kind": "text",
+        "value": "Car",
+        "text": "Car"
+      },
+      {
+        "kind": "text",
+        "value": "Book",
+        "text": "Book"
+      }
+    ],
+    "correctValue": "Ball",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "ball",
+        "asset": "learning/objects/ball.png"
+      },
+      "label": "Ball",
+      "audio": "audio/vocabulary/ball.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t03.mp3",
+    "conceptIds": [
+      "picture:ball",
+      "picture:car",
+      "picture:book"
+    ]
+  },
+  {
+    "id": "PM-T03-04",
+    "type": "PM-T03",
+    "prompt": "What is this?",
+    "stimulus": {
+      "kind": "image",
+      "value": "book",
+      "asset": "learning/objects/book.png"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "Book",
+        "text": "Book"
+      },
+      {
+        "kind": "text",
+        "value": "Ball",
+        "text": "Ball"
+      },
+      {
+        "kind": "text",
+        "value": "Car",
+        "text": "Car"
+      }
+    ],
+    "correctValue": "Book",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "book",
+        "asset": "learning/objects/book.png"
+      },
+      "label": "Book",
+      "audio": "audio/vocabulary/book.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t03.mp3",
+    "conceptIds": [
+      "picture:book",
+      "picture:ball",
+      "picture:car"
+    ]
+  },
+  {
+    "id": "PM-T03-05",
+    "type": "PM-T03",
+    "prompt": "What is this?",
+    "stimulus": {
+      "kind": "image",
+      "value": "banana",
+      "asset": "learning/objects/banana.png"
+    },
+    "options": [
+      {
+        "kind": "text",
+        "value": "Banana",
+        "text": "Banana"
+      },
+      {
+        "kind": "text",
+        "value": "Apple",
+        "text": "Apple"
+      },
+      {
+        "kind": "text",
+        "value": "Orange",
+        "text": "Orange"
+      }
+    ],
+    "correctValue": "Banana",
+    "hint": {
+      "visual": {
+        "kind": "image",
+        "value": "banana",
+        "asset": "learning/objects/banana.png"
+      },
+      "label": "Banana",
+      "audio": "audio/vocabulary/banana.mp3"
+    },
+    "instructionAudio": "audio/instructions/pm-t03.mp3",
+    "conceptIds": [
+      "picture:banana",
+      "picture:apple",
+      "picture:orange"
+    ]
+  }
+]

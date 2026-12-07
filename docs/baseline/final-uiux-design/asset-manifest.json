@@ -1,0 +1,751 @@
+[
+  {
+    "path": "public/assets/hero/welcome.png",
+    "bytes": 288529,
+    "sha256": "4b3fdeef2cc81c9235463f13c89cd4bea2e9a5b9c8d9ca799f855d63eab8e1b7",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/hero/celebration.png",
+    "bytes": 313104,
+    "sha256": "15744c405f36045e211751a4f05ccbc2e615abec9fcc71ec6759813e0dc65a82",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/rewards/sparkles.svg",
+    "bytes": 494,
+    "sha256": "040706ba1f543e4ec95cf628b200c5136448d7b6898c4c2f72d010842761029e",
+    "mime": "image/svg+xml",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/rewards/star.png",
+    "bytes": 48611,
+    "sha256": "b731995cdd6a35fc90e34acc6a50b93af33ea3531e030be6b6dae7437ab5905d",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/rewards/ribbon.svg",
+    "bytes": 324,
+    "sha256": "fdf5c0de76f0858da69a183076ed8beba28b5fae52aef0c8de573618096d08cd",
+    "mime": "image/svg+xml",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/icons/average-score.svg",
+    "bytes": 262,
+    "sha256": "4ab6c885c64317ea5ac83d6e8c305d223cb5da521bf9fc326273bb8d324a94c8",
+    "mime": "image/svg+xml",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/icons/total-points.svg",
+    "bytes": 498,
+    "sha256": "59028d27204f03f408d4cc20d388ef522f695b36cb0c9867708cc9c1b3e929fd",
+    "mime": "image/svg+xml",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/icons/attempts.svg",
+    "bytes": 362,
+    "sha256": "bcb4eee0cf7a6b3dc4dc21f691287c5d4ba52b4341efbb2c73ebff8ff73c311a",
+    "mime": "image/svg+xml",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/brand/logo.png",
+    "bytes": 514941,
+    "sha256": "4e4d0d8119d370c0112783596f5524abd45444f726465988cfefa41b9947365e",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/brand/symbol-candidate.png",
+    "bytes": 232813,
+    "sha256": "a7dd24dc25b5cc2b97e2dab74022a52964df857c1b4954be4fab2f565ee32193",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/backgrounds/world-background-cloudless.webp",
+    "bytes": 81924,
+    "sha256": "5871835793ecbdb5ff60d3968faa415ffbe835e8c6cd24db1e399c73d0a79d3b",
+    "mime": "image/webp",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/backgrounds/cloud-03.png",
+    "bytes": 125922,
+    "sha256": "25cd29695261ade1e01659ea1447076398574c65bdb7cac97732aefce302583f",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/backgrounds/world-background.webp",
+    "bytes": 51712,
+    "sha256": "d91b4bb9c4930bdf38a6e955838b1095a4d79bb632902cec031be58f0182862c",
+    "mime": "image/webp",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/backgrounds/cloud-01.png",
+    "bytes": 116820,
+    "sha256": "b4370cb1bdfa330264ef4f5e53101915db54509bf78a474604a7a503e876a6af",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/backgrounds/cloud-02.png",
+    "bytes": 120473,
+    "sha256": "7cac726e69ec353c6e1dd0125ecc2433cf803dbfc047b70bdc0ddff1a0f13949",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/covers/picture.webp",
+    "bytes": 169428,
+    "sha256": "e0c71c1ee3f689b217010f6140aa8bb75461c2d4064119fdd9c606cadc688c99",
+    "mime": "image/webp",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/covers/number.webp",
+    "bytes": 189696,
+    "sha256": "69b69e6d0f6ba223a7441f486a52f17a1fda4ad1d4724ac15e294080a50ed798",
+    "mime": "image/webp",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/covers/colour.webp",
+    "bytes": 144722,
+    "sha256": "bc7ac52ee5594023fe1fdfad6b83da0c317445a3292fd63620938a22fc4875af",
+    "mime": "image/webp",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/decorations/block-blue.svg",
+    "bytes": 212,
+    "sha256": "9ea78115c2aa329ee1cb63d26d58e8ca2c3309c7e9e7bc33c4ea23b114aed2ab",
+    "mime": "image/svg+xml",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/decorations/block-purple.svg",
+    "bytes": 212,
+    "sha256": "29d8c78e742943d0f36a7d0644428e7f1b00c7035c6ab45576266627952d78de",
+    "mime": "image/svg+xml",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/decorations/block-yellow.svg",
+    "bytes": 212,
+    "sha256": "0caf2f7ddb0ca7e645146e90046f11a71b8640aae5fc2d40339500613e4b7dc2",
+    "mime": "image/svg+xml",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/avatars/student-01.png",
+    "bytes": 66904,
+    "sha256": "632e590a3b398f6e8aec74f4208578d2383f6e719e272691f178e0e222f9d4c4",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/avatars/student-04.png",
+    "bytes": 77646,
+    "sha256": "682ef71f89fc773b8ec9be4005bd191d9d0a39f1b97422933fd83aa5749352b3",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/avatars/student-05.png",
+    "bytes": 87801,
+    "sha256": "476dc2fcaa1a0d56d8460e40ce399fdf5db942680a9a2a14be38af1a85885afe",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/avatars/student-02.png",
+    "bytes": 76283,
+    "sha256": "8689d0d22eb0b4d25e71b3ccebc1c5acfe8c70aae57bbce82fb35d8e2d071292",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/avatars/student-03.png",
+    "bytes": 84094,
+    "sha256": "256557f4f5fea696e44b767d4c2e53951bae47b0ee9ac47f148cbf3ae5f5f23b",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/cup-red.png",
+    "bytes": 59568,
+    "sha256": "ca6bb9d462ada048164974a13c8505bf7079517fc2e1b95a5b51bfa43672f19b",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/car-blue.png",
+    "bytes": 83430,
+    "sha256": "3736a63f54acf10104059eadec4c86b535374e1b19312db89c7157d04f83e287",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/cup-blue.png",
+    "bytes": 64309,
+    "sha256": "06aaebcf41b6b4fe75891fefda116cfde4b8e0686a246b261e72064960b11e75",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/cup-green.png",
+    "bytes": 61465,
+    "sha256": "32958b0accad41eabfd31124772cfc1c42a0c86fa3f435dbe80b48a84a5d4ce2",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/ball-green.png",
+    "bytes": 69455,
+    "sha256": "6943fc82b3ed4e1d6df252d9deca1080a89834a259b71560a7db35160b0312dc",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/block-orange.png",
+    "bytes": 60425,
+    "sha256": "4fe5095a5e16497d2f3f5c792115e4cb79d601f96809dd084d7c34eeed066656",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/block-yellow.png",
+    "bytes": 59132,
+    "sha256": "855ad4dcc9e19768e8173009086ff26bf32d2e63c55c8320bd7b318c09fde95f",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/ball-blue.png",
+    "bytes": 68756,
+    "sha256": "a5ba2cb34b6f6acd69544d954be09b16e09f8711f2f43446ea36395a10e47c0e",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/car-green.png",
+    "bytes": 82258,
+    "sha256": "f33e8e507b0ddb38a045dbb897b327ff686c4b08393f2d70bc732fc0a060b0c6",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/ball-yellow.png",
+    "bytes": 68039,
+    "sha256": "71a1fa5bc3bfd71d027975fb4f1525da0c7ec3ffba5ff3f76700ca17f1c4437d",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/block-red.png",
+    "bytes": 56050,
+    "sha256": "c93075329b745c0df1280be5a22c6d59707a4a9adcdbc0cae084670ff5521c17",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/cup-orange.png",
+    "bytes": 67588,
+    "sha256": "240cf6d68558a576e075a9c708ae7814e888e1c0590355e28a80a0e55f803d30",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/block-green.png",
+    "bytes": 57531,
+    "sha256": "9c588ad584b4e74e247de64bf39726107bea739f5a44f1990cc8e019a0a6a697",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/car-red.png",
+    "bytes": 81546,
+    "sha256": "39b592b0220b73e119962215af2016629baaeb0191dfb8082ac2102ca825788e",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/variants/block-blue.png",
+    "bytes": 61002,
+    "sha256": "cc0f5558932afcb658a6b69bea65afcb716a9be5477c295ba772251a829396a9",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/cat.png",
+    "bytes": 84941,
+    "sha256": "d8637b4008decf90ac5faa7c91201daa67e85a00c07b737c04ff06ea4c4aa588",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/apple.png",
+    "bytes": 705447,
+    "sha256": "01f2201456f0fe7df7321c07c87c7fba826c65a50d9848209c43a9c0bb983a8f",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/block.png",
+    "bytes": 61670,
+    "sha256": "7c0b8f0d2b816eb137cc5ec4e3abde2df4dcc08d4595e2d8a317e43a574e62c1",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/bird.png",
+    "bytes": 71562,
+    "sha256": "f091bd61bce80c5c4141888a0a1e60f9360fc1d4fa2c0a7ba7101235f36c6929",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/ball.png",
+    "bytes": 69455,
+    "sha256": "6943fc82b3ed4e1d6df252d9deca1080a89834a259b71560a7db35160b0312dc",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/orange-fruit.png",
+    "bytes": 74872,
+    "sha256": "9f862fe5496ce3c66303c8f77c1ba026550ffbf16d15fa7eec4b8505230d77ff",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/banana.png",
+    "bytes": 66576,
+    "sha256": "6ffbe4c42292ccd65830397f34a85b4c5a38275b838856f5dad41f3314f9e314",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/cup.png",
+    "bytes": 67588,
+    "sha256": "240cf6d68558a576e075a9c708ae7814e888e1c0590355e28a80a0e55f803d30",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/car.png",
+    "bytes": 83430,
+    "sha256": "3736a63f54acf10104059eadec4c86b535374e1b19312db89c7157d04f83e287",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/dog.png",
+    "bytes": 86621,
+    "sha256": "303773ddd441e6c190152b7019b443f3bbcb27da2f179e34978c455fb885af8f",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/learning/objects/book.png",
+    "bytes": 68008,
+    "sha256": "282c6b3b3c70ed2bc34cab1b5e47ab997b1601f61c2598e4c2b0f611f3080d02",
+    "mime": "image/png",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/sfx/selection-confirmation.mp3",
+    "bytes": 4222,
+    "sha256": "f8b9669d0684baec9927804d9cf3bbf324819b336ee93ba92fbe7f52139fbc82",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/sfx/celebration-jingle.mp3",
+    "bytes": 42674,
+    "sha256": "167e7441eaf517760454e5c023abd8a45125198a796ceb14b5ff63dbff2e4bfd",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/sfx/retry.mp3",
+    "bytes": 9238,
+    "sha256": "6d25daaac23b1a605b4b33b92ac116627787b3da3777681cf7f45851721e35b8",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/sfx/button-click.mp3",
+    "bytes": 4222,
+    "sha256": "b9b188359e92da17c9ee6fe08d56623d4bc6c05e1691af001a80e4a064120368",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/sfx/correct.mp3",
+    "bytes": 13417,
+    "sha256": "e58995ee6f0b1e779f2211209cc1551ef3b662b0f3d8733c8a0e3f26e1ea4484",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/orange.mp3",
+    "bytes": 17597,
+    "sha256": "93b2e4f59f78905a5c65f48419d1729e37fbb0503fa5109e82df4e8faa364164",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/blue.mp3",
+    "bytes": 20105,
+    "sha256": "e381b969f7c4d962f7f08ce8b4a54d482829970ee9bbd0cebe57752ea06c1717",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/cat.mp3",
+    "bytes": 20105,
+    "sha256": "91972afc09b6d0fd8e9530cbcda0920401b1f309af6af20287e62122f5e1f926",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/banana.mp3",
+    "bytes": 21358,
+    "sha256": "782d48328308909f2c3a7d876402b06ea5255cb0adf99caafafb17f073ac3791",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/car.mp3",
+    "bytes": 18851,
+    "sha256": "d64200a20ab503ed315c6a9cb7819640affa1c65c3a41d532be2de827fefecf9",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/two.mp3",
+    "bytes": 16343,
+    "sha256": "6dd5fbaf3cfc12ac985003ff0497f4160195f5328ea8cb7b9fe07507f0a73f0d",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/dog.mp3",
+    "bytes": 11327,
+    "sha256": "cd1c07ab7a8bd6f14cbc2505b1ac4275793e8d682e07e14b617adaa321d3dd00",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/apple.mp3",
+    "bytes": 15089,
+    "sha256": "91fe36b87555c929e0a39fd3312d71736226b8060fbcf1e832080e1e927091c8",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/red.mp3",
+    "bytes": 16343,
+    "sha256": "5cb8c4fecceb768f0e74335a25518636a18e364475fb203372eb69cb448eca0d",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/ball.mp3",
+    "bytes": 18851,
+    "sha256": "ecc5cae6af3ffba224fd1f7e75e62f5e90e7d5c0647dd4becab9e995603f8a18",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/three.mp3",
+    "bytes": 12581,
+    "sha256": "e20e76ce4df1b6d7e03459d8d845d666472a86116e37d9b69313107a8cd74114",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/green.mp3",
+    "bytes": 11327,
+    "sha256": "6ab171853c2d70646c9a5506e4f16a0dd9e0405dfdb8ce38a4215156c7760f32",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/book.mp3",
+    "bytes": 12581,
+    "sha256": "730920b91d0442d71d9c3876d8e0b23b0655483593d915e174bfea9b3b99a3cd",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/five.mp3",
+    "bytes": 18851,
+    "sha256": "3c18739b972e745f396b0703edd88c9f40be27d6a1fe4260084ff0b29a044bc3",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/one.mp3",
+    "bytes": 11327,
+    "sha256": "9a37b8c1012c8b22ac6a7c70345d78950ccfecc8830e1bec60ff357df376c96c",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/four.mp3",
+    "bytes": 11327,
+    "sha256": "899032d14a7130b098c1fd41acc5fe97caf6752d7c00e78cc6e28a53634337dc",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/yellow.mp3",
+    "bytes": 17597,
+    "sha256": "3539309f11d6a0878fc05b12a2f7f5a32e55da55d6ed8fd70fe9c85b94c396e4",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/vocabulary/bird.mp3",
+    "bytes": 18851,
+    "sha256": "897ec0d804d0eda9edbc51a7d54e6fe87bff5eff227472c2360b5a63ddf024d8",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/feedback/retry.mp3",
+    "bytes": 17179,
+    "sha256": "01ad8aed0d5fbee6e9a5ddb0c40448d48152fc4410396d076eb960fde5e2e9b4",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/feedback/correct.mp3",
+    "bytes": 20523,
+    "sha256": "15a6259651878e29a8a4bb48452f4541caefc4abcd5353fff2e0539599181055",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/bgm/playground-bgm.mp3",
+    "bytes": 2496931,
+    "sha256": "20bf21e5681188b3c1f32ac70db4e426f575168892aa6e1afeb5a6fba5425e59",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t01-yellow.mp3",
+    "bytes": 26374,
+    "sha256": "800075c79bfd3744f93c8443f03da3dd1b72d0363b9c7b08ae1c4b3fb2f3a948",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t02-green.mp3",
+    "bytes": 30136,
+    "sha256": "88efccd2a0ec859a04c080fa6973d7279c0fecfd4cc1a7231e818f8887c34458",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t03-3.mp3",
+    "bytes": 26792,
+    "sha256": "cabe247836939f4cdc1c3195bd2c5fd59752a59341191f46aa0bed991582f202",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/pm-t02-bird.mp3",
+    "bytes": 26792,
+    "sha256": "211c05a08c51f91fbcd0b671f00c4c93d5c0ca297989964fa671c3548e13c6e1",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/pm-t03.mp3",
+    "bytes": 21776,
+    "sha256": "f59a057ce8e096644af3dc967ff292d257c3068e1c512d10046dcd524679e159",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t01-orange.mp3",
+    "bytes": 28046,
+    "sha256": "d7af977ce0402690d1ffecc98036ccb8cb4354123dbd1a5bf851dd38f179f7d7",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t02-orange.mp3",
+    "bytes": 34315,
+    "sha256": "3c4d99d89eadbe2702eb5abc29543d66fd81c6b9de09a251940c5e95b13d8ffb",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/pm-t02-car.mp3",
+    "bytes": 25956,
+    "sha256": "0841cbfbed4079c6c65fd80ddd60a89d87d50b07a0eb0e93926ccf5be3d512cc",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t02-red.mp3",
+    "bytes": 25538,
+    "sha256": "222c83a94848cc8f3a71ee66d6cda67e910a0ba788cf2854021ef0f120344d36",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/pm-t02-orange.mp3",
+    "bytes": 25538,
+    "sha256": "b49030316e88c37f39647e3a3379605eaea8f5362b92e643b1bd3d662a0337bd",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t03-1.mp3",
+    "bytes": 28046,
+    "sha256": "2755e8a00e57a5f8a5b1200021981f3cb8ac508b8db27b9a57e4191c0faf3407",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/pm-t02-cat.mp3",
+    "bytes": 18015,
+    "sha256": "54503ce1ad3abf93e257a7bf5d212ddeeaf1792ce35eb07535d831bb3cf8e342",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t01-1.mp3",
+    "bytes": 26792,
+    "sha256": "9d3b3e565cdf2fb9e3286c8eeafaaab18e012bc7fafbc8b656f5fa39f2a11265",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t03-5.mp3",
+    "bytes": 33061,
+    "sha256": "89ae7a0fb9a31ea85f706e736e75f542d1eecf94af6412d012eaf404042745cb",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/pm-t01.mp3",
+    "bytes": 31390,
+    "sha256": "d30a31a35eca7ff8bc3894a6df9951d94cc4d91bb471860631e539695cca1851",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t01-5.mp3",
+    "bytes": 25538,
+    "sha256": "a4901efe8f29440b7a692aff2ed915311688d732bd61b97a802936a51fc8aec8",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t03-4.mp3",
+    "bytes": 28046,
+    "sha256": "b285571dba8e716319cf3685af52d4171fc91a5fc9ae3a962775c84312e6df6b",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t03-2.mp3",
+    "bytes": 29300,
+    "sha256": "c4d92464dd00007577c49b39693eae602803e67acd494aef4e95e472048c8aef",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t01-3.mp3",
+    "bytes": 29300,
+    "sha256": "7cf01e9134250bce74de686f66ddc6b6f27a93bae2731d4bd8e166b0a70ab585",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t01-green.mp3",
+    "bytes": 27628,
+    "sha256": "c01a8a57fb6dcc352624709ec0aaf04c1438d3ac3c05e2d600eaf105cfcc9313",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t01-4.mp3",
+    "bytes": 24284,
+    "sha256": "f38fe3861112f64f5b0bdfbdc2e569084b7cfca62fb75acaf315b75196b730ad",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t01-2.mp3",
+    "bytes": 26792,
+    "sha256": "4d87da5cef606d2b62f51cf17159bb30c469563dc31e48b71c8c457d01d02d09",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/nr-t02.mp3",
+    "bytes": 15089,
+    "sha256": "7b881f2dad4f17704b8168bbf1f89ac2cd0011bc514ab3fb67d4c9a21e08797d",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t02-yellow.mp3",
+    "bytes": 28882,
+    "sha256": "eba1df99875a6b3275acdbca4b93979a15078191df9e91f990079df873dcce0b",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t01-red.mp3",
+    "bytes": 30554,
+    "sha256": "44a619befc1eeafc8760f7db656cd453c23a1df905a7f3b207c678aa75917b5d",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/pm-t02-banana.mp3",
+    "bytes": 28464,
+    "sha256": "54483cbd0818c9263b8374309a554c159185d4b77a5ca50d01540a1da2deceb1",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t03.mp3",
+    "bytes": 21776,
+    "sha256": "30317af95a1cabce6917cfc021e0c921555d880dd4fe6988ec92866aa513dfdc",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t02-blue.mp3",
+    "bytes": 28464,
+    "sha256": "06c75a41c3db7708f4ff565a6019d9cdc361ec1e2ba14366ffbdcc60d181f566",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  },
+  {
+    "path": "public/assets/audio/instructions/cr-t01-blue.mp3",
+    "bytes": 24702,
+    "sha256": "32aec00747dc21404e45fa9d63249b2fa48a24457f896914a721406727e6d726",
+    "mime": "audio/mpeg",
+    "source": "embedded v8.9 prototype; provenance review required"
+  }
+]
