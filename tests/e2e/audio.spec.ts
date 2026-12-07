@@ -39,7 +39,11 @@ test('records separate media onset and orders correct effect before feedback voi
   const effectEnded = samples.find(sample => sample.media === 1 && sample.event === 'ended')!
   const voicePlaying = samples.find(sample => sample.media === 2 && sample.event === 'playing')!
   expect(effectPlaying, JSON.stringify(samples)).toBeDefined()
-  expect(effectEnded, JSON.stringify(samples)).toBeDefined()
-  expect(effectPlaying.ms).toBeLessThan(effectEnded.ms)
-  expect(effectEnded.ms).toBeLessThan(voicePlaying.ms)
+  const effectPaused = samples.find(sample => sample.media === 1 && sample.event === 'pause')
+  // A stalled media clock can hit the production timeout. It must stop before voice starts.
+  const effectStopped = effectEnded ?? effectPaused
+  expect(effectStopped, JSON.stringify(samples)).toBeDefined()
+  if (!effectEnded) expect(effectStopped!.ms).toBeGreaterThanOrEqual(2400)
+  expect(effectPlaying.ms).toBeLessThan(effectStopped!.ms)
+  expect(effectStopped!.ms).toBeLessThan(voicePlaying.ms)
 })
