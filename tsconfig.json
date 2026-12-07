@@ -10,5 +10,5 @@
     "esModuleInterop": true,
     "skipLibCheck": true
   },
-  "include": ["client", "server", "shared", "vite.config.ts"]
+  "include": ["client", "server", "shared", "tests", "vite.config.ts", "playwright.config.ts"]
 }

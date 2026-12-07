@@ -1,3 +1,4 @@
+import express from 'express'
 import { createApp } from './app'
 import { openDatabase } from './database'
 
@@ -5,7 +6,11 @@ const db = await openDatabase(process.env.CERIA_DB_PATH ?? 'data/cerialearn.sqli
 const port = Number(process.env.PORT ?? 3000)
 const { CERIA_ORIGIN: origin, CERIA_PIN_HASH: pinHash, CERIA_CSRF_SECRET: csrfSecret } = process.env
 const teacher = origin && pinHash && csrfSecret ? { origin, pinHash, csrfSecret } : undefined
-const server = createApp(db, teacher).listen(port, '127.0.0.1', () => {
+const app = createApp(db, teacher)
+const media = process.env.CERIA_MEDIA_PATH ?? '.reference/CeriaLearn-Consolidated-UIUX-Handoff-v2.1/public/assets'
+app.use('/media', express.static(media, { index: false, fallthrough: false }))
+app.use(express.static('dist'))
+const server = app.listen(port, '127.0.0.1', () => {
   console.log('CeriaLearn API listening on port ' + port)
 })
 

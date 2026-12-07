@@ -33,6 +33,7 @@ export function calculatePoints(score: number, maxScore: number) {
 interface LearningDependencies {
   registry: ActivityRegistry
   loadAssets: (assets: readonly string[]) => Promise<void>
+  loadAudio?: (assets: readonly string[]) => Promise<void>
   recordResult: (result: ActivityResult) => Promise<void>
   activeStudent: (id: string) => Promise<StudentProfile | undefined>
 }
@@ -70,6 +71,11 @@ export class LearningManager {
         ...cards.flatMap(card => [card.visual, card.example]),
       ]
       const assets = [...new Set(visuals.flatMap(item => item?.asset ? [item.asset] : []))]
+      void this.dependencies.loadAudio?.([
+        ...questions.map(question => question.instructionAudio), ...cards.map(card => card.audio),
+        'audio/sfx/button-click.mp3', 'audio/sfx/correct.mp3', 'audio/sfx/retry.mp3',
+        'audio/feedback/correct.mp3', 'audio/feedback/retry.mp3', 'audio/sfx/celebration-jingle.mp3',
+      ]).catch(() => {})
       await this.dependencies.loadAssets(assets)
       this.publish({
         student: Object.freeze({ ...student }), activity, questions, cards, attemptId: crypto.randomUUID(),

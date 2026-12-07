@@ -1,0 +1,45 @@
+body, h1, h2, .heading { font-family: system-ui, sans-serif; }
+.ui { min-width: 0; }
+.ui .logo-home { width: clamp(120px, 22%, 280px); padding: 5px 12px; background: #fafafc; }
+.logo-home img { width: 100%; display: block; }
+.body:focus { outline: none; }
+.peripheral { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.peripheral img { position: absolute; width: min(14vw, 135px); opacity: .4; }
+.peripheral img:nth-child(1) { left: -25px; top: 24%; transform: rotate(20deg); }
+.peripheral img:nth-child(2) { right: -25px; bottom: 20%; transform: rotate(-15deg); }
+.peripheral img:nth-child(3) { left: 2%; bottom: -8%; transform: rotate(-20deg); }
+.coin-badge { display: inline-block; border-radius: 18px; background: #fff4d6; padding: 5px 11px; font-size: .8em; overflow-wrap: anywhere; }
+.coin-badge small { margin: 0; font-weight: normal; }
+.student strong { display: block; overflow-wrap: anywhere; }
+.student-identity { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 auto 10px; }
+.student-identity img { width: 42px; height: 48px; object-fit: contain; }
+.student-identity strong { overflow-wrap: anywhere; }
+.center { text-align: center; }
+.replay { justify-self: center; }
+.count-blocks { display: flex; gap: 6px; justify-content: center; }
+.ui .count-blocks button { display: grid; place-items: center; border-radius: 14px; padding: 5px; min-width: 48px; }
+.count-blocks img { width: clamp(30px, 7cqw, 78px); aspect-ratio: 1; object-fit: contain; }
+.lesson-actions { flex-wrap: wrap; }
+.ui dialog { border: 1px solid #dadce5; border-radius: 22px; max-width: min(92vw, 600px); padding: 24px; color: #1f2a44; background: #fafafc; }
+.ui dialog::backdrop { background: #1f2a4470; }
+.ui dialog input:not([type=radio], [type=checkbox], [type=range]) { font: inherit; display: block; min-height: 48px; width: 100%; margin: 8px 0; }
+.volume-control { display: grid; margin: 12px 0; }
+.ui .option.correct:disabled { border-color: #28784c; background: #e4f1e7; }
+@media (max-width: 600px) {
+  .header .right { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ui dialog { padding: 16px; }
+  .welcome .actions { flex-wrap: wrap; }
+}
+.sky-clouds { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.sky-clouds .cloud { left: -19%; width: var(--cloud-width); top: var(--cloud-top); animation: sky-motion var(--cloud-duration) var(--cloud-delay) linear infinite; }
+.cloud-0 { --cloud-width: 14%; --cloud-top: 6%; --cloud-duration: 80s; --cloud-delay: -16s; --cloud-position: 4%; }
+.cloud-1 { --cloud-width: 11%; --cloud-top: 15%; --cloud-duration: 73s; --cloud-delay: -30s; --cloud-position: 28%; }
+.cloud-2 { --cloud-width: 17%; --cloud-top: 4%; --cloud-duration: 93s; --cloud-delay: -59s; --cloud-position: 54%; }
+.cloud-3 { --cloud-width: 13%; --cloud-top: 12%; --cloud-duration: 78s; --cloud-delay: -65s; --cloud-position: 80%; }
+@keyframes sky-motion { from { left: -19%; } to { left: 102%; } }
+@media (max-width: 600px) {
+  .scene[data-page="0"] .right button:first-child { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-clouds .cloud { animation: none; left: var(--cloud-position); }
+}
