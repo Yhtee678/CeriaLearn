@@ -1,6 +1,6 @@
 ﻿# CeriaLearn reference implementation report
 
-The integrated application runs locally from `reference/integration`. The learner flow uses the approved 45-question bank and the supplied v2.1 media, and the teacher flow uses real PIN verification, SQLite-backed sessions and reports. Completed activities commit to IndexedDB before the success screen and synchronize through an idempotent Express API. The five reference branches and reconstruction guides are in [member kits](../member-kits).
+The review candidate runs locally from `refactor/release-readiness`. The learner flow uses the approved 45-question bank and the supplied v2.1 media, and the teacher flow uses real PIN verification, SQLite-backed sessions and reports. Completed activities commit to IndexedDB before the success screen and synchronize through an idempotent Express API. The five reference branches and reconstruction guides are in [member kits](../member-kits).
 
 ## Branch history
 
@@ -68,3 +68,53 @@ Reports opens on successful teacher authentication under the [navigation amendme
 Final browser evidence is in `test-results/experience-final.json`. The 24 regression cases and six unit/API tests passed after lint and build. All 180 correct-answer paints were within 100 ms, with a 30.391 ms maximum. The decoded feedback pair had a 0 ms scheduled gap. With the media fallback forced, the measured pause-to-voice-playing gap was 49.6 ms in silent-output Edge. The cross-tab lock can still delay a local save behind a reconciliation request already in flight.
 
 The six viewport comparison runs passed. Reviewed captures show the centered Welcome and Completion compositions and the compact controls row at 360, 390, and 430 CSS pixels.
+
+## Release-readiness refactor
+
+The starting checkout was `03e779f` on `refactor/release-readiness`. `fff5442` merged a main history that already contained the Shape experiment from `0d4098e` (PR #3). `b394ef4` removes Shape from official registration and default tests, restores the 45-question assertion against the complete registry, and keeps the valid audio and paint measurements from `98af126`. The original experiment stays at `4161961`. The reporting fallback displays the raw historical activity ID when a registry title is unavailable. No historical results were migrated or removed.
+
+| Package | Before | Candidate |
+|---|---|---|
+| WP01 official scope | Experimental fourth entry in the learner registry | Three registered activities and 45 questions, with the original experiment isolated |
+| WP02 shell and learning | Entry, service construction, navigation and all learner views in main.tsx | Thin entry, typed screens and application instances in client/app, guided and practice rendering in client/learning/LearningScreen.tsx |
+| WP03 teacher | Portal lifecycle, transport and report HTML in client/teacher.tsx | Explicit guarded lifecycle in TeacherPortal.tsx with transport in teacherApi.ts and report presentation in ReportsPanel.tsx |
+| WP04 services | Progress requests, projection and synchronization in one browser file. Public handlers alongside Express composition | Progress manager, transport/validation and projection separated. Express composition delegates public routes to server/api/progress.ts. SQLite and teacher authorization retain their original implementation |
+| WP05 styles and media | Cascade in root client files. Server pointed at the private design handoff | Same ordered cascade under client/styles. Manifest-validated public/assets served only through /media in the documented workflow |
+| WP06 onboarding | Separate manually coordinated dev processes | npm run setup validates media/configuration. npm run dev starts both services, with npm run frontend and npm run server available separately |
+| WP07 verification | Historical evidence plus current blended tests | Candidate evidence follows below, with correct and incorrect compositor coverage and targeted offline/security/browser checks |
+
+Structural changes are in `4afd366`. Runtime asset provisioning and combined startup are in `3144426`. Learning owns decisions and session transitions. Reward remains a pure injected calculator. Progress coordinates durable local commits and synchronized receipts. Teacher owns authorization-aware data presentation and consumes synchronized results. The service boundaries, ActivityResult fields, database schema, protected transport, and accepted learner and teacher DOM remain compatible.
+
+The tested implementation is `3144426` with the regression coverage at `8912482`. The documentation commit on top contains the evidence. The application connects Learning (`client/learning`) to Reward (`client/reward`) and Progress (`client/progress`) at composition time. Teacher (`client/teacher`) reads synchronized backend records through its protected API. The Progress manager coordinates requests, IndexedDB records and coin projection through its local collaborators. The backend keeps Express wiring in `server/app.ts`, public handlers in `server/api/progress.ts`, and teacher authorization and SQLite logic behind the existing contracts.
+
+### Verification and evidence
+
+- `npm run lint`, `npm run typecheck` and `npm run build` passed. `npm test` passed all six unit/API tests across four files.
+- The corrected official baseline passed six v8.9 visual comparisons. The first final comparison passed five sizes and failed the 1920×1080 comparison because its assertion expected wider cards than the earlier, pre-polish build. The corrected-baseline comparison explicitly asserts equal card width and retains the original growth assertion for the earlier build. The rerun passed all six sizes using `CERIA_VISUAL_BEFORE=.reference/release-baseline` and `CERIA_VISUAL_BEFORE_MODE=corrected-baseline` with `npm run test:e2e -- --grep "v8.9 comparison" --workers=3 --reporter=list,json --output=test-results/release-visual-final`. Local captures and review sheets are in that output directory.
+- Reviewed production and corrected baseline Welcome, roster and learning captures at all six sizes, plus prototype Welcome, production Completion and the tablet Reports screen. The refactor retained the exact compiled CSS asset, `index-Cu20mNXO.css`. Before/after roster captures sometimes caught different coin-loading states. The rendered layouts and control placement matched. The approved production scenes cover the viewport and retain the same differences from the framed prototype.
+- `npm run test:e2e -- --grep-invert "v8.9 comparison" --workers=1 --reporter=list,json --output=test-results/release-regression` passed 28 cases with zero skips or flaky results. The run includes the three official activities, teacher navigation and CRUD, loading and media reuse, 48 px Welcome targets, keyboard focus, reduced motion, and an expanded roster with long names and large coin totals. Calculated contrast ratios for the approved solid color pairs were 13.68:1 for dark text on the light panel, 9.89:1 for dark text on yellow, 6.45:1 for purple on the light panel, 6.73:1 for white on purple and 5.57:1 for the coin pill. A full contrast and assistive-technology audit remains open.
+- The compositor recorded 360 paint samples, with 30 correct and 30 retry cues per activity in each network state. All samples met the 100 ms target. Median was 13.897 ms, P95 was 22.111 ms and maximum was 57.320 ms. Retry hint visibility was also asserted. Headless Edge 158 used a 1366×768 viewport with app sound enabled and browser output muted. The decoded effect-to-voice schedule had a 0 ms gap. In the forced media fallback, the effect pause preceded voice playback by 98.9 ms. See [recorded measurements](quality-evidence.json).
+- Offline regression passed local persistence during backend outage, several pending records, reload recovery, an independent browser context reading the synchronized total, lost acknowledgement without duplicate coins and concurrent same-browser tabs. A deliberately held Web Lock reproduced a wait before completion and completion resumed after release. The network operation has a five-second request timeout. The lock queue has no independent acquisition deadline, so arbitrarily held or queued locks can delay completion. The refactor keeps the existing consistency rules and does not add a timeout that could bypass them.
+- Teacher checks exercised direct authorization, PIN format and leading zero, throttling, idle and absolute expiry, logout and replay, CSRF and Origin validation, offline lock and protected-state clearing, independent sessions, student validation, stale versions, archive and restore. The system remains a supervised demonstration using fictional profiles.
+- Clean local checkout at `3144426` passed `npm ci`, setup with the authorized handoff, and a second idempotent setup. The manifest verified 107 runtime files. `npm run dev` served the Vite entry, proxied public and authenticated API requests and served a runtime image. Source installation is reproducible. A fully provisioned runtime requires authorized media and local credentials.
+- The original Shape branch remains at `4161961`. The separate local `experiment/shape-release-readiness` branch at `b89e86b` adds only the original activity subclass and its registration in `client/learning/content.ts` on top of `3144426`. Typecheck passed and a browser completed Shape, earned 20 coins and reached Synced against an isolated development database. The official exact-three regression remains on the candidate. The isolated extension received a smoke check. Its full experiment regression remains open.
+
+### Review gate
+
+The matrix has 148 records. It moved from 43 PASS, 104 NOT TESTED and one BLOCKED to 46 PASS, 101 NOT TESTED and one BLOCKED. The remaining entries retain their prior status where evidence is partial. Candidate GitHub Actions results are unverified. Independent review, hands-on learner or educator validation, physical-device audio and accessibility checks, asset redistribution rights and course approval remain outstanding. The five [member guides](../member-kits) are ready for handoff. The candidate is suitable for owner engineering review. Hold publication and release authorization pending the outstanding gates.
+
+### Review commands
+
+Follow [setup](../../README.md) from a clean source checkout with authorized private media, then run:
+
+```text
+npm run setup
+npm run lint
+npm run typecheck
+npm run build
+npm test
+npm run test:e2e -- --workers=1
+git diff 03e779f..HEAD
+```
+
+The five team guides describe the actual candidate files and demonstration paths. Prior branch history is retained for attribution. Candidate review and release approval remain with the owner.

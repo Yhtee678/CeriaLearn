@@ -7,3 +7,7 @@ Base `0a77c99`, head `353c3c1`, integration `ec21fcb`. Run `git diff 0a77c99..35
 - `server/app.test.ts` exercises five seeds, archived late sync, restart, idempotent replay, conflicts and the 500/501 receipt limit against real SQLite and HTTP.
 
 Run `npm test -- -t "public progress and coin APIs"`. The two tests passed on the integrated reference before P6. Review legacy migration backup, rate limiting, malformed clients and concurrent processes separately. Confirm public result and snapshot responses expose only fields permitted by system design ?16.
+
+## Release-readiness handoff
+
+The final branch keeps database migrations and SQL in server/database.ts. Trace a roster GET and an idempotent progress POST from server/app.ts into server/api/progress.ts. Run npm test before demonstrating a 201 followed by a matching 200. Existing schema and archived student history are preserved.

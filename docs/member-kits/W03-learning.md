@@ -11,3 +11,7 @@ Use W05 to reproduce the child journey in a browser. Verify spoken vocabulary, v
 Integration commit `7cda4cf` extracted the same reward calculation into `client/reward.ts` and injected it into the learning manager. Use that module boundary when adopting the final integrated code.
 
 The v8.9 restoration supplies the approved colour examples as card presentation data and includes those image paths in the existing lesson asset preparation. The count, review and scored question transitions remain in LearningManager. The browser fidelity checks exercise all nine question layouts and the completed counting example.
+
+## Release-readiness handoff
+
+Open client/learning/LearningScreen.tsx and trace the three-entry registry through LearningManager into client/reward.ts. Demonstrate an incorrect answer and hint, Back to Learn, Resume Practice, and the saved reward. Run npm test to verify 45 questions and the 2/2/1 sampling contract. Shape remains experiment-only and historical activity IDs render as labels in reports.
