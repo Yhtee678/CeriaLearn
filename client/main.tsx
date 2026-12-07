@@ -1,12 +1,14 @@
 ﻿import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { StudentProfile } from '../shared/contracts'
-import { AudioController, mediaUrl, retainedImages } from './audio'
-import { Art, Modal } from './components'
-import { defaultActivities, numberWords, type Visual } from './learning/content'
+import { AudioController } from './audio'
+import { mediaUrl, prepareImage, retainedImages } from './media'
+import { Art, Modal, Speaker } from './components'
+import { defaultActivities, numberWords, type Card, type Visual } from './learning/content'
 import { LearningManager } from './learning/session'
 import { ProgressManager, projectCoins } from './progress/manager'
 import { TeacherPortal } from './teacher'
+import { calculatePoints } from './reward'
 import './reference.css'
 import './production.css'
 
@@ -16,30 +18,19 @@ const progress = new ProgressManager()
 const audio = new AudioController()
 const cssAsset = (path: string) => 'url("' + (retainedImages.get(path) ?? mediaUrl(path)) + '")'
 
+const completionImages = ['hero/celebration.png', 'rewards/star.png', 'rewards/ribbon.svg', 'rewards/sparkles.svg',
+  'backgrounds/world-background-cloudless.webp', 'backgrounds/cloud-01.png', 'backgrounds/cloud-02.png', 'backgrounds/cloud-03.png']
+const rosterImages = ['icons/total-points.svg', ...Array.from({ length: 5 }, (_, i) => 'avatars/student-0' + (i + 1) + '.png')]
+const decorations = ['blue', 'purple', 'yellow'].map(color => 'decorations/block-' + color + '.svg')
+const activityImages = [...registry.list().map(activity => activity.cover), ...decorations]
+
 const learning = new LearningManager({
   registry,
+  calculatePoints,
   loadAudio: paths => audio.preload(paths),
   recordResult: result => progress.recordResult(result),
   activeStudent: async id => (await progress.refreshRoster()).find(profile => profile.studentId === id),
-  loadAssets: async paths => {
-    await Promise.all([...new Set([...paths, 'hero/celebration.png', 'rewards/star.png', 'rewards/ribbon.svg',
-      'backgrounds/world-background-cloudless.webp', 'backgrounds/cloud-01.png', 'backgrounds/cloud-02.png', 'backgrounds/cloud-03.png'])].map(async path => {
-      if (retainedImages.has(path)) return
-      const response = await fetch(mediaUrl(path), { signal: AbortSignal.timeout(5000) })
-      if (!response.ok || !response.headers.get('Content-Type')?.startsWith('image/')) throw new Error('Learning image unavailable')
-      const url = URL.createObjectURL(await response.blob())
-      try {
-        const image = new Image()
-        image.src = url
-        await image.decode()
-        if (retainedImages.has(path)) URL.revokeObjectURL(url)
-        else retainedImages.set(path, url)
-      } catch (error) {
-        URL.revokeObjectURL(url)
-        throw error
-      }
-    }))
-  },
+  loadAssets: async paths => { await Promise.all(paths.map(path => prepareImage(path))) },
 })
 
 function Illustration({ visual }: { visual: Visual }) {
@@ -57,9 +48,77 @@ function Illustration({ visual }: { visual: Visual }) {
   </span>
 }
 
+function GuidedConcept({ card, count, muted, replay, countBlock, reset }: {
+  card: Card; count: number; muted: boolean; replay: () => void; countBlock: (index: number) => void; reset: () => void
+}) {
+  const speaker = <Speaker label="Listen to this word" muted={muted} play={replay} />
+  if (card.visual.kind === 'quantity') {
+    const total = card.visual.count!
+    const complete = count === total
+    return <>
+      <div className="spoken"><h1 className="numbertitle">{total} — {card.label}</h1>{speaker}</div>
+      <h2>Let’s count together!</h2>
+      <div className={'live-counter' + (complete ? ' complete' : '')} role="status" aria-label={count + ' blocks counted out of ' + total}>
+        <strong>{count}</strong><span>{count === 0 ? 'Ready to count' : numberWords[count]}</span>
+      </div>
+      <div className="countrow">{Array.from({ length: total }, (_, i) =>
+        <button key={i} className={'countblock' + (i < count ? ' done' : i === count ? ' current' : '')}
+          aria-label={'Count block ' + (i + 1)} disabled={i !== count} onClick={() => countBlock(i)}>
+          <Art path={card.visual.asset!} /><strong className="count-label">{i < count ? i + 1 : '–'}</strong>
+        </button>)}</div>
+      <div className="countmessage">{complete ? (total === 1 ? 'There is 1 block!' : 'There are ' + total + ' blocks!')
+        : count === 0 ? 'Tap the first block.' : numberWords[count] + '! Tap the next block.'}</div>
+      <div className="countcontrols"><button disabled={count === 0} onClick={reset}>Count again</button></div>
+      {complete && card.example?.asset && <div className="another-example">
+        <strong>Here is another example.</strong>
+        <div className="example-count">{Array.from({ length: total }, (_, i) =>
+          <div key={i}><Art path={card.example!.asset!} /><span>{i + 1}</span></div>)}</div>
+        <p>{total === 1 ? 'One apple too!' : 'There are ' + total + ' apples too!'}</p>
+      </div>}
+    </>
+  }
+  if (card.visual.kind === 'swatch') {
+    return <>
+      <div className="spoken"><h1>This is {card.visual.value}!</h1></div>
+      <div className="teachpair">
+        <div className="teachunit"><Illustration visual={card.visual} /><div className="spoken"><h2>{card.label}</h2>{speaker}</div></div>
+        <div className="teachunit example"><h2>Here is an example.</h2>
+          <div className="exampleobjects">{card.examples?.map(example => <Illustration key={example.value} visual={example} />)}</div>
+          <p>These objects are {card.visual.value}.</p>
+        </div>
+      </div>
+    </>
+  }
+  const article = /^[aeiou]/i.test(card.visual.value) ? 'an' : 'a'
+  return <>
+    <div className="spoken"><h1>This is {article} {card.visual.value}.</h1></div>
+    <div className="wordteach"><Illustration visual={card.visual} /><div className="spoken"><h2>{card.label}</h2>{speaker}</div></div>
+  </>
+}
+
+const flatBlocks = [[4, 29, 20, -18], [9, 78, 13, 15], [17, 91, 25, -12],
+  [86, 17, 18, 24], [94, 42, 12, -20], [91, 85, 26, 18], [6, 57, 10, 25]]
+const clusters = [
+  { x: 2, y: 78, blocks: [[0, 0, 62, -12, 'purple'], [39, 28, 43, 13, 'yellow'], [8, 48, 30, 8, 'blue']] },
+  { x: 89, y: 18, blocks: [[0, 0, 54, 12, 'blue'], [30, 27, 45, -14, 'purple'], [-12, 37, 28, 18, 'yellow']] },
+] as const
+
+function Decorations({ clustered }: { clustered: boolean }) {
+  return <div className="peripheral" aria-hidden="true">
+    {flatBlocks.map(([x, y, size, angle]) => <div key={x} className="decor flat"
+      style={{ left: x + '%', top: y + '%', width: size, height: size, transform: 'rotate(' + angle + 'deg)' }} />)}
+    {clustered && clusters.map(({ x, y, blocks }) => <div key={x} className="decor cluster" style={{ left: x + '%', top: y + '%' }}>
+      {blocks.map(([left, top, width, angle, color]) =>
+        <img key={color} src={retainedImages.get('decorations/block-' + color + '.svg') ?? mediaUrl('decorations/block-' + color + '.svg')} alt=""
+          style={{ left, top, width, transform: 'rotate(' + angle + 'deg)' }} />)}
+    </div>)}
+  </div>
+}
+
 function App() {
   const session = useSyncExternalStore(learning.subscribe, learning.getSnapshot)
   const [page, setPage] = useState(0)
+  const [teacherUnlocked, setTeacherUnlocked] = useState(false)
   const [student, setStudent] = useState<StudentProfile>()
   const [view, setView] = useState<Awaited<ReturnType<typeof progress.view>>>()
   const [rosterState, setRosterState] = useState<'loading' | 'ready' | 'error'>('loading')
@@ -101,7 +160,23 @@ function App() {
 
   useEffect(() => {
     audio.route(shown)
-    focus.current?.focus()
+    focus.current?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [shown])
+
+  useEffect(() => {
+    const assets = shown === 0 ? rosterImages : shown === 1 ? activityImages : shown === 3 ? completionImages : []
+    if (!assets.length) return
+    const prepare = () => {
+      void Promise.allSettled(assets.map(path => prepareImage(path, 'low')))
+      if (shown === 3) void audio.preload(['audio/sfx/celebration-jingle.mp3'])
+    }
+    if (!window.requestIdleCallback) {
+      const timer = window.setTimeout(prepare, 0)
+      return () => window.clearTimeout(timer)
+    }
+    const idle = window.requestIdleCallback(prepare, { timeout: 450 })
+    return () => window.cancelIdleCallback(idle)
   }, [shown])
 
   useEffect(() => {
@@ -123,7 +198,10 @@ function App() {
 
   function navigate(next: number) {
     if (preparing) return
-    if (page === 5) teacherLock.current()
+    if (page === 5) {
+      teacherLock.current()
+      setTeacherUnlocked(false)
+    }
     if (session && !learning.exitActivity()) {
       if (session.status !== 'COMPLETING' || session.saveFailed) {
         pendingNavigation.current = next
@@ -162,48 +240,50 @@ function App() {
     }
   }
 
-  function coins(id: string) {
+  function coins(id: string, label = 'Coins') {
     const projection = projectCoins(view?.records ?? [], view?.cache?.coinSnapshot, id)
-    return <span className="coin-badge">{projection.total === null
+    return <span className="coin-badge"><Art path="icons/total-points.svg" /><span>{projection.total === null
       ? <>Total unknown{projection.local > 0 && <small>{projection.local} coins earned on this device</small>}</>
-      : <>{projection.total} coins{(view?.stale || !view?.cache?.profiles.some(profile => profile.studentId === id)) && <small>Last known total</small>}</>}</span>
+      : <>{label}: <strong>{projection.total}</strong>{(view?.stale || !view?.cache?.profiles.some(profile => profile.studentId === id)) && <small>Last known total</small>}</>}</span></span>
   }
-
-  function identity(profile: StudentProfile) {
-    return <div className="student-identity"><Art path={profile.avatar} /><strong>{profile.displayName}</strong>{coins(profile.studentId)}</div>
-  }
-
+  const voiceMuted = !settings.soundEnabled || settings.voiceVolume === 0
+  const saving = session?.status === 'COMPLETING' && !session.saveFailed
   const sky = [0, 1, 4].includes(shown)
   const roster = view?.cache?.profiles ?? []
   const cols = roster.length <= 5 ? Math.max(1, roster.length) : roster.length === 6 ? 3 : roster.length <= 8 ? 4 : 5
 
   return <main>
-    <div className={'scene ' + (sky ? '' : 'lavender')} data-page={shown}
+    <div className={'scene ' + (sky ? '' : shown === 5 && !teacherUnlocked ? 'lavender pin-screen' : 'lavender')} data-page={shown}
       style={sky ? { backgroundImage: cssAsset('backgrounds/world-background-cloudless.webp') } : undefined}>
       {sky && <div className="sky-clouds" aria-hidden="true">{Array.from({ length: shown === 4 ? 3 : 4 }, (_, i) =>
         <Art key={i} className={'cloud cloud-' + i} path={'backgrounds/cloud-0' + (i % 3 + 1) + '.png'} />)}</div>}
-      {!sky && <div className="peripheral" aria-hidden="true">{['blue', 'purple', 'yellow'].map(color =>
-        <Art key={color} path={'decorations/block-' + color + '.svg'} />)}</div>}
+      {!sky && <Decorations clustered={shown === 2 || (shown === 5 && !teacherUnlocked)} />}
       <div className="ui">
         <header className="header">
           <button className="logo logo-home" onClick={() => navigate(0)} disabled={preparing || (session?.status === 'COMPLETING' && !session.saveFailed)} aria-label="CeriaLearn Home"><Art path="brand/logo.png" /></button>
-          {shown !== 5 && <div className="right">
-            {shown === 0 && <button onClick={() => navigate(5)}>Teacher Portal</button>}
-            <button aria-pressed={settings.soundEnabled} onClick={() => {
-              audio.change({ soundEnabled: !settings.soundEnabled })
-              setSettings(audio.settings)
-            }}>{settings.soundEnabled ? 'Sound On' : 'Sound Off'}</button>
-            <button onClick={() => setModal('audio')}>Sound Settings</button>
-          </div>}
+          <div className="right">
+            {shown === 0 && <button onClick={() => navigate(5)} aria-label="Teacher Portal"><span className="header-wide">Teacher Portal</span><span className="header-compact" aria-hidden="true">Teacher</span></button>}
+            {[1, 2, 5].includes(shown) && <button disabled={preparing} onClick={() => navigate(0)}>Home</button>}
+            {shown === 2 && <button disabled={preparing} onClick={() => navigate(1)} aria-label="Change Student"><span className="header-wide">Change Student</span><span className="header-compact" aria-hidden="true">Student</span></button>}
+            {shown === 3 && <button disabled={saving} onClick={() => navigate(2)}><span aria-hidden="true">← </span>Back</button>}
+            {shown === 5 && teacherUnlocked && <button onClick={() => teacherLock.current()}>Lock Portal</button>}
+            {shown !== 5 && <>
+              <button className="master-sound" aria-label={settings.soundEnabled ? 'Sound On' : 'Sound Off'} aria-pressed={settings.soundEnabled} onClick={() => {
+                audio.change({ soundEnabled: !settings.soundEnabled })
+                setSettings(audio.settings)
+              }}><span aria-hidden="true">{settings.soundEnabled ? '🔊' : '🔇'} </span><span className="header-wide">{settings.soundEnabled ? 'Sound On' : 'Sound Off'}</span><span className="header-compact" aria-hidden="true">{settings.soundEnabled ? 'On' : 'Off'}</span></button>
+              <button onClick={() => setModal('audio')} aria-label="Audio Settings"><span className="header-wide">Audio Settings</span><span className="header-compact" aria-hidden="true">Audio</span></button>
+            </>}
+          </div>
         </header>
         <div className="body" ref={focus} tabIndex={-1}>
-          {shown === 0 && <>
+          {shown === 0 && <div className="scene-composition">
             <section className="panel welcome"><h1 className="heading">Welcome to<br /><span className="purple">CeriaLearn!</span></h1>
               <p>Learn, play and grow together.</p>
-              <button className="yellow" onClick={() => navigate(1)}>Start Learning</button>
+              <button className="yellow" onClick={() => navigate(1)}><span aria-hidden="true">▶ </span>Start Learning</button>
             </section>
             <div className="hero-ground"><Art path="hero/welcome.png" className="hero" /></div>
-          </>}
+          </div>}
           {shown === 1 && <section className="selection">
             <div className="panel"><h1>Who is learning today?</h1></div>
             {rosterState === 'loading' && <p role="status">Loading students…</p>}
@@ -217,107 +297,115 @@ function App() {
                   </button>)}
                 </div>}
             </>}
-            <button onClick={() => navigate(0)}>Home</button>
           </section>}
           {shown === 2 && student && <section>
-            {identity(student)}<h1>Choose an activity</h1>
+            <div className="activity-intro"><div className="activity-profile"><Art path={student.avatar} />
+              <div><strong>{student.displayName}</strong><small>Ready to learn?</small></div></div>{coins(student.studentId, 'My Coins')}</div>
+            <h1>Choose an Activity</h1>
             {preparing && <p className="center" role="status">Preparing activity…</p>}
             {startError && <p className="center" role="alert">{startError} <button onClick={() => prepare(lastActivity)}>Retry</button></p>}
             <div className="activities">{registry.list().map(activity => <article className="activity" key={activity.activityId}>
               <Art path={activity.cover} /><h2>{activity.title}</h2>
-              <button className="primary" aria-label={'Play ' + activity.title} disabled={preparing} onClick={() => prepare(activity.activityId)}>Play</button>
+              <button className="primary" aria-label={'Play ' + activity.title} disabled={preparing} onClick={() => prepare(activity.activityId)}><span aria-hidden="true">▶ </span>Play</button>
             </article>)}</div>
-            <div className="actions"><button disabled={preparing} onClick={() => navigate(0)}>Home</button>
-              <button disabled={preparing} onClick={() => navigate(1)}>Change Student</button></div>
           </section>}
-          {shown === 3 && session && <section className="lesson">
-            {identity(session.student)}
+          {shown === 3 && session && <section className={card?.visual.kind === 'quantity' ? 'lesson counting-lesson' : 'lesson'}>
             {session.status === 'COMPLETING' ? <>
               <h1>{session.saveFailed ? 'Could not save your activity' : 'Saving your activity…'}</h1>
               {session.saveFailed && <div className="actions"><button className="primary" onClick={() => void learning.retrySave()}>Retry Save</button>
                 <button onClick={() => navigate(2)}>Exit</button></div>}
             </> : card ? <>
-              <div>Card {session.currentCardIndex + 1} of {session.cards.length}</div>
-              <h1 className="prompt">{card.visual.kind === 'quantity' ? card.visual.count + ' · ' + card.label : card.label}</h1>
-              <button className="replay" disabled={!settings.soundEnabled || settings.voiceVolume === 0} onClick={() => audio.replay(card.audio)}>Listen</button>
-              {card.visual.kind === 'quantity' ? <>
-                <div role="status" aria-live="polite">{session.currentCount} · {numberWords[session.currentCount]}</div>
-                <div className="count-blocks">{Array.from({ length: card.visual.count! }, (_, i) =>
-                  <button key={i} aria-label={'Count block ' + (i + 1)} disabled={i !== session.currentCount}
-                    onClick={() => { if (learning.countBlock(i, card.conceptId)) audio.playEffect('button-click') }}>
-                    <img src={retainedImages.get(card.visual.asset!) ?? mediaUrl(card.visual.asset!)} alt="" />
-                    {i < session.currentCount && <span>{i + 1}</span>}
-                  </button>)}</div>
-                {session.currentCount === card.visual.count && card.example && <Illustration visual={card.example} />}
-                <button disabled={session.currentCount === 0} onClick={() => learning.resetCount()}>Count Again</button>
-              </> : <div className="learnvisual"><Illustration visual={card.visual} />
-                {card.example && <Illustration visual={card.example} />}</div>}
+              <div>Learn · Card {session.currentCardIndex + 1} of {session.cards.length}</div>
+              <GuidedConcept card={card} count={session.currentCount} muted={voiceMuted} replay={() => audio.replay(card.audio)}
+                countBlock={index => { if (learning.countBlock(index, card.conceptId)) audio.playEffect('button-click') }}
+                reset={() => learning.resetCount()} />
               <div className="lesson-actions">
-                <button onClick={() => navigate(2)}>Exit</button>
-                <button disabled={session.currentCardIndex === 0} onClick={() => learning.changeCard(-1)}>Previous</button>
-                {session.currentCardIndex < session.cards.length - 1 && <button onClick={() => learning.changeCard(1)}>Next</button>}
-                <button className="primary" onClick={() => learning.startPractice()}>{session.hasStartedPractice ? 'Resume Practice' :
-                  session.currentCardIndex === session.cards.length - 1 ? 'Start Practice' : 'Skip to Practice'}</button>
+                <button disabled={session.currentCardIndex === 0} onClick={() => learning.changeCard(-1)}><span aria-hidden="true">← </span>Previous</button>
+                {session.currentCardIndex < session.cards.length - 1 && <>
+                  <button onClick={() => learning.startPractice()}>{session.hasStartedPractice ? 'Resume Practice' : 'Skip to Practice'}</button>
+                  <button className="primary" onClick={() => learning.changeCard(1)}>Next <span aria-hidden="true">→</span></button>
+                </>}
+                {session.currentCardIndex === session.cards.length - 1 &&
+                  <button className="primary" onClick={() => learning.startPractice()}>{session.hasStartedPractice ? 'Resume Practice' : 'Start Practice'}</button>}
               </div>
             </> : question && <>
-              <div>Question {session.currentQuestionIndex + 1} of {session.questions.length}</div>
-              <div className="progress" aria-hidden="true">{session.questions.map((item, i) => <span key={item.id} className={i <= session.currentQuestionIndex ? 'filled' : ''} />)}</div>
-              <h1 className="prompt">{question.prompt}</h1>
-              <button className="replay" disabled={!settings.soundEnabled || settings.voiceVolume === 0} onClick={() => audio.replay(question.instructionAudio)}>Listen</button>
-              <div className="stimulus"><Illustration visual={question.stimulus} /></div>
+              <div>Question {session.currentQuestionIndex + 1} of {session.questions.length}
+                <div className="progress" aria-hidden="true">{session.questions.map((item, i) => <span key={item.id} className={i <= session.currentQuestionIndex ? 'filled' : ''} />)}</div>
+              </div>
+              <div className="spoken"><h1 className="prompt">{question.prompt}</h1>
+                <Speaker label="Listen to this question" muted={voiceMuted} play={() => audio.replay(question.instructionAudio)} />
+              </div>
+              {question.stimulus.kind !== 'text' && <div className="stimulus"><Illustration visual={question.stimulus} /></div>}
               <div className="options">{question.options.map(option => {
                 const selected = option.optionId === session.currentSelectedOptionId
                 return <button className={'option ' + (selected ? session.currentQuestionCorrect ? 'correct' : 'retry' : '')}
-                  key={option.optionId} aria-pressed={selected} disabled={session.currentQuestionCorrect}
+                  key={option.optionId} aria-label={option.value} aria-pressed={selected} disabled={session.currentQuestionCorrect}
                   onClick={() => {
                     const correct = learning.submitAnswer(question.id, option.optionId)
                     if (correct !== undefined) audio.feedback(correct)
-                  }}><Illustration visual={option} /></button>
+                  }}><Illustration visual={option} />
+                  {selected && <span className="option-status">{session.currentQuestionCorrect ? '✓ Correct' : '↻ Try again'}</span>}
+                </button>
               })}</div>
               <div className={'feedback ' + (session.currentQuestionCorrect ? 'good' : '')} role="status">
-                {session.currentQuestionCorrect ? 'Correct! Well done.' : session.currentHintVisible ? <>
-                  <span>Try again. Look for {question.hint.label}.</span><Illustration visual={question.hint.visual} />
-                </> : 'Choose an answer.'}
+                {session.currentQuestionCorrect ? '✓ Well done!' : session.currentHintVisible ? <div className="hint-content">
+                  <strong>Let’s try again!</strong>
+                  <div className="hint-example"><Illustration visual={question.hint.visual} />
+                    {question.type === 'NR-T01' && <span>= {question.hint.visual.count}</span>}
+                  </div>
+                  <span>{question.type === 'NR-T01'
+                    ? numberWords[question.hint.visual.count!] + (question.hint.visual.count === 1 ? ' block.' : ' blocks.') + ' Find the number ' + question.hint.visual.count + '.'
+                    : 'Look for ' + question.hint.label + '.'}</span>
+                </div> : 'Choose one answer.'}
               </div>
-              <div className="lesson-actions"><button onClick={() => navigate(2)}>Exit</button>
-                <button onClick={() => learning.reviewLearning()}>Review Learning</button>
+              <div className="lesson-actions"><button onClick={() => learning.reviewLearning()}>Back to Learn</button>
                 <button disabled={!session.currentQuestionCorrect} className="primary" onClick={() => void learning.nextQuestion(question.id)}>
-                  {session.currentQuestionIndex + 1 === session.questions.length ? 'Finish' : 'Next'}
+                  {session.currentQuestionIndex + 1 === session.questions.length ? 'Finish' : <>Next <span aria-hidden="true">→</span></>}
                 </button></div>
             </>}
           </section>}
-          {shown === 4 && session?.result && <>
+          {shown === 4 && session?.result && <div className="scene-composition">
             <div className="hero-ground celebration"><Art path="hero/celebration.png" className="hero" /></div>
             <section className="reward">
-              <div className="reward-emblem"><Art path="rewards/star.png" className="star" />
-                <div className="ribbon" style={{ backgroundImage: cssAsset('rewards/ribbon.svg') }}>Well Done!</div>
-                <span className="spark left" aria-hidden="true">✦</span><span className="spark right" aria-hidden="true">✦</span></div>
-              <div className="reward-summary panel"><h1>Activity Complete</h1>
-                <div className="points">+{session.result.pointsEarned} coins</div>{coins(session.student.studentId)}
-                <p className="reward-status" role="status">{sync?.syncStatus === 'SYNCED' ? 'Synced' : sync?.retryBlocked ? 'Saved on this device · Sync needs attention' : 'Saved on this device · Waiting to sync'}</p>
+              <div className="reward-emblem">
+                <Art path="rewards/sparkles.svg" className="spark left" /><Art path="rewards/star.png" className="star" />
+                <div className="ribbon" style={{ backgroundImage: cssAsset('rewards/ribbon.svg') }}>
+                  <svg className="ribbon-title" viewBox="0 0 320 112" aria-hidden="true" preserveAspectRatio="none">
+                    <defs><path id="reward-title-curve" d="M55 68 Q160 38 265 68" /></defs>
+                    <text fill="white" fontSize="34" fontWeight="900" textAnchor="middle"><textPath href="#reward-title-curve" startOffset="50%">Great job!</textPath></text>
+                  </svg>
+                  <h1 className="visually-hidden">Activity Complete</h1>
+                </div>
+                <span className="twinkle a" aria-hidden="true">✦</span><span className="twinkle b" aria-hidden="true">✦</span>
+                <span className="twinkle c" aria-hidden="true">✧</span>
+              </div>
+              <div className="reward-summary">
+                <div className="reward-coins"><div className="points">You earned {session.result.pointsEarned} Coins!</div>{coins(session.student.studentId, 'Total Coins')}</div>
+                <div className="reward-status" role="status">{sync?.syncStatus === 'SYNCED' ? 'Synced' : sync?.retryBlocked ? 'Saved on this device · Sync needs attention' : 'Saved on this device · Waiting to sync'}</div>
                 {startError && <p role="alert">{startError}</p>}
               </div>
-              <div className="actions"><button className="yellow" disabled={preparing} onClick={() => prepare(session.activity.activityId, true)}>{preparing ? 'Preparing…' : 'Try Again'}</button>
-                <button disabled={preparing} onClick={() => navigate(2)}>Activities</button>
-                <button disabled={preparing} onClick={() => navigate(0)}>Home</button></div>
+              <div className="actions"><button className="primary" disabled={preparing} onClick={() => prepare(session.activity.activityId, true)}>{preparing ? 'Preparing…' : 'Try Again'}</button>
+                <button disabled={preparing} onClick={() => navigate(2)}>Continue Learning</button>
+                <button disabled={preparing} onClick={() => navigate(1)}>Change Student</button></div>
             </section>
-          </>}
-          {shown === 5 && <TeacherPortal onLockReady={onLockReady} activityTitle={id => registry.get(id)?.title ?? id} />}
+          </div>}
+          {shown === 5 && <TeacherPortal onLockReady={onLockReady} onUnlockedChange={setTeacherUnlocked} activityTitle={id => registry.get(id)?.title ?? id} />}
         </div>
-        {modal === 'exit' && <Modal title="Leave this activity?" close={() => setModal(undefined)}>
-          <p>{session?.saveFailed ? 'This result could not be saved. Leaving will discard it.' : 'Unfinished work will be discarded.'}</p>
-          <div className="actions"><button onClick={() => setModal(undefined)}>Keep Learning</button><button onClick={confirmExit}>Leave Activity</button></div>
+        {modal === 'exit' && <Modal className="confirmation-dialog" title="Leave this activity?" close={() => setModal(undefined)}>
+          <p>{session?.saveFailed ? 'This result could not be saved. Leaving will discard it.' : 'Your unfinished activity will not be saved.'}</p>
+          <div className="actions"><button className="primary" onClick={() => setModal(undefined)}>Keep Learning</button><button onClick={confirmExit}>Leave Activity</button></div>
         </Modal>}
-        {modal === 'audio' && <Modal title="Sound Settings" close={() => setModal(undefined)}>
+        {modal === 'audio' && <Modal className="audio-dialog" title="Audio Settings" close={() => setModal(undefined)}>
+          <p>{settings.soundEnabled ? 'Sound enabled' : 'All channels muted'}</p>
           <label><input type="checkbox" checked={settings.bgmEnabled} onChange={event => {
             audio.change({ bgmEnabled: event.target.checked }); setSettings(audio.settings)
           }} /> Background music</label>
-          {([['bgmVolume', 'Music'], ['voiceVolume', 'Voice'], ['sfxVolume', 'Sound effects']] as const).map(([field, label]) =>
-            <label className="volume-control" key={field}>{label} · {settings[field]}%
-              <input type="range" min="0" max="100" value={settings[field]} onChange={event => {
+          {([['bgmVolume', 'Music'], ['voiceVolume', 'Learning voice'], ['sfxVolume', 'Sound effects']] as const).map(([field, label]) =>
+            <label className="audio-range" key={field}>{label}<output>{settings[field]}%</output>
+              <input aria-label={label} type="range" min="0" max="100" value={settings[field]} onChange={event => {
                 audio.change({ [field]: Number(event.target.value) }); setSettings(audio.settings)
               }} /></label>)}
-          <button onClick={() => setModal(undefined)}>Done</button>
+          <button className="primary" onClick={() => setModal(undefined)}>Done</button>
         </Modal>}
       </div>
     </div>

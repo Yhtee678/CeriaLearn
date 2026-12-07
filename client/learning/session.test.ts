@@ -2,6 +2,7 @@ import { expect, it } from 'vitest'
 import type { ActivityResult } from '../../shared/contracts'
 import { defaultActivities } from './content'
 import { LearningManager } from './session'
+import { calculatePoints } from '../reward'
 
 it('adapts the approved bank into balanced sessions with stable answers', () => {
   const activities = defaultActivities(() => 0.5).list().filter(activity => activity.activityId !== 'shape')
@@ -21,6 +22,7 @@ it('preserves retry and review state and saves exactly one immutable result per 
   const writes: ActivityResult[] = []
   const manager = new LearningManager({
     registry: defaultActivities(() => 0.5),
+    calculatePoints,
     activeStudent: async studentId => ({ studentId, displayName: 'Student 1', avatar: 'avatars/student-01.png' }),
     loadAssets: async assets => { expect(assets).toContain('learning/objects/apple.png') },
     recordResult: async result => {

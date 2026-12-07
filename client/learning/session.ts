@@ -22,16 +22,9 @@ export interface LearningSession {
   readonly saveFailed?: boolean
 }
 
-export function calculatePoints(score: number, maxScore: number) {
-  if (!Number.isSafeInteger(score) || !Number.isSafeInteger(maxScore) || score < 0 ||
-      maxScore < 1 || score > maxScore || !Number.isSafeInteger(10 + 2 * score)) {
-    throw new RangeError('Invalid activity score')
-  }
-  return 10 + 2 * score
-}
-
 interface LearningDependencies {
   registry: ActivityRegistry
+  calculatePoints: (score: number, maxScore: number) => number
   loadAssets: (assets: readonly string[]) => Promise<void>
   loadAudio?: (assets: readonly string[]) => Promise<void>
   recordResult: (result: ActivityResult) => Promise<void>
@@ -68,13 +61,13 @@ export class LearningManager {
       const cards = activity.getLearningCards(questions)
       const visuals = [
         ...questions.flatMap(question => [question.stimulus, ...question.options, question.hint.visual]),
-        ...cards.flatMap(card => [card.visual, card.example]),
+        ...cards.flatMap(card => [card.visual, card.example, ...(card.examples ?? [])]),
       ]
       const assets = [...new Set(visuals.flatMap(item => item?.asset ? [item.asset] : []))]
       void this.dependencies.loadAudio?.([
         ...questions.map(question => question.instructionAudio), ...cards.map(card => card.audio),
         'audio/sfx/button-click.mp3', 'audio/sfx/correct.mp3', 'audio/sfx/retry.mp3',
-        'audio/feedback/correct.mp3', 'audio/feedback/retry.mp3', 'audio/sfx/celebration-jingle.mp3',
+        'audio/feedback/correct.mp3', 'audio/feedback/retry.mp3',
       ]).catch(() => {})
       await this.dependencies.loadAssets(assets)
       this.publish({
@@ -156,7 +149,7 @@ export class LearningManager {
     const maxScore = state.questions.length
     await this.save(state, Object.freeze({
       attemptId: state.attemptId, studentId: state.student.studentId, activityId: state.activity.activityId,
-      score: state.score, maxScore, pointsEarned: calculatePoints(state.score, maxScore),
+      score: state.score, maxScore, pointsEarned: this.dependencies.calculatePoints(state.score, maxScore),
       completionTime: new Date().toISOString(),
     }))
   }

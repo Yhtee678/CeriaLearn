@@ -5,7 +5,7 @@ async function begin(page: Page, name: string, student: string) {
   await page.getByRole('button', { name: 'Start Learning' }).click()
   await page.getByRole('button', { name: new RegExp(student) }).click()
   await page.getByRole('button', { name: 'Play ' + name }).click()
-  await expect(page.getByText(/^Card 1 of/)).toBeVisible()
+  await expect(page.getByText(/Card 1 of/)).toBeVisible()
 }
 
 async function finish(page: Page, completed = true) {
@@ -14,7 +14,7 @@ async function finish(page: Page, completed = true) {
     await expect(page.getByText('Question ' + (i + 1) + ' of 5')).toBeVisible()
     for (const choice of await page.locator('button.option').all()) {
       await choice.click()
-      if (await page.getByText('Correct! Well done.').isVisible()) break
+      if (await page.getByText('✓ Well done!').isVisible()) break
     }
     await page.getByRole('button', { name: i === 4 ? 'Finish' : 'Next', exact: true }).click()
   }
@@ -26,7 +26,7 @@ test('completes all activities, persists an offline result, and reports synchron
     await begin(page, activity, 'Student ' + (i + 1))
     if (i === 1) {
       await page.getByRole('button', { name: 'Count block 1', exact: true }).click()
-      await expect(page.getByText('1 · One', { exact: true }).last()).toBeVisible()
+      await expect(page.locator('.live-counter').getByText('One', { exact: true })).toBeVisible()
       await context.setOffline(true)
     }
     await finish(page)
@@ -37,11 +37,11 @@ test('completes all activities, persists an offline result, and reports synchron
     await expect(page.getByText('Synced', { exact: true })).toBeVisible()
   }
 
-  await page.getByRole('button', { name: 'Home', exact: true }).click()
+  await page.getByRole('button', { name: 'CeriaLearn Home', exact: true }).click()
   await page.getByRole('button', { name: 'Teacher Portal' }).click()
   await page.getByLabel('Teacher PIN').fill('183726')
   await page.getByRole('button', { name: 'Unlock' }).click()
-  await expect(page.getByRole('button', { name: 'Students', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Reports', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Reports' }).click()
   await page.getByRole('combobox', { name: 'Student', exact: true }).selectOption('ST002')
   await expect(page.getByRole('cell', { name: 'Number Recognition' })).toBeVisible()
@@ -77,7 +77,7 @@ test('recovers an IndexedDB save failure and a lost server acknowledgement witho
   await expect(page.getByRole('heading', { name: 'Activity Complete' })).toBeVisible()
   const earned = Number((await page.locator('.reward-summary .points').textContent())?.match(/\d+/)?.[0])
   await expect(page.getByText('Synced', { exact: true })).toBeVisible()
-  await expect(page.locator('.reward-summary .coin-badge')).toHaveText(earned + ' coins')
+  await expect(page.locator('.reward-summary .coin-badge')).toHaveText('Total Coins: ' + earned)
   expect(submissions).toBeGreaterThanOrEqual(2)
 })
 
@@ -86,6 +86,7 @@ test('teacher can add, archive and restore a fictional profile', async ({ page }
   await page.getByRole('button', { name: 'Teacher Portal' }).click()
   await page.getByLabel('Teacher PIN').fill('183726')
   await page.getByRole('button', { name: 'Unlock' }).click()
+  await page.getByRole('button', { name: 'Students', exact: true }).click()
   await page.getByRole('button', { name: 'Add Student' }).click()
   await page.getByRole('dialog').getByLabel('Display name').fill('Fictional Test Learner')
   await page.getByRole('button', { name: 'Save Student' }).click()
@@ -106,7 +107,7 @@ test('reconciles concurrent attempts in two tabs of the same browser', async ({ 
   await expect(second.getByText('Synced', { exact: true })).toBeVisible()
   const earned = await Promise.all([page, second].map(async tab =>
     Number((await tab.locator('.reward-summary .points').textContent())?.match(/\d+/)?.[0])))
-  for (const tab of [page, second]) await expect(tab.locator('.reward-summary .coin-badge')).toHaveText(earned[0] + earned[1] + ' coins')
+  for (const tab of [page, second]) await expect(tab.locator('.reward-summary .coin-badge')).toHaveText('Total Coins: ' + (earned[0] + earned[1]))
 })
 
 test('saves and synchronizes without Web Locks while keeping the coin total unknown', async ({ page, context }) => {

@@ -1,0 +1,9 @@
+# W01 Backend and database
+
+Base `0a77c99`, head `353c3c1`, integration `ec21fcb`. Run `git diff 0a77c99..353c3c1`. Start with the shared result and roster contracts on foundation.
+
+- `server/database.ts` migrates and seeds the four SQLite tables, stores immutable progress, and reads totals and receipts in one transaction.
+- `server/app.ts` validates and bounds public roster, submission and coin snapshot requests. Use insert-or-compare for replay, with an explicit conflict for changed payloads.
+- `server/app.test.ts` exercises five seeds, archived late sync, restart, idempotent replay, conflicts and the 500/501 receipt limit against real SQLite and HTTP.
+
+Run `npm test -- -t "public progress and coin APIs"`. The two tests passed on the integrated reference before P6. Review legacy migration backup, rate limiting, malformed clients and concurrent processes separately. Confirm public result and snapshot responses expose only fields permitted by system design ?16.
