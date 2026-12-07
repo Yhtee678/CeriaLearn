@@ -17,7 +17,7 @@ for (const online of [true, false]) {
       const frames: TraceEvent[] = []
       cdp.on('Tracing.dataCollected', event => frames.push(...event.value as unknown as TraceEvent[]))
       const samples: number[] = []
-      const positions: { x: number; y: number }[] = []
+      const positions: { x: number; y: number; outcome: 'correct' | 'retry' }[] = []
       await page.goto('/')
       await page.getByRole('button', { name: 'Sound Off' }).click()
       await page.getByRole('button', { name: 'Start Learning' }).click()
@@ -31,22 +31,24 @@ for (const online of [true, false]) {
         await page.getByRole('button', { name: 'Skip to Practice' }).click()
         const questions = activity.getQuestions()
         for (let i = 0; i < questions.length; i++) {
-          const sequence = attempt * questions.length + i
           const item = questions[i]
           const correct = item.options.findIndex(option => option.optionId === item.correctOptionId)
           const feedback = page.locator('.feedback')
           await feedback.scrollIntoViewIfNeeded()
-          await page.locator('.option').nth(correct).evaluate((button, marker) => {
-            button.addEventListener('click', () => performance.mark(marker), { capture: true, once: true })
-          }, 'ceria-answer-' + sequence)
-          await page.locator('.option').nth(correct).click()
-          await expect(feedback).toHaveClass(/good/)
-          // The solved badge can make an option row taller. Measure the painted panel's position.
-          const box = await feedback.boundingBox()
-          if (!box) throw new Error('Feedback area has no rendered box')
-          positions.push({ x: Math.floor(box.x + 32), y: Math.floor(box.y + box.height / 2) })
-          // Hold the state for the compositor trace to capture a frame.
-          await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+          for (const outcome of ['retry', 'correct'] as const) {
+            const option = page.locator('.option').nth(outcome === 'correct' ? correct : (correct + 1) % item.options.length)
+            await option.evaluate((button, marker) => {
+              button.addEventListener('click', () => performance.mark(marker), { capture: true, once: true })
+            }, 'ceria-answer-' + positions.length)
+            await option.click()
+            const painted = outcome === 'correct' ? feedback : option
+            await expect(painted).toHaveClass(outcome === 'correct' ? /good/ : /retry/)
+            if (outcome === 'retry') await expect(page.locator('.hint-content')).toBeInViewport()
+            const box = await painted.boundingBox()
+            if (!box) throw new Error('Feedback cue has no rendered box')
+            positions.push({ x: Math.floor(box.x + 32), y: Math.floor(box.y + box.height / 2), outcome })
+            await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+          }
           await page.getByRole('button', { name: i === 4 ? 'Finish' : 'Next', exact: true }).click()
         }
         await expect(page.getByRole('heading', { name: 'Activity Complete' })).toBeVisible()
@@ -63,6 +65,7 @@ for (const online of [true, false]) {
         const candidates = screenshots.filter(event => event.ts >= start! && event.ts < start! + 350_000)
         let firstPaint: number | undefined
         const observations = []
+        const target = position.outcome === 'correct' ? [228, 241, 231] : [240, 236, 250]
         for (const event of candidates) {
           const pixel = await page.evaluate(async ({ image, point }) => {
             const bitmap = new Image()
@@ -76,7 +79,7 @@ for (const online of [true, false]) {
             return { r, g, b, width: bitmap.width, height: bitmap.height }
           }, { image: event.args!.snapshot!, point: position })
           observations.push({ ...pixel, ms: (event.ts - start!) / 1000 })
-          if (Math.abs(pixel.r - 228) <= 8 && Math.abs(pixel.g - 241) <= 8 && Math.abs(pixel.b - 231) <= 8 && pixel.g >= pixel.b + 4) {
+          if ([pixel.r, pixel.g, pixel.b].every((value, index) => Math.abs(value - target[index]) <= 6)) {
             firstPaint = (event.ts - start!) / 1000
             break
           }
@@ -87,11 +90,12 @@ for (const online of [true, false]) {
       const times = [...samples].sort((a, b) => a - b)
       const report = {
         activity: activity.activityId, online, viewport: '1366x768', browser: browser.version(), soundEnabled: true,
-        samples, median: (times[14] + times[15]) / 2, p95: times[28], max: times[29],
+        samples, outcomes: positions.map(position => position.outcome),
+        median: (times[29] + times[30]) / 2, p95: times[56], max: times[59],
         passRate: samples.filter(time => time <= 100).length / samples.length,
       }
       await info.attach('paint-samples.json', { body: JSON.stringify(report, null, 2), contentType: 'application/json' })
-      expect(samples).toHaveLength(30)
+      expect(samples).toHaveLength(60)
       expect(report.max).toBeLessThanOrEqual(100)
     })
   }

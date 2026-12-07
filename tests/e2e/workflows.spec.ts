@@ -120,3 +120,82 @@ test('saves and synchronizes without Web Locks while keeping the coin total unkn
   await expect(page.locator('.reward-summary .coin-badge')).toContainText('Total unknown')
   expect(snapshots).toBe(0)
 })
+test('recovers multiple pending results after backend outage and reload across independent contexts', async ({ page, browser }) => {
+  const learner = await page.context().newPage()
+  const reportContext = await browser.newContext()
+  const report = await reportContext.newPage()
+  const posted = new Set<string>()
+  const before = await page.request.post('/api/students/coin-snapshot', { data: { attemptIds: [] } })
+  const initial = (await before.json()).profiles.find((profile: { studentId: string }) => profile.studentId === 'ST002').synchronizedPoints
+  await page.context().route('**/api/progress', async route => {
+    if (route.request().method() !== 'POST') return route.continue()
+    posted.add(route.request().postDataJSON().attemptId)
+    return route.fulfill({ status: 503 })
+  })
+  try {
+    await begin(page, 'Picture Matching', 'Student 2')
+    await finish(page)
+    await begin(learner, 'Colour Recognition', 'Student 2')
+    await finish(learner)
+    await expect.poll(() => posted.size).toBe(2)
+    const localPoints = await page.evaluate(async () => {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const open = indexedDB.open('cerialearn-local')
+        open.onsuccess = () => resolve(open.result)
+        open.onerror = () => reject(open.error)
+      })
+      try {
+        const get = db.transaction('progressRecords').objectStore('progressRecords').getAll()
+        return await new Promise<number>((resolve, reject) => {
+          get.onsuccess = () => resolve(get.result.reduce((sum, record) => sum + record.result.pointsEarned, 0))
+          get.onerror = () => reject(get.error)
+        })
+      } finally { db.close() }
+    })
+    await learner.close()
+    await page.context().unroute('**/api/progress')
+    await page.reload()
+    await expect.poll(async () => {
+      const response = await page.request.post('/api/students/coin-snapshot', { data: { attemptIds: [...posted] } })
+      return (await response.json()).includedAttemptIds.length
+    }, { timeout: 9000 }).toBe(2)
+    await report.goto(new URL('/', page.url()).href)
+    await report.getByRole('button', { name: 'Start Learning' }).click()
+    await expect(report.getByRole('button', { name: /Student 2/ }).locator('.coin-badge')).toHaveText('Coins: ' + (initial + localPoints))
+  } finally { await reportContext.close() }
+})
+
+test('completion waits for an already-held reconciliation lock then saves after release', async ({ page, context }) => {
+  await begin(page, 'Number Recognition', 'Student 1')
+  const holder = await context.newPage()
+  await holder.goto('/')
+  await holder.evaluate(() => new Promise<void>(resolve => {
+    void navigator.locks.request('cerialearn-progress', () => {
+      resolve()
+      return new Promise<void>(release => { Object.assign(window, { releaseProgress: release }) })
+    })
+  }))
+  try {
+    await finish(page, false)
+    await expect(page.getByRole('heading', { name: 'Saving your activity…' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Activity Complete' })).toHaveCount(0)
+  } finally {
+    await holder.evaluate(() => (window as unknown as { releaseProgress(): void }).releaseProgress())
+    await holder.close()
+  }
+  await expect(page.getByRole('heading', { name: 'Activity Complete' })).toBeVisible()
+})
+
+test('teacher reports preserve historical results for an unregistered activity', async ({ page }) => {
+  const response = await page.request.post('/api/progress', { data: {
+    attemptId: crypto.randomUUID(), studentId: 'ST003', activityId: 'shape',
+    score: 5, maxScore: 5, pointsEarned: 20, completionTime: new Date().toISOString(),
+  } })
+  expect(response.status()).toBe(201)
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Teacher Portal' }).click()
+  await page.getByLabel('Teacher PIN').fill('183726')
+  await page.getByRole('button', { name: 'Unlock' }).click()
+  await page.getByRole('combobox', { name: 'Student', exact: true }).selectOption('ST003')
+  await expect(page.getByRole('cell', { name: 'shape', exact: true })).toBeVisible()
+})
