@@ -10,3 +10,5 @@
 - W02 server-side login, session, throttling, CSRF, roster management and protected histories implemented on reference/teacher-portal. Typecheck and 3 integration tests passed. Teacher UI wiring, expiry/concurrency tests, production HTTPS and rotation verification are pending.
 
 - W03 content and session logic implemented on reference/learning. Typecheck and five total tests passed. Tested balanced question selection, stable answers, count/review, first-answer scoring, retry with same immutable result and fresh attempt. Asset preload and persistence are injected and require live browser integration.
+
+- W04 IndexedDB v2, sync worker and cross-tab Web Locks/coin snapshot implementation on reference/progress. Typecheck and six total tests passed, including coin projection. Browser storage, failure injection and cross-tab tests are pending.
